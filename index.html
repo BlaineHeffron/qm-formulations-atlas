@@ -143,7 +143,7 @@ p { margin:0 }
 .eg:hover .edge { stroke-width:3.6 }
 .edge.sel { stroke-width:4.5 }
 .hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none }
-#map.portrait .hit { stroke-width:8 }
+#map.portrait .hit { stroke-width:15.5 }
 .hit:focus-visible { stroke:var(--focus); stroke-opacity:.72 }
 .node { cursor:pointer; outline:none }
 .node rect.nhit { fill:transparent; stroke:none; pointer-events:all }
@@ -157,10 +157,10 @@ p { margin:0 }
 .node.hub .nid { font-size:15.5px }
 .nname { font:500 13.5px var(--body); fill:var(--nname) }
 .node.hub .nname { font-size:14px; font-weight:600 }
-#map.portrait .nid { font-size:15.6px }
-#map.portrait .node.hub .nid { font-size:16.4px }
-#map.portrait .nname { font-size:15px }
-#map.portrait .node.hub .nname { font-size:15.4px }
+#map.portrait .nid { font-size:18.2px }
+#map.portrait .node.hub .nid { font-size:19px }
+#map.portrait .nname { font-size:17.4px }
+#map.portrait .node.hub .nname { font-size:17.8px }
 .node .ring { fill:none; stroke:var(--vary); stroke-width:2.2; stroke-dasharray:4 3; display:none }
 .showvar .varies .ring { display:block }
 /* Dimmed state: softly recess unselected lines, keep unselected nodes AA-readable with subtle category cue */
@@ -229,9 +229,9 @@ ul.plain { list-style:none; padding:0; display:grid; gap:6px }
 .idx-group { display:grid; gap:4px; margin-bottom:8px }
 .idx-group:last-child { margin-bottom:0 }
 .idx-cat { display:flex; align-items:center; gap:6px; font:600 .76rem/1.3 var(--body); color:var(--muted) }
-.idx-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px }
-.idx-btn { width:100%; background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:4px 7px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink) }
-.idx-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
+.idx-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:2px 6px }
+.idx-btn { width:100%; background:transparent; border:0; border-radius:5px; padding:4px 6px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink) }
+.idx-btn:hover { background:var(--focus-soft) }
 .idx-id { font:600 .76rem/1.15 var(--mono); color:var(--focus) }
 .idx-name { font-size:.77rem; line-height:1.2; color:var(--ink) }
 .tok { white-space:nowrap }
@@ -281,13 +281,13 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .topbar-in { gap:6px }
   .nav { gap:0 }
   .nav a { padding:10px 7px; font-size:.84rem }
-  .wrap { padding:10px var(--gutter) 48px; gap:24px }
+  .wrap { padding:8px var(--gutter) 48px; gap:24px }
   section, .workspace { scroll-margin-top:calc(var(--nav-h) + 14px) }
-  .masthead { scroll-margin-top:calc(var(--nav-h) + 14px); gap:3px }
-  .masthead h1 { font-size:1.28rem }
-  .lead { font-size:.9rem; line-height:1.45 }
-  .counts { font-size:.8rem; white-space:normal }
-  .workspace { gap:7px }
+  .masthead { scroll-margin-top:calc(var(--nav-h) + 14px); gap:2px }
+  .masthead h1 { font-size:1.22rem; line-height:1.15 }
+  .lead { font-size:.87rem; line-height:1.38 }
+  .counts { font-size:.79rem; line-height:1.3; white-space:normal }
+  .workspace { gap:6px }
   .filter-row { flex-direction:column; align-items:stretch; gap:6px }
   .filter-sep { display:block; width:100%; height:1px; background:var(--line); margin:2px 0 }
   .chip { min-height:44px; padding:8px 11px; width:100%; white-space:normal }
@@ -313,7 +313,7 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   /* Mobile bottom sheet when a node or edge is selected */
   .panel.sheet-open {
     position:fixed; left:0; right:0; bottom:0; z-index:30;
-    max-height:46vh; overflow:auto;
+    max-height:41vh; overflow:auto;
     border-radius:14px 14px 0 0;
     border:1px solid var(--ctrl-line); border-bottom:0;
     box-shadow:0 -8px 28px rgba(15,23,42,.22);
@@ -359,8 +359,8 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
    </div>
   </details>
   <main class="main is-home" id="main-grid">
-   <div class="card map-card" tabindex="0" role="region" aria-label="Map, scrollable">
-    <div class="map-stage" id="stage">
+   <div class="card map-card">
+    <div class="map-stage" id="stage" tabindex="0" role="region" aria-label="Map, scrollable">
      <svg id="map" role="group" aria-label="Map of formulations and relations"></svg>
     </div>
     <div class="map-bar">
@@ -560,8 +560,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   $('z-in').addEventListener('click', () => setZoom(zoom * 1.25));
   $('z-out').addEventListener('click', () => setZoom(zoom / 1.25));
   $('z-fit').addEventListener('click', () => setZoom(1));
-  mapCard.addEventListener('keydown', ev => {
-    if (ev.target !== mapCard || zoom <= 1.01) return;
+  stage.addEventListener('keydown', ev => {
+    if (ev.target !== stage || zoom <= 1.01) return;
     const stepX = (baseVB.w / zoom) * 0.18, stepY = (baseVB.h / zoom) * 0.18;
     if (ev.key === 'ArrowLeft') panX -= stepX;
     else if (ev.key === 'ArrowRight') panX += stepX;
@@ -669,16 +669,17 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         const ry = m.h / 2 + pad - Math.abs(py - m.y);
         if (rx > 0 && ry > 0) pen += 12000 + Math.min(rx, ry) * 120;
       }
-      if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += 150;
+      if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += isPortrait ? 260 : 150;
       // Discourage stacking directly onto already-routed curves without overriding box clearance
       if (routed && t >= 0.14 && t <= 0.86 && (s % 2 === 0)) {
-        const limSq = laneSep * laneSep, hardSq = (laneSep * 0.6) * (laneSep * 0.6);
+        const hardFrac = isPortrait ? 0.72 : 0.6;
+        const limSq = laneSep * laneSep, hardSq = (laneSep * hardFrac) * (laneSep * hardFrac);
         for (let r = 0; r < routed.length; r++) {
           const pts = routed[r];
           for (let q = 0; q < pts.length; q += 2) {
             const ddx = px - pts[q], ddy = py - pts[q + 1];
             const distSq = ddx * ddx + ddy * ddy;
-            if (distSq < hardSq) pen += 900;
+            if (distSq < hardSq) pen += isPortrait ? 1100 : 900;
             else if (distSq < limSq) pen += (limSq - distSq) * 2.0;
           }
         }
@@ -691,14 +692,14 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const cw = stage.clientWidth || window.innerWidth;
     isPortrait = cw < 540;
     svg.classList.toggle('portrait', isPortrait);
-    const stdH = isPortrait ? 54 : 50;
-    const hubH = isPortrait ? 60 : 58;
-    const padX = isPortrait ? 14 : 24, minW = isPortrait ? 78 : 108;
+    const stdH = isPortrait ? 55 : 50;
+    const hubH = isPortrait ? 61 : 58;
+    const padX = isPortrait ? 10 : 24, minW = isPortrait ? 84 : 108;
     NODES.forEach(n => {
       const m = nMeta[n.id];
       const idW = (m.tid.getComputedTextLength() || n.id.length * 9) + 16;
       const nmW = m.tnm.getComputedTextLength() || n.short.length * 7.5;
-      const hubExtra = m.hub ? (isPortrait ? 12 : 52) : 0;
+      const hubExtra = m.hub ? (isPortrait ? 6 : 52) : 0;
       m.w = Math.max(minW + hubExtra, Math.ceil(Math.max(idW, nmW)) + padX + (m.hub ? (isPortrait ? 4 : 12) : 0));
       m.h = m.hub ? hubH : stdH;
     });
@@ -720,20 +721,20 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
       }
     } else {
-      // Roomy portrait projection: >=36px boxes, >=44px hit targets, >=8px box gaps, open edge corridors
+      // Roomy portrait projection: >=12px ID, >=11.5px name, >=36px boxes, >=44px hit targets, >=8px gaps, stage bottom <=844
       const xs = NODES.map(n => n.bx), ys = NODES.map(n => n.by);
       const minBx = Math.min(...xs), maxBx = Math.max(...xs), minBy = Math.min(...ys), maxBy = Math.max(...ys);
-      const PW = 456, PH = 870, mX = 12, mY = 14;
+      const PW = 536, PH = 864, mX = 12, mY = 12;
       NODES.forEach(n => {
         const m = nMeta[n.id];
-        m.x = 58 + ((n.bx - minBx) / (maxBx - minBx || 1)) * (PW - 116);
+        m.x = 64 + ((n.bx - minBx) / (maxBx - minBx || 1)) * (PW - 128);
         m.y = 44 + ((n.by - minBy) / (maxBy - minBy || 1)) * (PH - 88);
       });
       for (let it = 0; it < 200; it++) {
         for (let i = 0; i < NODES.length; i++) {
           for (let j = i + 1; j < NODES.length; j++) {
             const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
-            const ox = (a.w + b.w) / 2 + 18 - Math.abs(a.x - b.x);
+            const ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x);
             const oy = (a.h + b.h) / 2 + 32 - Math.abs(a.y - b.y);
             if (ox > 0 && oy > 0) {
               if (oy <= ox * 1.45) {
@@ -755,7 +756,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     }
 
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    const hitMinH = isPortrait ? 66 : stdH;
+    const hitMinH = isPortrait ? 67 : stdH;
     const barW = 4.5, markScale = isPortrait ? 0.92 : 0.88;
     NODES.forEach(n => {
       const m = nMeta[n.id];
@@ -794,13 +795,25 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const bounds = { x0: x0 - pad * 0.7, y0: y0 - pad * 0.7, x1: x1 + pad * 0.7, y1: y1 + pad * 0.7 };
 
     // Obstacle-avoiding & corridor-spaced edge routing with perimeter anchoring
-    const spread = isPortrait ? 28 : 34, fanShift = isPortrait ? 6 : 7, obsPad = isPortrait ? 7 : 3;
-    const laneSep = isPortrait ? 13 : 16;
-    const bends = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 74, -74, 88, -88, 104, -104, 122, -122, 144, -144, 170, -170, 200, -200, 236, -236, 276, -276];
+    const spread = isPortrait ? 32 : 34, fanShift = isPortrait ? 7 : 7, obsPad = isPortrait ? 6 : 3;
+    const laneSep = isPortrait ? 22 : 16;
+    const bends = isPortrait
+      ? [0, 14, -14, 28, -28, 42, -42, 58, -58, 76, -76, 96, -96, 118, -118, 144, -144, 174, -174, 208, -208, 240, -240]
+      : [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 74, -74, 88, -88, 104, -104, 122, -122, 144, -144, 170, -170, 200, -200, 236, -236, 276, -276];
     let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
     const routed = [];
 
-    sortedPairs.forEach(list => {
+    // On portrait, 3-tier z-order: multi-edge hub bundles (shorter first) -> single hub spokes (longer first) -> peripheral edges
+    const pairOrder = isPortrait ? [...sortedPairs].sort((la, lb) => {
+      const tier = l => (!isHub(l[0].from) && !isHub(l[0].to)) ? 2 : (l.length === 1 ? 1 : 0);
+      const ta = tier(la), tb = tier(lb);
+      if (ta !== tb) return ta - tb;
+      const dist = e => Math.hypot(nMeta[e.to].x - nMeta[e.from].x, nMeta[e.to].y - nMeta[e.from].y);
+      return ta === 1 ? dist(lb[0]) - dist(la[0]) : dist(la[0]) - dist(lb[0]);
+    }) : sortedPairs;
+    if (isPortrait) pairOrder.forEach(list => list.forEach(e => gE.appendChild(eEl[e.id].g)));
+
+    pairOrder.forEach(list => {
       const e0 = list[0];
       const a = nMeta[e0.from], b = nMeta[e0.to];
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
@@ -824,7 +837,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       }
 
       const usedBends = [];
-      const minSibSep = 20;
+      const minSibSep = isPortrait ? 26 : 20;
       list.forEach((e, idx) => {
         const o = eEl[e.id];
         const slot = idx - (list.length - 1) / 2;
