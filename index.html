@@ -161,7 +161,7 @@ p { margin:0 }
 .eg:hover .edge { stroke-width:3.6 }
 .edge.sel { stroke-width:4.5 }
 .hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none }
-#map.portrait .hit { stroke-width:18.5 }
+#map.portrait .hit { stroke-width:18 }
 .hit:focus-visible { stroke:var(--focus); stroke-opacity:.72 }
 .node { cursor:pointer; outline:none }
 .node rect.nhit { fill:transparent; stroke:none; pointer-events:all }
@@ -953,7 +953,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       let bestBend = 0, bestScore = Infinity;
       for (let bi = 0; bi < bends.length; bi++) {
         const cand = bends[bi];
-        let score = Math.abs(cand) * 0.45;
+        if (isPortrait && Math.abs(cand) > Math.max(95, len * 0.85)) continue;
+        let score = Math.abs(cand) * (isPortrait ? 1.8 : 0.45);
         for (let k = 0; k < list.length; k++) {
           const ek = list[k], slot = k - (list.length - 1) / 2;
           const ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'];
@@ -965,6 +966,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       }
 
       const usedBends = [];
+      const pairRouted = [];
       const minSibSep = list.length >= 4 ? (isPortrait ? 13 : 13) : (isPortrait ? 20 : 14);
       list.forEach((e, idx) => {
         const o = eEl[e.id];
@@ -975,9 +977,10 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
 
         const tryQuad = (tb, driftCost) => {
           if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep)) return;
+          if (isPortrait && Math.abs(tb) > Math.max(105, len * 0.9)) return;
           const tcx = midX + nx * tb, tcy = midY + ny * tb;
           const pts = quadSamples(ps.x, ps.y, tcx, tcy, pe.x, pe.y, 36);
-          const sc = driftCost + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep);
+          const sc = driftCost + (isPortrait ? Math.abs(tb) * 1.4 : 0) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep);
           if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { kind: 'Q', cx: tcx, cy: tcy, pts }; }
         };
         for (const delta of [0, 12, -12, 24, -24, 38, -38, 54, -54]) {
@@ -989,7 +992,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
             tryQuad(bends[bi], Math.abs(bends[bi] - baseForEdge) * 1.1 + Math.abs(bends[bi]) * 0.35);
           }
         }
-        // If no single quadratic curve clears unrelated boxes inside the canvas, find a smooth corridor path via grid Dijkstra
+        // If no single quadratic curve clears unrelated boxes inside the canvas, find a short smooth corridor path via grid Dijkstra
         if (edgeScore >= 12000) {
           const cell = 8;
           const gxMin = x0 - 16, gyMin = y0 - 16, gxMax = x1 + 16, gyMax = y1 + 16;
@@ -1019,16 +1022,31 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
               }
             }
           }
-          // Soft lane repulsion from already-routed curves
+          // Capped global lane repulsion so inner corridors stay preferable to long perimeter detours
           for (let ri = 0; ri < routed.length; ri++) {
             const rpts = routed[ri];
             for (let q = 0; q < rpts.length; q += 2) {
               const rc = toCol(rpts[q]), rr = toRow(rpts[q + 1]);
-              for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+              for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+                const nc = rc + dc, nr = rr + dr;
+                if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
+                  const idxC = nr * cols + nc;
+                  const add = (dc === 0 && dr === 0) ? 10 : 4;
+                  crowd[idxC] = Math.min(18, crowd[idxC] + add);
+                }
+              }
+            }
+          }
+          // Targeted separation from already-routed sibling edges of the same pair (keeps parallel hit paths distinct without forcing long detours)
+          for (let ri = 0; ri < pairRouted.length; ri++) {
+            const rpts = pairRouted[ri];
+            for (let q = 0; q < rpts.length; q += 2) {
+              const rc = toCol(rpts[q]), rr = toRow(rpts[q + 1]);
+              for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
                 const nc = rc + dc, nr = rr + dr;
                 if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
                   const md = Math.abs(dc) + Math.abs(dr);
-                  crowd[nr * cols + nc] += md === 0 ? 90 : md === 1 ? 55 : 22;
+                  crowd[nr * cols + nc] += md === 0 ? 175 : md === 1 ? 90 : 40;
                 }
               }
             }
@@ -1069,7 +1087,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
             }
             return v;
           };
-          const dirs = [[1, 0, 10], [-1, 0, 10], [0, 1, 10], [0, -1, 10], [1, 1, 14.1], [1, -1, 14.1], [-1, 1, 14.1], [-1, -1, 14.1]];
+          const dirs = [[1, 0, 22], [-1, 0, 22], [0, 1, 22], [0, -1, 22], [1, 1, 31.1], [1, -1, 31.1], [-1, 1, 31.1], [-1, -1, 31.1]];
           while (heapK.length) {
             const cur = hPop();
             if (seen[cur]) continue;
@@ -1081,8 +1099,10 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
               if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
               const ni = nr * cols + nc;
               if (seen[ni]) continue;
-              const borderPen = (nc <= 2 || nc >= cols - 3 || nr <= 2 || nr >= rows - 3) ? 24 : 0;
-              const stepCost = dirs[di][2] + (blocked[ni] ? 8000 : 0) + crowd[ni] + borderPen;
+              const wx = gxMin + nc * cell, wy = gyMin + nr * cell;
+              const nearEdge = (wx < x0 + 22 || wx > x1 - 22 || wy < y0 + 22 || wy > y1 - 22) &&
+                Math.hypot(wx - ps.x, wy - ps.y) > 36 && Math.hypot(wx - pe.x, wy - pe.y) > 36;
+              const stepCost = dirs[di][2] + (blocked[ni] ? 12000 : 0) + crowd[ni] + (nearEdge ? 95 : 0);
               const nd = cd + stepCost;
               if (nd < distArr[ni]) { distArr[ni] = nd; prevArr[ni] = cur; hPush(nd, ni); }
             }
@@ -1160,6 +1180,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
           rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
         }
         routed.push(rpts);
+        pairRouted.push(bestCurve.pts);
         for (let q = 0; q < bestCurve.pts.length; q += 2) {
           ex0 = Math.min(ex0, bestCurve.pts[q]); ey0 = Math.min(ey0, bestCurve.pts[q + 1]);
           ex1 = Math.max(ex1, bestCurve.pts[q]); ey1 = Math.max(ey1, bestCurve.pts[q + 1]);
