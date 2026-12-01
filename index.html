@@ -51,8 +51,7 @@ a { color:var(--focus); text-underline-offset:2px }
 /* Persistent slim navigation bar */
 .topbar { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--line) }
 .topbar-in { max-width:1440px; margin:0 auto; padding:0 var(--gutter); min-height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:12px }
-.brand { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-weight:700; font-size:.97rem; letter-spacing:-.015em; color:var(--ink); text-decoration:none; padding:6px 6px 6px 0; white-space:nowrap }
-.brand-mark { flex:0 0 18px; display:block }
+.brand { display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:.97rem; letter-spacing:-.015em; color:var(--ink); text-decoration:none; padding:6px 6px 6px 0; white-space:nowrap }
 .brand:hover { color:var(--focus) }
 .nav { display:flex; align-items:center; gap:4px; flex-wrap:nowrap }
 .nav a { color:var(--muted); text-decoration:none; font-size:.875rem; font-weight:500; padding:10px 11px; border-bottom:2px solid transparent; border-radius:var(--r-sm) var(--r-sm) 0 0; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; transition:color .12s ease, background .12s ease }
@@ -144,18 +143,8 @@ p { margin:0 }
 .zbtn:hover { background:var(--surface-2) }
 .zbtn:focus-visible { outline-offset:-2px }
 
-/* SVG graph styling — calibrated resting edge contrast >= 3.1:1 in both themes */
-.eg { transition:opacity .12s ease }
-.eg[data-kind="EQ"] { opacity:.88 }
-.eg[data-kind="EQ-dom"] { opacity:.90 }
-.eg[data-kind="MAP"] { opacity:.82 }
-.eg[data-kind="DIV"] { opacity:.72 }
-@media (prefers-color-scheme:dark) {
-  .eg[data-kind="EQ"] { opacity:.88 }
-  .eg[data-kind="EQ-dom"] { opacity:.85 }
-  .eg[data-kind="MAP"] { opacity:.80 }
-  .eg[data-kind="DIV"] { opacity:.74 }
-}
+/* SVG graph styling — data-derived resting edge contrast >= 3.1:1 in both themes */
+.eg { opacity:var(--ko, .82); transition:opacity .12s ease }
 .eg:hover, .eg.on { opacity:1 !important }
 .edge { fill:none; stroke-linecap:round }
 .eg:hover .edge { stroke-width:3.6 }
@@ -222,18 +211,17 @@ dd { margin:4px 0 0; overflow-wrap:break-word; font-size:.92rem; line-height:1.4
 ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 ul.plain { list-style:none; padding:0; display:grid; gap:6px }
 
-/* Full-row relation targets: one quiet scannable button per row */
-.rel-list { list-style:none; padding:0; margin:0; display:grid; gap:4px }
-.rel-row { display:block }
+/* Full-row relation target + sibling node-jump id chip */
+.rel-list { list-style:none; padding:0; margin:0; display:grid; gap:5px }
+.rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px }
 .rel-row-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:7px 9px; min-height:40px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:4.3rem minmax(0,1fr) auto; align-items:center; gap:8px; transition:border-color .12s ease, background .12s ease }
 .rel-row-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .rel-row-btn .badge { justify-self:start }
-.rel-target { min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px }
 .rel-name { font-size:.87rem; font-weight:500; color:var(--ink); overflow-wrap:break-word }
-.rel-node-code { font:600 .73rem/1.2 var(--mono); color:var(--muted) }
 .rel-edge-ref { display:inline-flex; align-items:center; gap:3px; color:var(--focus); white-space:nowrap }
 .rel-id { font:600 .77rem/1.2 var(--mono); text-decoration:underline; text-underline-offset:2px }
 .rel-chev { width:13px; height:13px; flex:0 0 13px; opacity:.75 }
+.link-chip.rel-node-chip { min-height:40px; min-width:3.4rem }
 
 /* Unified relation-kind key (shared across Map overview and About) */
 .kind-key { list-style:none; padding:0; margin:0; display:grid; gap:7px; font-size:.83rem; line-height:1.4 }
@@ -321,6 +309,7 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .cats-key .eyebrow { flex:1 0 100%; margin-bottom:-1px }
   .panel { padding:14px 15px 16px; gap:13px }
   .rel-row-btn { min-height:44px; padding:8px 10px; grid-template-columns:4.2rem minmax(0,1fr) auto }
+  .link-chip.rel-node-chip { min-height:44px; min-width:44px; padding:6px 10px }
   .idx-list { grid-template-columns:minmax(0,1fr); gap:5px }
   .idx-btn { min-height:44px; padding:8px 10px; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px }
   .idx-name { font-size:.89rem }
@@ -353,7 +342,7 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
 <a class="skip" href="#tables">Skip the map</a>
 <div class="topbar">
  <div class="topbar-in">
-  <a class="brand" href="#top"><svg class="brand-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 9L3.5 4.5M9 9L14.5 5M9 9L13.5 14M9 9L4 13.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity=".5"/><circle cx="3.5" cy="4.5" r="2" fill="currentColor" opacity=".72"/><circle cx="14.5" cy="5" r="2" fill="currentColor" opacity=".72"/><circle cx="13.5" cy="14" r="2" fill="currentColor" opacity=".72"/><circle cx="4" cy="13.5" r="2" fill="currentColor" opacity=".72"/><rect x="6.5" y="6.5" width="5" height="5" rx="1.4" fill="var(--focus)"/></svg><span>Atlas</span></a>
+  <a class="brand" href="#top">Atlas</a>
   <nav class="nav" aria-label="Primary">
    <a href="#map-section" aria-current="location">Map</a>
    <a href="#about">About</a>
@@ -476,6 +465,19 @@ function catPalette(hex, dark) {
   return { fill, acc, brd };
 }
 
+function restOpacity(hex, dark) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return 0.82;
+  const n = parseInt(m[1], 16), fg = [(n >> 16) & 255, (n >> 8) & 255, n & 255], bg = dark ? [19, 26, 34] : [255, 255, 255];
+  const lum = rgb => rgb.reduce((s, c, i) => { const v = c / 255; return s + [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+  const bgL = lum(bg), target = dark ? 4.2 : 3.22;
+  for (let a = 72; a <= 92; a += 2) {
+    const f = a / 100, bL = lum(fg.map((c, i) => c * f + bg[i] * (1 - f)));
+    if ((Math.max(bL, bgL) + 0.05) / (Math.min(bL, bgL) + 0.05) >= target) return f;
+  }
+  return 0.92;
+}
+
 // Distinct geometric category marks (non-colour second cue, works for any number of categories)
 const MARK_PATHS = [
   'M1.5 1.5h7v7h-7z',                          // square (textbook)
@@ -500,7 +502,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       const pal = catPalette(c[mode], dark);
       out.push('--c' + i + ':' + pal.fill, '--c' + i + '-a:' + pal.acc, '--c' + i + '-b:' + pal.brd);
     });
-    KINDS.forEach((k, i) => out.push('--k' + i + ':' + k[mode]));
+    KINDS.forEach((k, i) => out.push('--k' + i + ':' + k[mode], '--ko' + i + ':' + restOpacity(k[mode], dark)));
     return out.join(';');
   };
   const st = document.createElement('style');
@@ -617,7 +619,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   });
   sortedPairs.forEach(list => list.forEach((e, i) => {
     const K = KINDS.find(k => k.id === e.kind);
-    const g = el('g', { class: 'eg', 'data-kind': e.kind }, gE);
+    const g = el('g', { class: 'eg', 'data-kind': e.kind, style: '--ko:var(--ko' + kindIdx[e.kind] + ')' }, gE);
     const p = el('path', { class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
     const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
     el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + NODE[e.from].short + ' – ' + NODE[e.to].short;
@@ -689,98 +691,83 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     for (let k = 1; k < parts.length; k++) {
       const left = parts.slice(0, k).join(' '), right = parts.slice(k).join(' ');
       if (left.length < 3 || right.length < 2) continue;
-      const diff = Math.abs(left.length - right.length);
-      if (diff < bestDiff) { bestDiff = diff; best = [left, right]; }
+      if (Math.abs(left.length - right.length) < bestDiff) { bestDiff = Math.abs(left.length - right.length); best = [left, right]; }
     }
     if (best) return { lines: best, sep: ' ' };
-    if (txt.includes('–')) {
-      const idx = txt.indexOf('–');
-      if (idx >= 3 && txt.length - idx - 1 >= 3) return { lines: [txt.slice(0, idx + 1), txt.slice(idx + 1)], sep: '' };
-    }
-    return { lines: [txt], sep: '' };
+    const di = txt.indexOf('–');
+    return di >= 3 && txt.length - di > 3 ? { lines: [txt.slice(0, di + 1), txt.slice(di + 1)], sep: '' } : { lines: [txt], sep: '' };
   }
 
-  // Evaluate obstacle + corridor-crowding penalty for a sampled polyline
-  function samplePenalty(pts, skipA, skipB, pad, bounds, routed, laneSep) {
+  function curvePts(ax, ay, cAx, cAy, cBx, cBy, bx, by, steps, isCubic) {
+    const pts = [];
+    for (let s = 1; s < steps; s++) {
+      const t = s / steps, u = 1 - t;
+      pts.push(
+        isCubic ? u * u * u * ax + 3 * u * u * t * cAx + 3 * u * t * t * cBx + t * t * t * bx : u * u * ax + 2 * u * t * cAx + t * t * bx,
+        isCubic ? u * u * u * ay + 3 * u * u * t * cAy + 3 * u * t * t * cBy + t * t * t * by : u * u * ay + 2 * u * t * cAy + t * t * by
+      );
+    }
+    return pts;
+  }
+
+  function samplePenalty(pts, skipA, skipB, pad, bounds, routed, laneSep, sibRouted) {
     let pen = 0;
-    const count = pts.length / 2;
+    const count = pts.length / 2, hardSq = (laneSep * (isPortrait ? 0.68 : 0.58)) ** 2, limSq = laneSep * laneSep, sibSq = 21 * 21;
     for (let s = 0; s < count; s++) {
       const px = pts[s * 2], py = pts[s * 2 + 1];
       for (let i = 0; i < NODES.length; i++) {
         const oid = NODES[i].id;
         if (oid === skipA || oid === skipB) continue;
-        const m = nMeta[oid];
-        const rx = m.w / 2 + pad - Math.abs(px - m.x);
-        const ry = m.h / 2 + pad - Math.abs(py - m.y);
-        if (rx > 0 && ry > 0) pen += 12000 + Math.min(rx, ry) * 140;
+        const m = nMeta[oid], rx = m.w / 2 + pad - Math.abs(px - m.x), ry = m.h / 2 + pad - Math.abs(py - m.y);
+        if (rx > 0 && ry > 0) pen += 24000 + Math.min(rx, ry) * 140;
       }
       if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += isPortrait ? 3500 : 220;
       const frac = (s + 1) / (count + 1);
-      if (routed && frac >= 0.14 && frac <= 0.86 && (s % 2 === 0)) {
-        const hardFrac = isPortrait ? 0.68 : 0.58;
-        const limSq = laneSep * laneSep, hardSq = (laneSep * hardFrac) * (laneSep * hardFrac);
+      if (routed && frac >= 0.14 && frac <= 0.86 && s % 2 === 0) {
         for (let r = 0; r < routed.length; r++) {
           const rpts = routed[r];
           for (let q = 0; q < rpts.length; q += 2) {
-            const ddx = px - rpts[q], ddy = py - rpts[q + 1];
-            const distSq = ddx * ddx + ddy * ddy;
+            const distSq = (px - rpts[q]) ** 2 + (py - rpts[q + 1]) ** 2;
             if (distSq < hardSq) pen += isPortrait ? 950 : 850;
             else if (distSq < limSq) pen += (limSq - distSq) * 1.8;
           }
+        }
+        if (isPortrait && sibRouted) for (let r = 0; r < sibRouted.length; r++) {
+          const rpts = sibRouted[r];
+          for (let q = 0; q < rpts.length; q += 2) if ((px - rpts[q]) ** 2 + (py - rpts[q + 1]) ** 2 < sibSq) pen += 950;
         }
       }
     }
     return pen;
   }
-  function quadSamples(ax, ay, cx, cy, bx, by, steps) {
-    const pts = [];
-    for (let s = 1; s < steps; s++) {
-      const t = s / steps, u = 1 - t;
-      pts.push(u * u * ax + 2 * u * t * cx + t * t * bx, u * u * ay + 2 * u * t * cy + t * t * by);
-    }
-    return pts;
-  }
 
-  // Assign sorted, spread perimeter anchor ports around every node so edges fan cleanly without pinching
   function buildPorts(edgeList) {
-    const buckets = {};
-    NODES.forEach(n => { buckets[n.id] = { T: [], B: [], L: [], R: [] }; });
+    const buckets = Object.fromEntries(NODES.map(n => [n.id, { T: [], B: [], L: [], R: [] }]));
     const pickSide = (m, ox, oy) => {
       const dx = ox - m.x, dy = oy - m.y;
-      const nx = Math.abs(dx) / (m.w / 2 || 1), ny = Math.abs(dy) / (m.h / 2 || 1);
-      if (nx > ny * 1.15) return dx >= 0 ? 'R' : 'L';
-      return dy >= 0 ? 'B' : 'T';
+      return Math.abs(dx) / (m.w / 2 || 1) > Math.abs(dy) / (m.h / 2 || 1) * 1.15 ? (dx >= 0 ? 'R' : 'L') : (dy >= 0 ? 'B' : 'T');
     };
     edgeList.forEach(e => {
-      const a = nMeta[e.from], b = nMeta[e.to];
-      const o = eEl[e.id];
-      const slot = o.idx - (o.count - 1) / 2;
-      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len;
+      const a = nMeta[e.from], b = nMeta[e.to], o = eEl[e.id], slot = o.idx - (o.count - 1) / 2;
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
       const sa = pickSide(a, b.x, b.y), sb = pickSide(b, a.x, a.y);
-      const sortA = (sa === 'T' || sa === 'B') ? (b.x + slot * nx * 6) : (b.y + slot * ny * 6);
-      const sortB = (sb === 'T' || sb === 'B') ? (a.x + slot * nx * 6) : (a.y + slot * ny * 6);
-      buckets[e.from][sa].push({ key: e.id + ':from', sort: sortA });
-      buckets[e.to][sb].push({ key: e.id + ':to', sort: sortB });
+      buckets[e.from][sa].push({ key: e.id + ':from', sort: (sa === 'T' || sa === 'B' ? b.x + slot * nx * 6 : b.y + slot * ny * 6) });
+      buckets[e.to][sb].push({ key: e.id + ':to', sort: (sb === 'T' || sb === 'B' ? a.x + slot * nx * 6 : a.y + slot * ny * 6) });
     });
     const out = {};
     NODES.forEach(n => {
-      const m = nMeta[n.id], inset = 1;
-      const sides = buckets[n.id];
+      const m = nMeta[n.id];
       ['T', 'B', 'L', 'R'].forEach(side => {
-        const arr = sides[side];
+        const arr = buckets[n.id][side].sort((u, v) => u.sort - v.sort);
         if (!arr.length) return;
-        arr.sort((u, v) => u.sort - v.sort);
-        const horiz = side === 'T' || side === 'B';
-        const usable = (horiz ? m.w : m.h) - (m.hub ? 18 : 22);
-        const step = Math.min(m.hub ? 15 : 13, arr.length > 1 ? usable / (arr.length - 1) : 0);
-        const span = step * (arr.length - 1);
+        const horiz = side === 'T' || side === 'B', usable = (horiz ? m.w : m.h) - (m.hub ? 18 : 22);
+        const step = Math.min(m.hub ? 15 : 13, arr.length > 1 ? usable / (arr.length - 1) : 0), span = step * (arr.length - 1);
         arr.forEach((item, idx) => {
-          const offset = arr.length > 1 ? (-span / 2 + idx * step) : 0;
-          if (side === 'T') out[item.key] = { x: m.x + offset, y: m.y - m.h / 2 - inset, side };
-          else if (side === 'B') out[item.key] = { x: m.x + offset, y: m.y + m.h / 2 + inset, side };
-          else if (side === 'L') out[item.key] = { x: m.x - m.w / 2 - inset, y: m.y + offset, side };
-          else out[item.key] = { x: m.x + m.w / 2 + inset, y: m.y + offset, side };
+          const off = arr.length > 1 ? -span / 2 + idx * step : 0;
+          out[item.key] = side === 'T' ? { x: m.x + off, y: m.y - m.h / 2 - 1 }
+            : side === 'B' ? { x: m.x + off, y: m.y + m.h / 2 + 1 }
+            : side === 'L' ? { x: m.x - m.w / 2 - 1, y: m.y + off }
+            : { x: m.x + m.w / 2 + 1, y: m.y + off };
         });
       });
     });
@@ -788,399 +775,131 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   }
 
   function renderLayout() {
-    const cw = stage.clientWidth || window.innerWidth;
-    isPortrait = cw < 540;
+    isPortrait = (stage.clientWidth || window.innerWidth) < 540;
     svg.classList.toggle('portrait', isPortrait);
-    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.88;
-    const padX = isPortrait ? 25 : 26, minW = isPortrait ? 96 : 112;
-    const stdH1 = isPortrait ? 68 : 52, stdH2 = 86, hubH = isPortrait ? 90 : 60;
+    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.88, padX = isPortrait ? 25 : 26, minW = isPortrait ? 96 : 112;
+    const stdH1 = isPortrait ? 68 : 52, stdH2 = 86, hubH = isPortrait ? 90 : 60, tx = (barW / 2).toFixed(1);
 
     NODES.forEach(n => {
-      const m = nMeta[n.id];
-      const wrapped = wrapShort(n.short, isPortrait);
-      const lines = wrapped.lines;
-      m.lines = lines;
-      m.tnm.textContent = '';
-      const tx = (barW / 2).toFixed(1);
-      if (lines.length === 1) {
-        m.tnm.setAttribute('x', tx);
-        m.tnm.setAttribute('y', isPortrait ? '18' : '15');
-        m.tnm.textContent = lines[0];
-      } else {
-        m.tnm.setAttribute('x', tx);
+      const m = nMeta[n.id], wrapped = wrapShort(n.short, isPortrait), lines = wrapped.lines;
+      m.lines = lines; m.tnm.textContent = ''; m.tnm.setAttribute('x', tx);
+      if (lines.length === 1) { m.tnm.setAttribute('y', isPortrait ? '18' : '15'); m.tnm.textContent = lines[0]; }
+      else {
         m.tnm.setAttribute('y', '6');
         lines.forEach((ln, li) => {
-          if (li > 0 && wrapped.sep) {
-            const spGap = el('tspan', { 'font-size': '0.1' }, m.tnm);
-            spGap.textContent = wrapped.sep;
-          }
-          const sp = el('tspan', { x: tx, dy: li === 0 ? '0' : '23' }, m.tnm);
-          sp.textContent = ln;
+          if (li > 0 && wrapped.sep) el('tspan', { 'font-size': '0.1' }, m.tnm).textContent = wrapped.sep;
+          el('tspan', { x: tx, dy: li === 0 ? '0' : '23' }, m.tnm).textContent = ln;
         });
       }
       const idW = (m.tid.getComputedTextLength() || n.id.length * 9) + 18;
-      let nmW = 0;
-      if (lines.length === 1) nmW = m.tnm.getComputedTextLength() || lines[0].length * 8;
-      else nmW = Math.max(...[...m.tnm.querySelectorAll('tspan[x]')].map(sp => sp.getComputedTextLength() || sp.textContent.length * 9));
-      const hubExtra = m.hub ? (isPortrait ? 10 : 54) : 0;
-      m.w = Math.max(minW + hubExtra, Math.ceil(Math.max(idW, nmW)) + padX + barW + (m.hub ? (isPortrait ? 6 : 12) : 0));
+      const nmW = lines.length === 1 ? (m.tnm.getComputedTextLength() || lines[0].length * 8)
+        : Math.max(...[...m.tnm.querySelectorAll('tspan[x]')].map(sp => sp.getComputedTextLength() || sp.textContent.length * 9));
+      m.w = Math.max(minW + (m.hub ? (isPortrait ? 10 : 54) : 0), Math.ceil(Math.max(idW, nmW)) + padX + barW + (m.hub ? (isPortrait ? 6 : 12) : 0));
       m.h = m.hub ? hubH : (lines.length > 1 ? stdH2 : stdH1);
     });
 
     if (!isPortrait) {
       NODES.forEach(n => { const m = nMeta[n.id]; m.x = n.bx; m.y = n.by; });
-      for (let it = 0; it < 36; it++) {
-        for (let i = 0; i < NODES.length; i++) {
-          for (let j = i + 1; j < NODES.length; j++) {
-            const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
-            const ox = (a.w + b.w) / 2 + 16 - Math.abs(a.x - b.x);
-            const oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
-            if (ox > 0 && oy > 0) {
-              const s = a.x <= b.x ? -1 : 1;
-              a.x += s * ox * 0.5; b.x -= s * ox * 0.5;
-            }
-          }
-        }
+      for (let it = 0; it < 36; it++) for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
+        const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 16 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
+        if (ox > 0 && oy > 0) { const s = a.x <= b.x ? -1 : 1; a.x += s * ox * 0.5; b.x -= s * ox * 0.5; }
       }
     } else {
-      // Radial-ellipse portrait layout derived from data coordinates: keeps hub centered, opens corridors around inner nodes
-      const hubNode = NODES.find(n => isHub(n.id)) || NODES[0];
-      const hx = hubNode.bx, hy = hubNode.by;
-      const dists = NODES.map(n => Math.hypot((n.bx - hx) / 420, (n.by - hy) / 310));
-      const maxD = Math.max(...dists) || 1;
-      const PW = 616, PH = 936, mX = 16, mY = 16;
-      const cx0 = PW * 0.48, cy0 = PH * 0.44;
+      const hubNode = NODES.find(n => isHub(n.id)) || NODES[0], hx = hubNode.bx, hy = hubNode.by;
+      const dists = NODES.map(n => Math.hypot((n.bx - hx) / 420, (n.by - hy) / 310)), maxD = Math.max(...dists) || 1;
+      const PW = 616, PH = 936, mX = 16, mY = 16, cx0 = PW * 0.48, cy0 = PH * 0.44;
       NODES.forEach((n, idx) => {
         const m = nMeta[n.id];
         if (n === hubNode) { m.x = cx0; m.y = cy0; return; }
-        const ang = Math.atan2((n.by - hy) / 310, (n.bx - hx) / 420);
-        const normR = dists[idx] / maxD;
-        const rad = normR < 0.62 ? (0.48 + normR * 0.22) : (0.82 + (normR - 0.62) * 0.48);
-        m.x = cx0 + Math.cos(ang) * (PW * 0.45) * rad;
-        m.y = cy0 + Math.sin(ang) * (PH * 0.47) * rad;
+        const ang = Math.atan2((n.by - hy) / 310, (n.bx - hx) / 420), nr = dists[idx] / maxD;
+        const rad = nr < 0.62 ? 0.48 + nr * 0.22 : 0.82 + (nr - 0.62) * 0.48;
+        m.x = cx0 + Math.cos(ang) * PW * 0.45 * rad; m.y = cy0 + Math.sin(ang) * PH * 0.47 * rad;
       });
       for (let it = 0; it < 260; it++) {
-        for (let i = 0; i < NODES.length; i++) {
-          for (let j = i + 1; j < NODES.length; j++) {
-            const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
-            const ox = (a.w + b.w) / 2 + 24 - Math.abs(a.x - b.x);
-            const oy = (a.h + b.h) / 2 + 28 - Math.abs(a.y - b.y);
-            if (ox > 0 && oy > 0) {
-              const wa = a.hub ? 0.2 : 0.5, wb = b.hub ? 0.2 : 0.5;
-              const tot = wa + wb;
-              if (oy <= ox * 1.25) {
-                const s = a.y <= b.y ? -1 : 1;
-                a.y += s * oy * (wa / tot); b.y -= s * oy * (wb / tot);
-              } else {
-                const s = a.x <= b.x ? -1 : 1;
-                a.x += s * ox * (wa / tot); b.x -= s * ox * (wb / tot);
-              }
-            }
+        for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
+          const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 24 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 28 - Math.abs(a.y - b.y);
+          if (ox > 0 && oy > 0) {
+            const wa = a.hub ? 0.2 : 0.5, wb = b.hub ? 0.2 : 0.5, tot = wa + wb;
+            if (oy <= ox * 1.25) { const s = a.y <= b.y ? -1 : 1; a.y += s * oy * wa / tot; b.y -= s * oy * wb / tot; }
+            else { const s = a.x <= b.x ? -1 : 1; a.x += s * ox * wa / tot; b.x -= s * ox * wb / tot; }
           }
         }
-        NODES.forEach(n => {
-          const m = nMeta[n.id];
-          m.x = Math.max(m.w / 2 + mX, Math.min(PW - m.w / 2 - mX, m.x));
-          m.y = Math.max(m.h / 2 + mY, Math.min(PH - m.h / 2 - mY, m.y));
-        });
+        NODES.forEach(n => { const m = nMeta[n.id]; m.x = Math.max(m.w / 2 + mX, Math.min(PW - m.w / 2 - mX, m.x)); m.y = Math.max(m.h / 2 + mY, Math.min(PH - m.h / 2 - mY, m.y)); });
       }
     }
 
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     const hitMinH = isPortrait ? 80 : stdH1;
+    const setRect = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
     NODES.forEach(n => {
-      const m = nMeta[n.id];
-      const hw = m.w, hh = Math.max(m.h, hitMinH);
-      const idLen = m.tid.getComputedTextLength() || n.id.length * 9;
-      const twoLine = m.lines.length > 1;
-      const idY = twoLine ? -15 : -5;
-      m.tid.setAttribute('y', String(idY));
-      m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')');
-      m.cpRect.setAttribute('x', -m.w / 2); m.cpRect.setAttribute('y', -m.h / 2);
-      m.cpRect.setAttribute('width', m.w); m.cpRect.setAttribute('height', m.h);
-      m.nhit.setAttribute('x', -hw / 2); m.nhit.setAttribute('y', -hh / 2);
-      m.nhit.setAttribute('width', hw); m.nhit.setAttribute('height', hh);
-      if (m.hShad) {
-        m.hShad.setAttribute('x', -m.w / 2); m.hShad.setAttribute('y', -m.h / 2 + 2.5);
-        m.hShad.setAttribute('width', m.w); m.hShad.setAttribute('height', m.h);
-      }
-      if (m.hHalo) {
-        m.hHalo.setAttribute('x', -m.w / 2 - 4); m.hHalo.setAttribute('y', -m.h / 2 - 4);
-        m.hHalo.setAttribute('width', m.w + 8); m.hHalo.setAttribute('height', m.h + 8);
-      }
-      m.ring.setAttribute('x', -m.w / 2 - 5); m.ring.setAttribute('y', -m.h / 2 - 5);
-      m.ring.setAttribute('width', m.w + 10); m.ring.setAttribute('height', m.h + 10);
-      m.bg.setAttribute('x', -m.w / 2); m.bg.setAttribute('y', -m.h / 2);
-      m.bg.setAttribute('width', m.w); m.bg.setAttribute('height', m.h);
-      m.bar.setAttribute('x', -m.w / 2); m.bar.setAttribute('y', -m.h / 2);
-      m.bar.setAttribute('width', barW); m.bar.setAttribute('height', m.h);
-      const mkSize = 10 * markScale, gap = 5, totalTop = mkSize + gap + idLen;
-      const topLeft = -totalTop / 2 + barW / 2;
+      const m = nMeta[n.id], hh = Math.max(m.h, hitMinH), idLen = m.tid.getComputedTextLength() || n.id.length * 9, idY = m.lines.length > 1 ? -15 : -5;
+      m.tid.setAttribute('y', String(idY)); m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')');
+      setRect(m.cpRect, -m.w / 2, -m.h / 2, m.w, m.h); setRect(m.nhit, -m.w / 2, -hh / 2, m.w, hh);
+      if (m.hShad) setRect(m.hShad, -m.w / 2, -m.h / 2 + 2.5, m.w, m.h);
+      if (m.hHalo) setRect(m.hHalo, -m.w / 2 - 4, -m.h / 2 - 4, m.w + 8, m.h + 8);
+      setRect(m.ring, -m.w / 2 - 5, -m.h / 2 - 5, m.w + 10, m.h + 10); setRect(m.bg, -m.w / 2, -m.h / 2, m.w, m.h);
+      setRect(m.bar, -m.w / 2, -m.h / 2, barW, m.h);
+      const mkSize = 10 * markScale, topLeft = -(mkSize + 5 + idLen) / 2 + barW / 2;
       m.mark.setAttribute('transform', 'translate(' + topLeft.toFixed(1) + ',' + (idY - mkSize + 0.5).toFixed(1) + ') scale(' + markScale + ')');
-      m.tid.setAttribute('x', (topLeft + mkSize + gap + idLen / 2).toFixed(1));
-      x0 = Math.min(x0, m.x - m.w / 2); y0 = Math.min(y0, m.y - m.h / 2);
-      x1 = Math.max(x1, m.x + m.w / 2); y1 = Math.max(y1, m.y + m.h / 2);
+      m.tid.setAttribute('x', (topLeft + mkSize + 5 + idLen / 2).toFixed(1));
+      x0 = Math.min(x0, m.x - m.w / 2); y0 = Math.min(y0, m.y - m.h / 2); x1 = Math.max(x1, m.x + m.w / 2); y1 = Math.max(y1, m.y + m.h / 2);
     });
 
-    const pad = isPortrait ? 16 : 24;
-    const bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
-    const ports = buildPorts(EDGES);
-
-    // Obstacle-avoiding quadratic + corridor-Dijkstra edge routing from distributed perimeter ports
-    const spread = isPortrait ? 28 : 26, obsPad = isPortrait ? 6 : 3;
-    const laneSep = isPortrait ? 18 : 14;
+    const pad = isPortrait ? 16 : 24, bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+    const ports = buildPorts(EDGES), spread = isPortrait ? 28 : 26, obsPad = isPortrait ? 6 : 3, laneSep = isPortrait ? 18 : 14;
     const bends = [0, 10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 124, -124, 152, -152, 184, -184, 220, -220, 260, -260, 305, -305];
+    const cubOff = [0, 26, -26, 54, -54, 84, -84, 118, -118, 156, -156, 200, -200, 245, -245];
     let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
     const routed = [];
-
     const pairOrder = isPortrait ? [...sortedPairs].sort((la, lb) => {
       const tier = l => (!isHub(l[0].from) && !isHub(l[0].to)) ? 2 : (l.length === 1 ? 1 : 0);
-      const ta = tier(la), tb = tier(lb);
-      if (ta !== tb) return ta - tb;
-      const dist = e => Math.hypot(nMeta[e.to].x - nMeta[e.from].x, nMeta[e.to].y - nMeta[e.from].y);
-      return ta === 1 ? dist(lb[0]) - dist(la[0]) : dist(la[0]) - dist(lb[0]);
+      const ta = tier(la), tb = tier(lb), dist = e => Math.hypot(nMeta[e.to].x - nMeta[e.from].x, nMeta[e.to].y - nMeta[e.from].y);
+      return ta !== tb ? ta - tb : (ta === 1 ? dist(lb[0]) - dist(la[0]) : dist(la[0]) - dist(lb[0]));
     }) : sortedPairs;
-    if (isPortrait) pairOrder.forEach(list => list.forEach(e => gE.appendChild(eEl[e.id].g)));
 
     pairOrder.forEach(list => {
-      const e0 = list[0];
-      const a = nMeta[e0.from], b = nMeta[e0.to];
-      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len;
-      const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
-
-      const pairSpread = list.length >= 4 ? (isPortrait ? 17 : 22) : spread;
+      const e0 = list[0], a = nMeta[e0.from], b = nMeta[e0.to], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len, midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+      const pairSpread = list.length >= 4 ? (isPortrait ? 17 : 22) : spread, minSibSep = list.length >= 4 ? 13 : (isPortrait ? 20 : 14);
       let bestBend = 0, bestScore = Infinity;
-      for (let bi = 0; bi < bends.length; bi++) {
-        const cand = bends[bi];
+      for (const cand of bends) {
         if (isPortrait && Math.abs(cand) > Math.max(95, len * 0.85)) continue;
         let score = Math.abs(cand) * (isPortrait ? 1.8 : 0.45);
         for (let k = 0; k < list.length; k++) {
-          const ek = list[k], slot = k - (list.length - 1) / 2;
-          const ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'];
-          const totalBend = cand + slot * pairSpread;
-          const cx = midX + nx * totalBend, cy = midY + ny * totalBend;
-          score += samplePenalty(quadSamples(ps.x, ps.y, cx, cy, pe.x, pe.y, 26), ek.from, ek.to, obsPad, bounds, routed, laneSep);
+          const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], tb = cand + (k - (list.length - 1) / 2) * pairSpread;
+          score += samplePenalty(curvePts(ps.x, ps.y, midX + nx * tb, midY + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
         }
         if (score < bestScore) { bestScore = score; bestBend = cand; if (score < 14) break; }
       }
-
-      const usedBends = [];
-      const pairRouted = [];
-      const minSibSep = list.length >= 4 ? (isPortrait ? 13 : 13) : (isPortrait ? 20 : 14);
+      const usedBends = [], usedCub = [], sibRouted = [];
       list.forEach((e, idx) => {
-        const o = eEl[e.id];
-        const ps = ports[e.id + ':from'], pe = ports[e.id + ':to'];
-        const slot = idx - (list.length - 1) / 2;
-        const baseForEdge = bestBend + slot * pairSpread;
-        let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null;
-
+        const o = eEl[e.id], ps = ports[e.id + ':from'], pe = ports[e.id + ':to'], baseForEdge = bestBend + (idx - (list.length - 1) / 2) * pairSpread;
+        let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null, bestCub = null;
         const tryQuad = (tb, driftCost) => {
-          if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep)) return;
-          if (isPortrait && Math.abs(tb) > Math.max(105, len * 0.9)) return;
-          const tcx = midX + nx * tb, tcy = midY + ny * tb;
-          const pts = quadSamples(ps.x, ps.y, tcx, tcy, pe.x, pe.y, 36);
-          const sc = driftCost + (isPortrait ? Math.abs(tb) * 1.4 : 0) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep);
-          if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { kind: 'Q', cx: tcx, cy: tcy, pts }; }
+          if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (isPortrait && Math.abs(tb) > Math.max(110, len * 0.95))) return;
+          const tcx = midX + nx * tb, tcy = midY + ny * tb, pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 36, false);
+          const sc = driftCost + (isPortrait ? Math.abs(tb) * 1.2 : 0) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted);
+          if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
         };
-        for (const delta of [0, 12, -12, 24, -24, 38, -38, 54, -54]) {
-          tryQuad(baseForEdge + delta, Math.abs(delta) * 1.8);
-          if (edgeScore < 12) break;
-        }
+        for (const delta of [0, 12, -12, 24, -24, 38, -38, 54, -54]) { tryQuad(baseForEdge + delta, Math.abs(delta) * 1.8); if (edgeScore < 12) break; }
+        if (edgeScore >= 12000) for (const cand of bends) tryQuad(cand, Math.abs(cand - baseForEdge) * 1.1 + Math.abs(cand) * 0.35);
+        // Smooth S-curve cubic fallback if no quadratic arc clears unrelated boxes
         if (edgeScore >= 12000) {
-          for (let bi = 0; bi < bends.length; bi++) {
-            tryQuad(bends[bi], Math.abs(bends[bi] - baseForEdge) * 1.1 + Math.abs(bends[bi]) * 0.35);
+          const pAx = ps.x + (pe.x - ps.x) * 0.33, pAy = ps.y + (pe.y - ps.y) * 0.33, pBx = ps.x + (pe.x - ps.x) * 0.67, pBy = ps.y + (pe.y - ps.y) * 0.67;
+          for (const oA of cubOff) for (const oB of cubOff) {
+            if (usedCub.some(uc => Math.hypot(uc[0] - oA, uc[1] - oB) < 44)) continue;
+            const cAx = pAx + nx * oA, cAy = pAy + ny * oA, cBx = pBx + nx * oB, cBy = pBy + ny * oB;
+            const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 32, true);
+            const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted);
+            if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
           }
         }
-        // If no single quadratic curve clears unrelated boxes inside the canvas, find a short smooth corridor path via grid Dijkstra
-        if (edgeScore >= 12000) {
-          const cell = 8;
-          const gxMin = x0 - 16, gyMin = y0 - 16, gxMax = x1 + 16, gyMax = y1 + 16;
-          const cols = Math.max(4, Math.ceil((gxMax - gxMin) / cell) + 1);
-          const rows = Math.max(4, Math.ceil((gyMax - gyMin) / cell) + 1);
-          const total = cols * rows;
-          const blocked = new Uint8Array(total);
-          const crowd = new Float32Array(total);
-          const toCol = vx => Math.max(0, Math.min(cols - 1, Math.round((vx - gxMin) / cell)));
-          const toRow = vy => Math.max(0, Math.min(rows - 1, Math.round((vy - gyMin) / cell)));
-          const obsMargin = 5;
-          for (let ni = 0; ni < NODES.length; ni++) {
-            const oid = NODES[ni].id;
-            if (oid === e.from || oid === e.to) continue;
-            const m = nMeta[oid];
-            const hw = m.w / 2 + obsMargin, hh = m.h / 2 + obsMargin;
-            const cLo = Math.max(0, Math.floor((m.x - hw - gxMin) / cell));
-            const cHi = Math.min(cols - 1, Math.ceil((m.x + hw - gxMin) / cell));
-            const rLo = Math.max(0, Math.floor((m.y - hh - gyMin) / cell));
-            const rHi = Math.min(rows - 1, Math.ceil((m.y + hh - gyMin) / cell));
-            for (let rr = rLo; rr <= rHi; rr++) {
-              const cy = gyMin + rr * cell;
-              if (Math.abs(cy - m.y) >= hh) continue;
-              for (let cc = cLo; cc <= cHi; cc++) {
-                const cx = gxMin + cc * cell;
-                if (Math.abs(cx - m.x) < hw) blocked[rr * cols + cc] = 1;
-              }
-            }
-          }
-          // Capped global lane repulsion so inner corridors stay preferable to long perimeter detours
-          for (let ri = 0; ri < routed.length; ri++) {
-            const rpts = routed[ri];
-            for (let q = 0; q < rpts.length; q += 2) {
-              const rc = toCol(rpts[q]), rr = toRow(rpts[q + 1]);
-              for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-                const nc = rc + dc, nr = rr + dr;
-                if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
-                  const idxC = nr * cols + nc;
-                  const add = (dc === 0 && dr === 0) ? 10 : 4;
-                  crowd[idxC] = Math.min(18, crowd[idxC] + add);
-                }
-              }
-            }
-          }
-          // Targeted separation from already-routed sibling edges of the same pair (keeps parallel hit paths distinct without forcing long detours)
-          for (let ri = 0; ri < pairRouted.length; ri++) {
-            const rpts = pairRouted[ri];
-            for (let q = 0; q < rpts.length; q += 2) {
-              const rc = toCol(rpts[q]), rr = toRow(rpts[q + 1]);
-              for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-                const nc = rc + dc, nr = rr + dr;
-                if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
-                  const md = Math.abs(dc) + Math.abs(dr);
-                  crowd[nr * cols + nc] += md === 0 ? 175 : md === 1 ? 90 : 40;
-                }
-              }
-            }
-          }
-          const sC = toCol(ps.x), sR = toRow(ps.y), eC = toCol(pe.x), eR = toRow(pe.y);
-          const sIdx = sR * cols + sC, eIdx = eR * cols + eC;
-          blocked[sIdx] = 0; blocked[eIdx] = 0;
-          const distArr = new Float32Array(total).fill(1e9);
-          const prevArr = new Int32Array(total).fill(-1);
-          const seen = new Uint8Array(total);
-          distArr[sIdx] = 0;
-          const heapK = [0], heapV = [sIdx];
-          const hPush = (k, v) => {
-            heapK.push(k); heapV.push(v);
-            let ci = heapK.length - 1;
-            while (ci > 0) {
-              const pi = (ci - 1) >> 1;
-              if (heapK[pi] <= heapK[ci]) break;
-              [heapK[pi], heapK[ci]] = [heapK[ci], heapK[pi]];
-              [heapV[pi], heapV[ci]] = [heapV[ci], heapV[pi]];
-              ci = pi;
-            }
-          };
-          const hPop = () => {
-            const v = heapV[0], lk = heapK.pop(), lv = heapV.pop();
-            if (heapK.length) {
-              heapK[0] = lk; heapV[0] = lv;
-              let ci = 0;
-              while (true) {
-                let sm = ci, lf = ci * 2 + 1, rt = lf + 1;
-                if (lf < heapK.length && heapK[lf] < heapK[sm]) sm = lf;
-                if (rt < heapK.length && heapK[rt] < heapK[sm]) sm = rt;
-                if (sm === ci) break;
-                [heapK[sm], heapK[ci]] = [heapK[ci], heapK[sm]];
-                [heapV[sm], heapV[ci]] = [heapV[ci], heapV[sm]];
-                ci = sm;
-              }
-            }
-            return v;
-          };
-          const dirs = [[1, 0, 22], [-1, 0, 22], [0, 1, 22], [0, -1, 22], [1, 1, 31.1], [1, -1, 31.1], [-1, 1, 31.1], [-1, -1, 31.1]];
-          while (heapK.length) {
-            const cur = hPop();
-            if (seen[cur]) continue;
-            seen[cur] = 1;
-            if (cur === eIdx) break;
-            const cr = Math.floor(cur / cols), cc = cur % cols, cd = distArr[cur];
-            for (let di = 0; di < 8; di++) {
-              const nc = cc + dirs[di][0], nr = cr + dirs[di][1];
-              if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
-              const ni = nr * cols + nc;
-              if (seen[ni]) continue;
-              const wx = gxMin + nc * cell, wy = gyMin + nr * cell;
-              const nearEdge = (wx < x0 + 22 || wx > x1 - 22 || wy < y0 + 22 || wy > y1 - 22) &&
-                Math.hypot(wx - ps.x, wy - ps.y) > 36 && Math.hypot(wx - pe.x, wy - pe.y) > 36;
-              const stepCost = dirs[di][2] + (blocked[ni] ? 12000 : 0) + crowd[ni] + (nearEdge ? 95 : 0);
-              const nd = cd + stepCost;
-              if (nd < distArr[ni]) { distArr[ni] = nd; prevArr[ni] = cur; hPush(nd, ni); }
-            }
-          }
-          if (prevArr[eIdx] !== -1) {
-            const raw = [];
-            for (let cur = eIdx; cur !== -1; cur = prevArr[cur]) raw.push({ x: gxMin + (cur % cols) * cell, y: gyMin + Math.floor(cur / cols) * cell });
-            raw.reverse();
-            raw[0] = { x: ps.x, y: ps.y };
-            raw[raw.length - 1] = { x: pe.x, y: pe.y };
-            const segClear = (ptA, ptB) => {
-              const segLen = Math.hypot(ptB.x - ptA.x, ptB.y - ptA.y);
-              const steps = Math.max(4, Math.ceil(segLen / 5));
-              for (let s = 1; s < steps; s++) {
-                const fr = s / steps, px = ptA.x + (ptB.x - ptA.x) * fr, py = ptA.y + (ptB.y - ptA.y) * fr;
-                for (let ni = 0; ni < NODES.length; ni++) {
-                  const oid = NODES[ni].id;
-                  if (oid === e.from || oid === e.to) continue;
-                  const m = nMeta[oid];
-                  if (Math.abs(px - m.x) < m.w / 2 + 6 && Math.abs(py - m.y) < m.h / 2 + 6) return false;
-                }
-              }
-              return true;
-            };
-            const simp = [raw[0]];
-            let anchor = 0;
-            while (anchor < raw.length - 1) {
-              let far = raw.length - 1;
-              while (far > anchor + 1 && !segClear(raw[anchor], raw[far])) far--;
-              simp.push(raw[far]);
-              anchor = far;
-            }
-            // Round corners tightly (<=18 units from each vertex) so rounded arcs never cut into box corners
-            let pathStr = 'M' + simp[0].x.toFixed(1) + ',' + simp[0].y.toFixed(1);
-            const sPts = [];
-            if (simp.length === 2) {
-              const mx = (simp[0].x + simp[1].x) / 2, my = (simp[0].y + simp[1].y) / 2;
-              pathStr += ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + simp[1].x.toFixed(1) + ',' + simp[1].y.toFixed(1);
-              sPts.push(...quadSamples(simp[0].x, simp[0].y, mx, my, simp[1].x, simp[1].y, 20));
-            } else {
-              let curPt = simp[0];
-              for (let wi = 1; wi < simp.length - 1; wi++) {
-                const prevV = simp[wi - 1], ctrl = simp[wi], nextV = simp[wi + 1];
-                const dIn = Math.hypot(ctrl.x - prevV.x, ctrl.y - prevV.y) || 1;
-                const dOut = Math.hypot(nextV.x - ctrl.x, nextV.y - ctrl.y) || 1;
-                let rad = Math.min(34, dIn * 0.46, dOut * 0.46);
-                let pIn, pOut, qPts;
-                do {
-                  pIn = { x: ctrl.x - ((ctrl.x - prevV.x) / dIn) * rad, y: ctrl.y - ((ctrl.y - prevV.y) / dIn) * rad };
-                  pOut = { x: ctrl.x + ((nextV.x - ctrl.x) / dOut) * rad, y: ctrl.y + ((nextV.y - ctrl.y) / dOut) * rad };
-                  qPts = quadSamples(pIn.x, pIn.y, ctrl.x, ctrl.y, pOut.x, pOut.y, 8);
-                  if (samplePenalty(qPts, e.from, e.to, obsPad - 1, bounds, null, 0) < 12000 || rad <= 6) break;
-                  rad *= 0.7;
-                } while (true);
-                pathStr += ' L' + pIn.x.toFixed(1) + ',' + pIn.y.toFixed(1) + ' Q' + ctrl.x.toFixed(1) + ',' + ctrl.y.toFixed(1) + ' ' + pOut.x.toFixed(1) + ',' + pOut.y.toFixed(1);
-                sPts.push(curPt.x, curPt.y, (curPt.x + pIn.x) / 2, (curPt.y + pIn.y) / 2, pIn.x, pIn.y, ...qPts);
-                curPt = pOut;
-              }
-              const last = simp[simp.length - 1];
-              pathStr += ' L' + last.x.toFixed(1) + ',' + last.y.toFixed(1);
-              sPts.push((curPt.x + last.x) / 2, (curPt.y + last.y) / 2, last.x, last.y);
-            }
-            bestCurve = { kind: 'P', d: pathStr, pts: sPts };
-          }
-        }
-        if (bestCurve.kind === 'Q') usedBends.push(edgeBend);
-        const d = bestCurve.kind === 'Q'
-          ? 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + bestCurve.cx.toFixed(1) + ',' + bestCurve.cy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1)
-          : bestCurve.d;
-        o.p.setAttribute('d', d);
-        o.h.setAttribute('d', d);
-        // Record mid-corridor samples for lane-spacing and track bounds
+        if (bestCurve.quad) usedBends.push(edgeBend);
+        else if (bestCub) usedCub.push(bestCub);
+        o.p.setAttribute('d', bestCurve.d); o.h.setAttribute('d', bestCurve.d);
         const rpts = [];
-        for (let s = 3; s < bestCurve.pts.length / 2 - 3; s += 2) {
-          rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
-        }
-        routed.push(rpts);
-        pairRouted.push(bestCurve.pts);
+        for (let s = 3; s < bestCurve.pts.length / 2 - 3; s += 2) rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
+        routed.push(rpts); sibRouted.push(rpts);
         for (let q = 0; q < bestCurve.pts.length; q += 2) {
           ex0 = Math.min(ex0, bestCurve.pts[q]); ey0 = Math.min(ey0, bestCurve.pts[q + 1]);
           ex1 = Math.max(ex1, bestCurve.pts[q]); ey1 = Math.max(ey1, bestCurve.pts[q + 1]);
@@ -1188,15 +907,17 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       });
     });
 
-    // Order edge z-index longest-first so shorter edges stay on top and unobstructed for clicking/tapping
-    if (isPortrait) {
-      Object.values(eEl).sort((u, v) => v.p.getTotalLength() - u.p.getTotalLength()).forEach(o => gE.appendChild(o.g));
-    }
+    if (isPortrait) Object.values(eEl).sort((u, v) => v.p.getTotalLength() - u.p.getTotalLength()).forEach(o => gE.appendChild(o.g));
     baseVB = { x: ex0 - pad, y: ey0 - pad, w: (ex1 - ex0) + pad * 2, h: (ey1 - ey0) + pad * 2 };
-    drawGrid(baseVB);
-    sheetVB = null; savedView = null;
-    zoom = 1; panX = 0; panY = 0;
-    applyVB();
+    drawGrid(baseVB); sheetVB = null; savedView = null; zoom = 1; panX = 0; panY = 0; applyVB();
+    if (isPortrait) {
+      const m = svg.getScreenCTM();
+      if (m) for (let pass = 0; pass < 2; pass++) Object.values(eEl).forEach(o => {
+        const L = o.h.getTotalLength();
+        const ok = [.2, .3, .4, .45, .5, .55, .6, .7, .8].some(f => { const pt = o.h.getPointAtLength(L * f); return document.elementFromPoint(pt.x * m.a + pt.y * m.c + m.e, pt.x * m.b + pt.y * m.d + m.f) === o.h; });
+        if (!ok) gE.appendChild(o.g);
+      });
+    }
   }
 
   renderLayout();
@@ -1241,9 +962,9 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         const o = e.from === n.id ? e.to : e.from;
         return '<li class="rel-row"><button type="button" class="rel-row-btn" data-edge="' + esc(e.id) + '">' +
           badge(e.kind) +
-          '<span class="rel-target"><span class="rel-name">' + esc(NODE[o].short) + '</span><span class="rel-node-code">' + esc(o) + '</span></span>' +
+          '<span class="rel-name">' + esc(NODE[o].short) + '</span>' +
           '<span class="rel-edge-ref"><span class="rel-id">' + esc(e.id) + '</span>' + rowChev + '</span>' +
-          '</button></li>';
+          '</button><button type="button" class="link link-chip rel-node-chip" data-node="' + esc(o) + '">' + esc(o) + '</button></li>';
       }).join('') + '</ul>') +
       row('Sources', srcList(uniq(n.quotes))) + '</dl>';
   }
