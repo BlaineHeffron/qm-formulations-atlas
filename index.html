@@ -9,67 +9,287 @@
 <link rel="icon" href="data:,">
 <title>Atlas of formulations of quantum mechanics</title>
 <style>
-:root { --bg:#eef1f4; --surface:#fff; --ink:#16202b; --muted:#566272; --line:#d3dae2; --grid:#e6ebf0; --focus:#1f5fbf; --vary:#b8461b; color-scheme:light;
-  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
-@media (prefers-color-scheme:dark) { :root { --bg:#0e1318; --surface:#151c23; --ink:#e3e9ef; --muted:#98a5b3; --line:#2a3440; --grid:#1c242d; --focus:#7fb0ff; --vary:#ef8a5c; color-scheme:dark } }
+:root {
+  --bg:#f4f5f7; --surface:#fff; --surface-2:#f8f9fb;
+  --ink:#131c26; --muted:#4a5666; --nname:#313d4d;
+  --line:#d4dce4; --ctrl-line:#768494; --node-stroke:#728091; --grid:#edf1f5;
+  --focus:#1854ad; --focus-soft:#eaf1fc;
+  --vary:#a93e15; --vary-soft:#fdf0eb;
+  --dim-fill:#f8f9fb; --dim-stroke:#7e8b9b; --dim-nid:#414e5e; --dim-nname:#4e5c6d;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-h:48px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#0d1217; --surface:#141b22; --surface-2:#1a232d;
+    --ink:#e8eef5; --muted:#9aa9ba; --nname:#c7d3e0;
+    --line:#283340; --ctrl-line:#6b7c8f; --node-stroke:#6b7c8f; --grid:#1b242e;
+    --focus:#7cb2ff; --focus-soft:#1b2d44;
+    --vary:#f09062; --vary-soft:#352118;
+    --dim-fill:#171f28; --dim-stroke:#657587; --dim-nid:#a3b2c3; --dim-nname:#90a0b2;
+    color-scheme:dark;
+  }
+}
 * { box-sizing:border-box }
+html { scroll-behavior:auto }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 var(--body) }
-.wrap { max-width:1320px; margin:0 auto; padding:28px 16px 64px; display:grid; gap:28px; grid-template-columns:minmax(0,1fr) }
-h1,h2,h3 { margin:0; line-height:1.2; text-wrap:balance } h1 { font-size:2rem } h2 { font-size:1.35rem } h3 { font-size:1.05rem }
-p { margin:0 } .prose { display:grid; gap:10px; max-width:78ch } .muted { color:var(--muted) }
-.skip { position:absolute; left:-9999px } .skip:focus { left:16px; top:8px; background:var(--surface); padding:8px; z-index:9 }
-.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
-button { font:inherit; color:inherit } :focus-visible { outline:2px solid var(--focus); outline-offset:2px }
-.chip { font:500 .82rem var(--mono); border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; text-align:left }
-.chip[aria-pressed="false"] { opacity:.55 }
-.main { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:20px; align-items:start }
-.box { background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:auto; min-width:0 }
-#map { display:block; width:100%; min-width:680px; height:auto }
-.edge { fill:none; stroke-linecap:round } .edge.sel { stroke-width:5 }
-.hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none } .hit:focus-visible { stroke:var(--focus); stroke-opacity:.4 }
-.node { cursor:pointer; outline:none } .node rect { stroke:var(--line); stroke-width:1.2 } .node:hover rect { stroke:var(--ink) }
-.node.sel rect,.node:focus-visible rect { stroke:var(--focus); stroke-width:2.5 }
-.nid { font:600 12.5px var(--mono); fill:var(--ink) } .nname { font:500 11.5px var(--body); fill:var(--muted) }
-.node .ring { fill:none; stroke:var(--vary); stroke-width:2; stroke-dasharray:3 3; display:none } .showvar .varies .ring { display:block }
-.dim .eg:not(.on),.dim .node:not(.on) { opacity:.16 }
-.panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; gap:14px; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto }
-@media (max-width:980px) { .main { grid-template-columns:minmax(0,1fr) } .panel { position:static; max-height:none } }
-dl { margin:0; display:grid; gap:12px } dt { font:500 .72rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted) } dd { margin:2px 0 0; overflow-wrap:anywhere }
-.badge { font:600 .74rem var(--mono); border:1.5px solid currentColor; border-radius:4px; padding:1px 6px; white-space:nowrap }
-.quote { border-left:3px solid var(--line); padding-left:10px; margin-top:4px }
-ul { margin:0; padding-left:1.2em } ul.plain { list-style:none; padding:0; display:grid; gap:4px }
-.link { background:none; border:0; padding:2px 4px; border-radius:4px; cursor:pointer; color:var(--focus); text-align:left } .link:hover { text-decoration:underline }
-a { color:var(--focus) } .eyebrow { font:500 .74rem var(--mono); color:var(--muted) }
-table { border-collapse:collapse; width:100%; font-size:.88rem } th,td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid var(--line); min-width:120px } th { font:500 .74rem var(--mono); color:var(--muted) }
-td.id,th.id { min-width:60px; font-family:var(--mono) } td.wide { min-width:300px }
-.srcs { columns:2 340px; column-gap:28px; font-size:.86rem; list-style:none; padding:0 } .srcs li { break-inside:avoid; padding:3px 0; overflow-wrap:anywhere }
+button { font:inherit; color:inherit }
+a { color:var(--focus); text-underline-offset:2px }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+.skip { position:absolute; left:-9999px }
+.skip:focus { left:16px; top:8px; background:var(--surface); color:var(--ink); border:2px solid var(--focus); border-radius:4px; padding:8px 12px; z-index:40 }
+
+/* Persistent slim navigation bar */
+.topbar { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--line) }
+.topbar-in { max-width:1360px; margin:0 auto; padding:0 16px; min-height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:12px }
+.brand { font-weight:700; font-size:.95rem; letter-spacing:-.01em; color:var(--ink); text-decoration:none; padding:10px 4px; white-space:nowrap }
+.brand:hover { color:var(--focus) }
+.nav { display:flex; align-items:center; gap:4px; flex-wrap:nowrap }
+.nav a { color:var(--muted); text-decoration:none; font-size:.875rem; font-weight:500; padding:10px 10px; border-bottom:2px solid transparent; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center }
+.nav a:hover { color:var(--ink) }
+.nav a[aria-current="location"] { color:var(--ink); font-weight:600; border-bottom-color:var(--focus) }
+
+/* Page shell */
+.wrap { max-width:1360px; margin:0 auto; padding:14px 16px 64px; display:grid; gap:30px; grid-template-columns:minmax(0,1fr) }
+.workspace { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+section, .workspace { scroll-margin-top:calc(var(--nav-h) + 8px) }
+
+/* Compact masthead */
+.masthead { display:grid; gap:4px; scroll-margin-top:calc(var(--nav-h) + 8px) }
+h1,h2,h3 { margin:0; line-height:1.2; letter-spacing:-.012em }
+h1 { font-size:clamp(1.28rem, 1.9vw, 1.65rem); font-weight:700 }
+h2 { font-size:1.3rem; font-weight:650 }
+h3 { font-size:1.1rem; font-weight:650 }
+.subrow { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px 20px }
+.lead { max-width:74ch; color:var(--ink); font-size:.94rem }
+.counts { font-size:.84rem; color:var(--muted); white-space:nowrap }
+p { margin:0 }
+.muted { color:var(--muted) }
 #err { color:var(--vary); font-weight:600 }
+
+/* Integrated filter & legend toolbar */
+.filters-box { background:var(--surface); border:1px solid var(--line); border-radius:6px }
+.filters-sum { list-style:none; cursor:pointer; padding:0 12px; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:600; font-size:.9rem; color:var(--ink) }
+.filters-sum::-webkit-details-marker { display:none }
+.filters-sum-meta { font-size:.82rem; font-weight:500; color:var(--muted); display:inline-flex; align-items:center; gap:6px }
+.chev { width:14px; height:14px; transition:transform .12s ease }
+.filters-box[open] .chev { transform:rotate(180deg) }
+.filters-body { padding:8px 10px; display:grid; gap:8px; border-top:1px solid var(--line) }
+@media (min-width:721px) {
+  .filters-sum { display:none }
+  .filters-body { border-top:0; padding:8px 10px }
+}
+.row { display:flex; flex-wrap:wrap; gap:6px 7px; align-items:center }
+
+/* Filter toggle buttons (explicit on/off state, sans body + mono code) */
+.chip { font:400 .82rem/1.25 var(--body); border:1px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:6px; padding:4px 9px; min-height:31px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; text-align:left }
+.chip:hover { border-color:var(--ink); background:var(--surface-2) }
+.chip .code { font:600 .8rem var(--mono); white-space:nowrap }
+.chip .chk { width:15px; height:15px; flex:0 0 15px; border-radius:3px; border:1.5px solid var(--ctrl-line); background:var(--surface); display:inline-flex; align-items:center; justify-content:center }
+.chip[aria-pressed="true"] { background:var(--focus-soft); border-color:var(--focus) }
+.chip[aria-pressed="true"] .chk { background:var(--focus); border-color:var(--focus); color:var(--surface) }
+.chip[aria-pressed="false"] { border-style:dashed; color:var(--muted); background:var(--surface) }
+.chip[aria-pressed="false"] .chk svg { opacity:0 }
+.chip-mark { font-weight:500 }
+.chip-mark[aria-pressed="false"] { border-style:solid; color:var(--ink); background:var(--surface) }
+.chip-mark[aria-pressed="true"] { background:var(--vary-soft); border-color:var(--vary); color:var(--ink) }
+.chip-mark[aria-pressed="true"] .chk { background:var(--vary); border-color:var(--vary); color:var(--surface) }
+
+/* Main map + detail panel grid */
+.main { display:grid; grid-template-columns:minmax(0,1fr) 390px; gap:16px; align-items:start }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:6px; min-width:0 }
+.map-card { overflow:hidden }
+.map-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:7px 12px; border-top:1px solid var(--line); background:var(--surface-2) }
+.cats-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; font-size:.8rem; color:var(--ink) }
+.eyebrow { font:600 .72rem/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
+.cat-item { display:inline-flex; align-items:center; gap:5px; white-space:nowrap }
+.swatch { width:11px; height:11px; border-radius:50%; border:1px solid var(--ctrl-line); display:inline-block; flex:0 0 11px }
+.zoom-ctrls { display:inline-flex; align-items:center; gap:4px; margin-left:auto }
+.zbtn { min-width:30px; min-height:28px; padding:2px 8px; border:1px solid var(--ctrl-line); border-radius:5px; background:var(--surface); color:var(--ink); font:600 .8rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center }
+.zbtn:hover { background:var(--surface-2); border-color:var(--ink) }
+.map-stage { overflow:hidden; position:relative; background:var(--surface); touch-action:pan-y }
+.map-stage.zoomed { cursor:grab; touch-action:none }
+.map-stage.dragging { cursor:grabbing }
+#map { display:block; width:100%; height:auto }
+
+/* SVG graph styling */
+.edge { fill:none; stroke-linecap:round }
+.edge.sel { stroke-width:4.5 }
+.hit { fill:none; stroke:transparent; stroke-width:16; cursor:pointer; outline:none }
+.hit:focus-visible { stroke:var(--focus); stroke-opacity:.45 }
+.node { cursor:pointer; outline:none }
+.node rect.card-bg { stroke:var(--node-stroke); stroke-width:1.25 }
+.node:hover rect.card-bg { stroke:var(--ink); stroke-width:1.6 }
+.node.sel rect.card-bg, .node:focus-visible rect.card-bg { stroke:var(--focus); stroke-width:2.6 }
+.nid { font:600 13.5px var(--mono); fill:var(--ink) }
+.nname { font:500 12.5px var(--body); fill:var(--nname) }
+.node .ring { fill:none; stroke:var(--vary); stroke-width:2.2; stroke-dasharray:4 3; display:none }
+.showvar .varies .ring { display:block }
+/* Dimmed state: recess unselected edges softly, keep unselected nodes neutral & AA-readable */
+.dim .eg:not(.on) { opacity:.2 }
+.dim .node:not(.on) rect.card-bg { fill:var(--dim-fill) !important; stroke:var(--dim-stroke); stroke-width:1 }
+.dim .node:not(.on):hover rect.card-bg { stroke:var(--ink); stroke-width:1.4 }
+.dim .node:not(.on) .nid { fill:var(--dim-nid) }
+.dim .node:not(.on) .nname { fill:var(--dim-nname) }
+
+/* Detail panel */
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; gap:14px; position:sticky; top:calc(var(--nav-h) + 12px); max-height:calc(100vh - var(--nav-h) - 24px); overflow:auto }
+.panel-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px }
+.panel-head { display:grid; gap:4px; min-width:0 }
+.panel-head h2 { outline:none; font-size:1.22rem }
+.panel-head h2:focus-visible { outline:2px solid var(--focus); outline-offset:3px; border-radius:3px }
+.panel-close { flex:0 0 auto; border:1px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:5px; padding:4px 10px; min-height:32px; font-size:.82rem; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:5px }
+.panel-close:hover { background:var(--surface-2); border-color:var(--ink) }
+dl { margin:0; display:grid; gap:13px }
+dt { font:600 .72rem/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
+dd { margin:3px 0 0; overflow-wrap:anywhere }
+.badge { font:600 .74rem/1.2 var(--mono); border:1.5px solid var(--bcol,var(--ctrl-line)); background:color-mix(in srgb,var(--bcol,var(--line)) 11%,var(--surface)); color:var(--ink); border-radius:4px; padding:1px 6px; white-space:nowrap; display:inline-block }
+.quote { border-left:3px solid var(--ctrl-line); padding-left:11px; margin-top:6px }
+.quote:first-child { margin-top:2px }
+ul { margin:0; padding-left:1.25em; display:grid; gap:4px }
+ul.plain { list-style:none; padding:0; display:grid; gap:6px }
+.rel-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 7px }
+.link { background:none; border:0; padding:1px 2px; border-radius:3px; cursor:pointer; color:var(--focus); font-family:var(--mono); font-weight:600; font-size:.9em; text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; text-align:left }
+.link:hover { background:var(--focus-soft) }
+.panel-head h2 .link { font-size:inherit; padding:0 2px }
+.edge-links { display:inline-flex; flex-wrap:wrap; gap:6px }
+
+/* Sections: About, Tables, Sources */
+.sec { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) }
+.about-card { padding:22px 24px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px 36px; align-items:start }
+.about-col { display:grid; gap:14px }
+.about-open { background:var(--surface-2); border:1px solid var(--line); border-radius:6px; padding:16px 18px; display:grid; gap:10px }
+.about-open ul { gap:7px }
+.kind-list { list-style:none; padding:0; display:grid; gap:8px }
+.kind-list li { display:flex; align-items:baseline; gap:10px }
+
+.box { background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:auto; min-width:0 }
+table { border-collapse:collapse; width:100%; font-size:.88rem }
+th,td { text-align:left; vertical-align:top; padding:10px 13px; border-bottom:1px solid var(--line); min-width:116px }
+tr:last-child td { border-bottom:0 }
+thead th { font:600 .74rem/1.3 var(--body); letter-spacing:.05em; text-transform:uppercase; color:var(--muted); background:var(--surface-2); border-bottom:1px solid var(--line) }
+tbody tr:hover td { background:var(--surface-2) }
+td.id,th.id { min-width:62px; font-family:var(--mono) }
+td.wide { min-width:280px }
+#tables td:last-child, #tables th:last-child { white-space:nowrap; min-width:130px }
+
+.srcs-card { padding:18px 22px }
+.srcs { columns:2 360px; column-gap:32px; font-size:.88rem; list-style:none; padding:0; display:block }
+.srcs li { break-inside:avoid; padding:4px 0; overflow-wrap:anywhere }
+footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
+
+/* Responsive layout */
+@media (max-width:1020px) {
+  .main { grid-template-columns:minmax(0,1fr) }
+  .panel { position:static; max-height:none }
+  .about-card { grid-template-columns:minmax(0,1fr); padding:18px }
+}
+@media (max-width:720px) {
+  .topbar-in { padding:0 10px; gap:6px }
+  .nav { gap:0 }
+  .nav a { padding:10px 7px; font-size:.84rem }
+  .wrap { padding:10px 12px 48px; gap:24px }
+  .workspace { gap:8px }
+  .counts { white-space:normal }
+  .chip { min-height:44px; padding:8px 11px; width:100% }
+  .zbtn { min-width:44px; min-height:44px; padding:4px 10px; font-size:.88rem }
+  .panel-close { min-height:44px; min-width:44px; padding:8px 12px }
+  .map-bar { padding:8px 10px }
+  .panel { padding:14px }
+  .rel-row .link { padding:6px 4px }
+  .srcs-card { padding:14px 16px }
+  .srcs { columns:1 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .chev { transition:none }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#tables">Skip the map</a>
+<div class="topbar">
+ <div class="topbar-in">
+  <a class="brand" href="#top">Atlas</a>
+  <nav class="nav" aria-label="Primary">
+   <a href="#map-section" aria-current="location">Map</a>
+   <a href="#about">About</a>
+   <a href="#tables">Tables</a>
+   <a href="#sources">Sources</a>
+  </nav>
+ </div>
+</div>
 <div class="wrap">
- <header class="prose"><h1>Atlas of formulations of quantum mechanics</h1>
- <p>Formulations of quantum mechanics and relations between them, quoted from publicly available papers. Each relation holds only in its stated class.</p>
- <p class="muted" id="counts"></p><p id="err" hidden></p></header>
- <div class="row" id="kinds" role="group" aria-label="Show relations of kind"></div>
- <div class="row" id="cats"></div>
- <main class="main"><div class="box" tabindex="0" role="region" aria-label="Map, scrollable"><svg id="map" role="group" aria-label="Map of formulations and relations"></svg></div>
- <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside></main>
- <section class="prose" id="about"><h2>About</h2>
- <p>The atlas lists formulations of quantum mechanics, the postulates as their sources state them, and the relations between formulations that the sources state. Each relation holds only in its stated class.</p>
- <div id="kindlist"></div>
- <p>Quotes are verbatim in “…”; typography such as superscripts follows the printed page, and nested or broken lines are joined. “p4” after a source key means page 4 of the PDF of the arXiv version listed under Sources. Journal articles and books are cited by section, equation or journal page. Experimental status is reported as printed; where papers disagree, both are quoted and neither is preferred.</p>
- <h3>Open items (not done)</h3>
- <ul><li>Historical primary papers (Born–Jordan, Moyal, Aharonov–Bergmann–Lebowitz, Ghirardi–Rimini–Weber, Wallstrom, Griffiths 1984, Kaiser et al. 1984) were not read.</li>
- <li>Several long sources were read only in the parts quoted: DK beyond its abstract, introduction, conclusions and quoted places; NB beyond chapters 11–16; BG beyond the quoted sections.</li>
- <li>The full proofs of Barandes and of Sorkin were not checked.</li>
- <li>Bounds on collapse from matter-wave interferometry are missing, as is a table of noise models for continuous spontaneous localization.</li>
- <li>There is no complete map of papers that simulate quantum theory with real numbers.</li>
- <li>Statements that no test was found rest on a limited literature search of December 2026.</li></ul></section>
- <section id="tables"><h2>What the rival formulations vary</h2><div class="box" tabindex="0" role="region" aria-label="Table of varied features, scrollable"><table><thead><tr><th>Formulation</th><th>What is varied</th><th>How</th><th>Relations</th></tr></thead><tbody id="varied"></tbody></table></div></section>
- <section><h2>All relations</h2><div class="box" tabindex="0" role="region" aria-label="Table of relations, scrollable"><table><thead><tr><th class="id">Id</th><th>Between</th><th>Kind</th><th>Class or domain</th><th>Statement</th><th>Experimental status</th><th>Sources</th></tr></thead><tbody id="edges"></tbody></table></div></section>
- <section><h2>Sources</h2><ul class="srcs" id="srcs"></ul></section>
+ <div class="workspace" id="map-section">
+  <header class="masthead" id="top">
+   <h1>Atlas of formulations of quantum mechanics</h1>
+   <div class="subrow">
+    <p class="lead">Formulations of quantum mechanics and relations between them, quoted from publicly available papers. Each relation holds only in its stated class.</p>
+    <p class="counts" id="counts"></p>
+   </div>
+   <p id="err" hidden></p>
+  </header>
+  <details class="filters-box" id="filters" open>
+   <summary class="filters-sum"><span>Filters</span><span class="filters-sum-meta"><span id="fcount"></span><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+   <div class="filters-body">
+    <div class="row" id="kinds" role="group" aria-label="Show relations of kind"></div>
+   </div>
+  </details>
+  <main class="main">
+   <div class="card map-card" tabindex="0" role="region" aria-label="Map, scrollable">
+    <div class="map-stage" id="stage">
+     <svg id="map" role="group" aria-label="Map of formulations and relations"></svg>
+    </div>
+    <div class="map-bar">
+     <div class="cats-key" id="cats"></div>
+     <div class="zoom-ctrls" role="group" aria-label="Map zoom">
+      <button type="button" class="zbtn" id="z-out" aria-label="Zoom out">−</button>
+      <button type="button" class="zbtn" id="z-fit" aria-label="Fit map">Fit</button>
+      <button type="button" class="zbtn" id="z-in" aria-label="Zoom in">+</button>
+     </div>
+    </div>
+   </div>
+   <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside>
+  </main>
+ </div>
+ <section class="sec" id="about">
+  <div class="card about-card">
+   <div class="about-col">
+    <h2>About</h2>
+    <p>The atlas lists formulations of quantum mechanics, the postulates as their sources state them, and the relations between formulations that the sources state. Each relation holds only in its stated class.</p>
+    <div id="kindlist"></div>
+    <p>Quotes are verbatim in “…”; typography such as superscripts follows the printed page, and nested or broken lines are joined. “p4” after a source key means page 4 of the PDF of the arXiv version listed under Sources. Journal articles and books are cited by section, equation or journal page. Experimental status is reported as printed; where papers disagree, both are quoted and neither is preferred.</p>
+   </div>
+   <div class="about-open">
+    <h3>Open items (not done)</h3>
+    <ul>
+     <li>Historical primary papers (Born–Jordan, Moyal, Aharonov–Bergmann–Lebowitz, Ghirardi–Rimini–Weber, Wallstrom, Griffiths 1984, Kaiser et al. 1984) were not read.</li>
+     <li>Several long sources were read only in the parts quoted: DK beyond its abstract, introduction, conclusions and quoted places; NB beyond chapters 11–16; BG beyond the quoted sections.</li>
+     <li>The full proofs of Barandes and of Sorkin were not checked.</li>
+     <li>Bounds on collapse from matter-wave interferometry are missing, as is a table of noise models for continuous spontaneous localization.</li>
+     <li>There is no complete map of papers that simulate quantum theory with real numbers.</li>
+     <li>Statements that no test was found rest on a limited literature search of December 2026.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+ <section class="sec" id="tables">
+  <h2>What the rival formulations vary</h2>
+  <div class="box" tabindex="0" role="region" aria-label="Table of varied features, scrollable">
+   <table><thead><tr><th>Formulation</th><th>What is varied</th><th>How</th><th>Relations</th></tr></thead><tbody id="varied"></tbody></table>
+  </div>
+ </section>
+ <section class="sec" id="relations">
+  <h2>All relations</h2>
+  <div class="box" tabindex="0" role="region" aria-label="Table of relations, scrollable">
+   <table><thead><tr><th class="id">Id</th><th>Between</th><th>Kind</th><th>Class or domain</th><th>Statement</th><th>Experimental status</th><th>Sources</th></tr></thead><tbody id="edges"></tbody></table>
+  </div>
+ </section>
+ <section class="sec" id="sources">
+  <h2>Sources</h2>
+  <div class="card srcs-card"><ul class="srcs" id="srcs"></ul></div>
+ </section>
  <footer class="muted">License: data and text <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>, code <a href="LICENSE">MIT</a>; quoted passages remain the work of their authors and are outside both licenses.</footer>
 </div>
 <script>
@@ -82,76 +302,331 @@ Promise.all(FILES.map(f => fetch('data/' + f + '.json').then(r => { if (!r.ok) t
 
 function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const NODE = Object.fromEntries(NODES.map(n => [n.id, n])), CAT = Object.fromEntries(CATS.map(c => [c.id, c])), SRC = Object.fromEntries(SOURCES.map(s => [s.key, s]));
-  // Theme colours come from the data: one custom property per category and per kind.
   const vars = m => CATS.map((c, i) => '--c' + i + ':' + c[m]).concat(KINDS.map((k, i) => '--k' + i + ':' + k[m])).join(';');
   const st = document.createElement('style');
   st.textContent = ':root{' + vars('light') + '}@media (prefers-color-scheme:dark){:root{' + vars('dark') + '}}'; document.head.appendChild(st);
   const kc = k => 'var(--k' + KINDS.findIndex(x => x.id === k) + ')', cc = c => 'var(--c' + CATS.findIndex(x => x.id === c) + ')';
-  const badge = k => '<span class="badge" style="color:' + kc(k) + '">' + esc(k) + '</span>';
-  // Positions: x, y from the data; nodes without them go in rows below the others.
-  let W = 1000, low = 690, free = 0; NODES.forEach(n => { if (n.x != null) { W = Math.max(W, n.x + 100); low = Math.max(low, n.y + 60); } });
-  const extra = NODES.filter(n => n.x == null); extra.forEach(n => { n.x = 120 + (free % 5) * 190; n.y = low + 30 + Math.floor(free / 5) * 80; free++; });
-  const H = low + Math.ceil(extra.length / 5) * 80, svg = $('map'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-  for (let x = 0; x <= W; x += 50) el('line', { x1: x, y1: 0, x2: x, y2: H, stroke: 'var(--grid)' }, svg);
-  for (let y = 0; y <= H; y += 50) el('line', { x1: 0, y1: y, x2: W, y2: y, stroke: 'var(--grid)' }, svg);
-  const gE = el('g', {}, svg), gN = el('g', {}, svg), pairs = {}, eEl = {}, nEl = {};
-  EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
-  const keyed = (g, f) => { g.addEventListener('click', f); g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } }); };
-  Object.values(pairs).forEach(list => list.forEach((e, i) => {
-    const flip = e.from > e.to ? -1 : 1, a = NODE[e.from], b = NODE[e.to], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, off = (i - (list.length - 1) / 2) * 34 * flip;
-    const path = 'M' + a.x + ',' + a.y + ' Q' + ((a.x + b.x) / 2 - dy / len * off) + ',' + ((a.y + b.y) / 2 + dx / len * off) + ' ' + b.x + ',' + b.y, K = KINDS.find(k => k.id === e.kind);
-    const g = el('g', { class: 'eg' }, gE), p = el('path', { d: path, class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
-    const h = el('path', { d: path, class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
-    el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + e.from + ' – ' + e.to; keyed(h, () => select('e', e.id)); eEl[e.id] = { g, p, e };
-  }));
+  const badge = k => '<span class="badge" style="--bcol:' + kc(k) + '">' + esc(k) + '</span>';
+
+  // Responsive filter collapse on narrow viewports
+  const fbox = $('filters');
+  let wasNarrow = window.innerWidth <= 720;
+  fbox.open = !wasNarrow;
+
+  // Base coordinates from data; fallback rows for any unplaced nodes
+  let baseW = 1000, low = 690, free = 0;
+  NODES.forEach(n => { if (n.x != null) { baseW = Math.max(baseW, n.x + 100); low = Math.max(low, n.y + 60); } });
   NODES.forEach(n => {
-    const w = Math.max(92, n.short.length * 6.4 + 18), g = el('g', { class: 'node' + (n.varies ? ' varies' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name, transform: 'translate(' + n.x + ',' + n.y + ')' }, gN);
-    el('rect', { x: -w / 2 - 5, y: -26, width: w + 10, height: 52, rx: 10, class: 'ring' }, g); el('rect', { x: -w / 2, y: -21, width: w, height: 42, rx: 6, fill: cc(n.category) }, g);
-    el('text', { y: -3, 'text-anchor': 'middle', class: 'nid' }, g).textContent = n.id; el('text', { y: 13, 'text-anchor': 'middle', class: 'nname' }, g).textContent = n.short;
-    keyed(g, () => select('n', n.id)); nEl[n.id] = g;
+    if (n.x == null) { n.bx = 120 + (free % 5) * 190; n.by = low + 30 + Math.floor(free / 5) * 80; free++; }
+    else { n.bx = n.x; n.by = n.y; }
   });
+
+  const svg = $('map'), stage = $('stage');
+  const gGrid = el('g', { 'aria-hidden': 'true' }, svg), gE = el('g', {}, svg), gN = el('g', {}, svg);
+  const pairs = {}, eEl = {}, nEl = {};
+  EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
+
+  const keyed = (g, f) => {
+    g.addEventListener('click', () => f(false));
+    g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(true); } });
+  };
+
+  Object.values(pairs).forEach(list => list.forEach((e, i) => {
+    const K = KINDS.find(k => k.id === e.kind);
+    const g = el('g', { class: 'eg' }, gE);
+    const p = el('path', { class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
+    const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
+    el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + e.from + ' – ' + e.to;
+    keyed(h, kb => select('e', e.id, kb, h));
+    eEl[e.id] = { g, p, h, e, idx: i, count: list.length };
+  }));
+
+  const nMeta = {};
+  NODES.forEach(n => {
+    const g = el('g', { class: 'node' + (n.varies ? ' varies' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name }, gN);
+    const ring = el('rect', { rx: 10, class: 'ring' }, g);
+    const bg = el('rect', { rx: 6, fill: cc(n.category), class: 'card-bg' }, g);
+    const tid = el('text', { y: -4, 'text-anchor': 'middle', class: 'nid' }, g); tid.textContent = n.id;
+    const tnm = el('text', { y: 13, 'text-anchor': 'middle', class: 'nname' }, g); tnm.textContent = n.short;
+    keyed(g, kb => select('n', n.id, kb, g));
+    nEl[n.id] = g;
+    nMeta[n.id] = { n, g, ring, bg, tid, tnm, w: 100, h: 46, x: n.bx, y: n.by };
+  });
+
+  // Zoom & pan state
+  let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, zoom = 1, panX = 0, panY = 0, isPortrait = false;
+  function applyVB() {
+    const vw = baseVB.w / zoom, vh = baseVB.h / zoom;
+    const maxPanX = (baseVB.w - vw) / 2, maxPanY = (baseVB.h - vh) / 2;
+    panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+    panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    const vx = baseVB.x + (baseVB.w - vw) / 2 + panX;
+    const vy = baseVB.y + (baseVB.h - vh) / 2 + panY;
+    svg.setAttribute('viewBox', vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
+    stage.classList.toggle('zoomed', zoom > 1.01);
+  }
+  function setZoom(z) {
+    zoom = Math.max(1, Math.min(3, z));
+    if (zoom <= 1.01) { zoom = 1; panX = 0; panY = 0; }
+    applyVB();
+  }
+  $('z-in').addEventListener('click', () => setZoom(zoom * 1.25));
+  $('z-out').addEventListener('click', () => setZoom(zoom / 1.25));
+  $('z-fit').addEventListener('click', () => setZoom(1));
+
+  // Drag to pan when zoomed
+  let drag = null;
+  stage.addEventListener('pointerdown', ev => {
+    if (zoom <= 1.01 || ev.button !== 0 || ev.target.closest('.node,.hit')) return;
+    drag = { x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false };
+    stage.setPointerCapture(ev.pointerId);
+  });
+  stage.addEventListener('pointermove', ev => {
+    if (!drag) return;
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; stage.classList.add('dragging'); }
+    if (!drag.moved) return;
+    const r = svg.getBoundingClientRect();
+    panX = drag.px - dx * (baseVB.w / zoom) / (r.width || 1);
+    panY = drag.py - dy * (baseVB.h / zoom) / (r.height || 1);
+    applyVB();
+  });
+  const endDrag = () => { if (drag) { stage.classList.remove('dragging'); drag = null; } };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  function renderLayout() {
+    const cw = stage.clientWidth || window.innerWidth;
+    isPortrait = cw < 580;
+    const h = isPortrait ? 44 : 46;
+    const padX = isPortrait ? 14 : 20, minW = isPortrait ? 72 : 96;
+    NODES.forEach(n => {
+      const m = nMeta[n.id];
+      const tw = Math.max(m.tid.getComputedTextLength() || n.id.length * 8, m.tnm.getComputedTextLength() || n.short.length * 6.5);
+      m.w = Math.max(minW, Math.ceil(tw) + padX);
+      m.h = h;
+    });
+
+    if (!isPortrait) {
+      NODES.forEach(n => { const m = nMeta[n.id]; m.x = n.bx; m.y = n.by; });
+      // Minimal horizontal collision clearance on desktop if measured labels sit close
+      for (let it = 0; it < 20; it++) {
+        for (let i = 0; i < NODES.length; i++) {
+          for (let j = i + 1; j < NODES.length; j++) {
+            const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
+            const ox = (a.w + b.w) / 2 + 12 - Math.abs(a.x - b.x);
+            const oy = (a.h + b.h) / 2 + 10 - Math.abs(a.y - b.y);
+            if (ox > 0 && oy > 0) {
+              const s = a.x <= b.x ? -1 : 1;
+              a.x += s * ox * 0.5; b.x -= s * ox * 0.5;
+            }
+          }
+        }
+      }
+    } else {
+      // Portrait projection preserving topological regions (top/left/center/right/bottom)
+      const xs = NODES.map(n => n.bx), ys = NODES.map(n => n.by);
+      const minBx = Math.min(...xs), maxBx = Math.max(...xs), minBy = Math.min(...ys), maxBy = Math.max(...ys);
+      const PW = 468, PH = 620;
+      NODES.forEach(n => {
+        const m = nMeta[n.id];
+        m.x = 56 + ((n.bx - minBx) / (maxBx - minBx || 1)) * (PW - 112);
+        m.y = 32 + ((n.by - minBy) / (maxBy - minBy || 1)) * (PH - 64);
+      });
+      for (let it = 0; it < 80; it++) {
+        for (let i = 0; i < NODES.length; i++) {
+          for (let j = i + 1; j < NODES.length; j++) {
+            const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
+            const ox = (a.w + b.w) / 2 + 10 - Math.abs(a.x - b.x);
+            const oy = (a.h + b.h) / 2 + 14 - Math.abs(a.y - b.y);
+            if (ox > 0 && oy > 0) {
+              if (oy <= ox * 1.15) {
+                const s = a.y <= b.y ? -1 : 1;
+                a.y += s * oy * 0.52; b.y -= s * oy * 0.52;
+              } else {
+                const s = a.x <= b.x ? -1 : 1;
+                a.x += s * ox * 0.52; b.x -= s * ox * 0.52;
+              }
+            }
+          }
+        }
+        NODES.forEach(n => {
+          const m = nMeta[n.id];
+          m.x = Math.max(m.w / 2 + 10, Math.min(PW - m.w / 2 - 10, m.x));
+          m.y = Math.max(m.h / 2 + 10, Math.min(PH - m.h / 2 - 10, m.y));
+        });
+      }
+    }
+
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    NODES.forEach(n => {
+      const m = nMeta[n.id];
+      m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')');
+      m.ring.setAttribute('x', -m.w / 2 - 5); m.ring.setAttribute('y', -m.h / 2 - 5);
+      m.ring.setAttribute('width', m.w + 10); m.ring.setAttribute('height', m.h + 10);
+      m.bg.setAttribute('x', -m.w / 2); m.bg.setAttribute('y', -m.h / 2);
+      m.bg.setAttribute('width', m.w); m.bg.setAttribute('height', m.h);
+      x0 = Math.min(x0, m.x - m.w / 2); y0 = Math.min(y0, m.y - m.h / 2);
+      x1 = Math.max(x1, m.x + m.w / 2); y1 = Math.max(y1, m.y + m.h / 2);
+    });
+
+    const pad = isPortrait ? 12 : 24;
+    baseVB = { x: x0 - pad, y: y0 - pad, w: (x1 - x0) + pad * 2, h: (y1 - y0) + pad * 2 };
+
+    // Subtle background grid
+    gGrid.innerHTML = '';
+    const step = 50, gx0 = Math.floor(baseVB.x / step) * step, gy0 = Math.floor(baseVB.y / step) * step;
+    for (let x = gx0; x <= baseVB.x + baseVB.w + step; x += step) el('line', { x1: x, y1: baseVB.y, x2: x, y2: baseVB.y + baseVB.h, stroke: 'var(--grid)' }, gGrid);
+    for (let y = gy0; y <= baseVB.y + baseVB.h + step; y += step) el('line', { x1: baseVB.x, y1: y, x2: baseVB.x + baseVB.w, y2: y, stroke: 'var(--grid)' }, gGrid);
+
+    // Route edges with fanned parallel separation
+    const spread = isPortrait ? 26 : 38, fan = isPortrait ? 3.5 : 5.5;
+    Object.values(eEl).forEach(o => {
+      const e = o.e, flip = e.from > e.to ? -1 : 1;
+      const a = nMeta[e.from], b = nMeta[e.to];
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const slot = (o.idx - (o.count - 1) / 2) * flip;
+      const ax = a.x + nx * slot * fan, ay = a.y + ny * slot * fan;
+      const bx = b.x + nx * slot * fan, by = b.y + ny * slot * fan;
+      const cx = (ax + bx) / 2 + nx * slot * spread, cy = (ay + by) / 2 + ny * slot * spread;
+      const d = 'M' + ax.toFixed(1) + ',' + ay.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + bx.toFixed(1) + ',' + by.toFixed(1);
+      o.p.setAttribute('d', d);
+      o.h.setAttribute('d', d);
+    });
+
+    zoom = 1; panX = 0; panY = 0;
+    applyVB();
+  }
+
+  renderLayout();
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const narrow = window.innerWidth <= 720;
+      if (narrow !== wasNarrow) { wasNarrow = narrow; fbox.open = !narrow; }
+      const nextPortrait = (stage.clientWidth || window.innerWidth) < 580;
+      if (nextPortrait !== isPortrait) renderLayout();
+    }, 80);
+  });
+
+  // Panel rendering & focus management
   const href = s => s.arxiv ? 'https://arxiv.org/abs/' + s.arxiv : s.doi ? 'https://doi.org/' + s.doi : '';
   const a = (u, t) => '<a href="' + esc(u) + '" rel="noopener noreferrer">' + esc(t) + '</a>';
   const cite = s => '<span class="eyebrow">' + esc(s.key) + '</span> ' + esc(s.authors) + ', <i>' + esc(s.title) + '</i>' + (s.ref ? ', ' + esc(s.ref) : s.year ? ' (' + esc(s.year) + ')' : '') + (s.arxiv ? ', ' + a(href(s), 'arXiv:' + s.arxiv) : '') + (s.doi ? ', ' + a('https://doi.org/' + s.doi, 'doi:' + s.doi) : '');
   const srcList = l => '<ul class="plain">' + l.map(s => '<li>' + cite(SRC[s.key]) + (s.place ? ' — ' + esc(s.place) : '') + '</li>').join('') + '</ul>';
-  const nb = id => '<button class="link" data-node="' + esc(id) + '">' + esc(id) + '</button>', eb = id => '<button class="link" data-edge="' + esc(id) + '">' + esc(id) + '</button>';
+  const nb = id => '<button type="button" class="link" data-node="' + esc(id) + '">' + esc(id) + '</button>';
+  const eb = id => '<button type="button" class="link" data-edge="' + esc(id) + '">' + esc(id) + '</button>';
   const row = (t, v) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>';
   const uniq = l => [...new Set(l.map(q => q.key))].map(key => ({ key }));
+  const closeBtn = '<button type="button" class="panel-close" id="close-panel" aria-label="Close">Close <span aria-hidden="true">×</span></button>';
+
   function nodePanel(n) {
     const es = EDGES.filter(e => e.from === n.id || e.to === n.id);
-    return '<div><span class="eyebrow">' + esc(CAT[n.category].label) + '</span><h2>' + esc(n.name) + '</h2></div><dl>' + row('Postulates (summary)', esc(n.postulates)) +
+    return '<div class="panel-top"><div class="panel-head"><span class="eyebrow">' + esc(CAT[n.category].label) + '</span><h2 tabindex="-1">' + esc(n.name) + '</h2></div>' + closeBtn + '</div><dl>' +
+      row('Postulates (summary)', esc(n.postulates)) +
       row('As print states them', n.quotes.map(q => '<p class="quote">“' + esc(q.text) + '” <span class="muted">(' + esc(q.key) + ' ' + esc(q.place) + ')</span></p>').join('')) +
-      (n.varies ? row('What it varies', '<ul>' + n.varies.map(v => '<li>' + esc(v.what) + ': ' + esc(v.how) + ' ' + v.edges.map(eb).join('') + '</li>').join('') + '</ul>') : '') +
-      row('Relations (' + es.length + ')', '<ul class="plain">' + es.map(e => { const o = e.from === n.id ? e.to : e.from; return '<li>' + eb(e.id) + badge(e.kind) + ' ' + nb(o) + esc(NODE[o].short) + '</li>'; }).join('') + '</ul>') + row('Sources', srcList(uniq(n.quotes))) + '</dl>';
+      (n.varies ? row('What it varies', '<ul>' + n.varies.map(v => '<li>' + esc(v.what) + ': ' + esc(v.how) + ' <span class="edge-links">' + v.edges.map(eb).join('') + '</span></li>').join('') + '</ul>') : '') +
+      row('Relations (' + es.length + ')', '<ul class="plain">' + es.map(e => { const o = e.from === n.id ? e.to : e.from; return '<li class="rel-row">' + eb(e.id) + badge(e.kind) + nb(o) + '<span>' + esc(NODE[o].short) + '</span></li>'; }).join('') + '</ul>') +
+      row('Sources', srcList(uniq(n.quotes))) + '</dl>';
   }
   function edgePanel(e) {
-    return '<div><span class="eyebrow">Relation ' + esc(e.id) + '</span><h2>' + nb(e.from) + (e.reading ? ' (' + esc(e.reading) + ') ' : '') + ' – ' + nb(e.to) + ' ' + badge(e.kind) + '</h2><p class="muted">' + esc(KINDS.find(k => k.id === e.kind).label) + '</p></div><dl>' +
-      row('Class or domain', esc(e.class)) + row('Statement', esc(e.statement)) + (e.status ? row('Experimental status', esc(e.status)) : '') + row('Sources and places', srcList(e.sources)) + '</dl>';
+    return '<div class="panel-top"><div class="panel-head"><span class="eyebrow">Relation ' + esc(e.id) + '</span><h2 tabindex="-1">' + nb(e.from) + (e.reading ? ' (' + esc(e.reading) + ')' : '') + ' – ' + nb(e.to) + ' ' + badge(e.kind) + '</h2><p class="muted">' + esc(KINDS.find(k => k.id === e.kind).label) + '</p></div>' + closeBtn + '</div><dl>' +
+      row('Class or domain', esc(e.class)) + row('Statement', esc(e.statement)) +
+      (e.status ? row('Experimental status', esc(e.status)) : '') +
+      row('Sources and places', srcList(e.sources)) + '</dl>';
   }
+
   const panel = $('panel');
   const home = () => '<span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it; press Escape to clear.</p><p class="muted">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</p>';
-  function select(t, id) {
-    Object.values(nEl).forEach(g => g.classList.remove('sel', 'on')); Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
-    svg.classList.toggle('dim', !!t); if (!t) { panel.innerHTML = home(); return; }
+
+  let activeSel = null, returnEl = null;
+  function select(t, id, moveFocus, triggerEl) {
+    Object.values(nEl).forEach(g => g.classList.remove('sel', 'on'));
+    Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
+    svg.classList.toggle('dim', !!t);
+    if (!t) {
+      const prev = returnEl || (activeSel && (activeSel.t === 'n' ? nEl[activeSel.id] : eEl[activeSel.id].h));
+      activeSel = null; returnEl = null;
+      panel.innerHTML = home();
+      if (moveFocus && prev && prev.isConnected) prev.focus({ preventScroll: true });
+      return;
+    }
+    activeSel = { t, id };
+    if (triggerEl) returnEl = triggerEl;
+    else returnEl = t === 'n' ? nEl[id] : eEl[id].h;
     const mark = e => { eEl[e.id].g.classList.add('on'); nEl[e.from].classList.add('on'); nEl[e.to].classList.add('on'); };
     if (t === 'n') { nEl[id].classList.add('sel', 'on'); EDGES.filter(e => e.from === id || e.to === id).forEach(mark); panel.innerHTML = nodePanel(NODE[id]); }
     else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
     panel.scrollTop = 0;
+    if (moveFocus) { const h2 = panel.querySelector('h2'); if (h2) h2.focus({ preventScroll: true }); }
   }
-  document.addEventListener('click', ev => { const b = ev.target.closest('[data-edge],[data-node]'); if (!b) return; const t = b.dataset.edge ? 'e' : 'n'; select(t, b.dataset.edge || b.dataset.node); if (b.closest('table')) panel.scrollIntoView({ block: 'nearest' }); });
-  svg.addEventListener('click', ev => { if (ev.target === svg || ev.target.tagName === 'line') select(); });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') select(); });
+
+  document.addEventListener('click', ev => {
+    if (ev.target.closest('#close-panel')) { select(null, null, true); return; }
+    const b = ev.target.closest('[data-edge],[data-node]'); if (!b) return;
+    const t = b.dataset.edge ? 'e' : 'n', id = b.dataset.edge || b.dataset.node;
+    const fromTable = !!b.closest('table');
+    select(t, id, ev.detail === 0 || fromTable, fromTable ? b : (t === 'n' ? nEl[id] : eEl[id].h));
+    if (fromTable) panel.scrollIntoView({ block: 'nearest' });
+  });
+  svg.addEventListener('click', ev => {
+    if (ev.target === svg || ev.target.tagName === 'line') select();
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && activeSel) select(null, null, true);
+  });
+
   // Controls, counts, legends
+  const chkSvg = '<span class="chk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.8 5.2L4 7.4L8.3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  const ringSvg = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="3" fill="none" stroke="var(--vary)" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>';
   $('counts').textContent = NODES.length + ' formulations, ' + EDGES.length + ' relations: ' + KINDS.map(k => EDGES.filter(e => e.kind === k.id).length + ' ' + k.id).join(', ') + '.';
-  $('kinds').innerHTML = KINDS.map(k => '<button class="chip" aria-pressed="true" data-k="' + esc(k.id) + '"><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="' + kc(k.id) + '" stroke-width="' + k.width + '"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/></svg>' + esc(k.id) + ' · ' + esc(k.label) + '</button>').join('') + '<button class="chip" id="mark" aria-pressed="false">Mark formulations that vary a feature</button>';
-  $('kindlist').innerHTML = '<ul>' + KINDS.map(k => '<li>' + badge(k.id) + ' ' + esc(k.label) + '.</li>').join('') + '</ul>';
-  $('cats').innerHTML = '<span class="eyebrow">Categories</span>' + CATS.map(c => '<span class="chip" style="background:' + cc(c.id) + ';cursor:default">' + esc(c.label) + '</span>').join('');
-  $('kinds').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v);
+  $('kinds').innerHTML = KINDS.map(k =>
+    '<button type="button" class="chip" aria-pressed="true" data-k="' + esc(k.id) + '">' + chkSvg +
+    '<svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="' + kc(k.id) + '" stroke-width="' + k.width + '"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/></svg>' +
+    '<span class="code">' + esc(k.id) + '</span><span>· ' + esc(k.label) + '</span></button>'
+  ).join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
+
+  const updateFcount = () => {
+    const on = document.querySelectorAll('#kinds button[data-k][aria-pressed="true"]').length;
+    $('fcount').textContent = on < KINDS.length ? on + '/' + KINDS.length : '';
+  };
+  updateFcount();
+
+  $('kindlist').innerHTML = '<ul class="kind-list">' + KINDS.map(k => '<li>' + badge(k.id) + '<span>' + esc(k.label) + '.</span></li>').join('') + '</ul>';
+  $('cats').innerHTML = '<span class="eyebrow">Categories</span>' + CATS.map(c => '<span class="cat-item"><span class="swatch" style="background:' + cc(c.id) + '" aria-hidden="true"></span>' + esc(c.label) + '</span>').join('');
+
+  $('kinds').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const v = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(v));
     if (b.id === 'mark') { svg.classList.toggle('showvar', v); return; }
-    const k = b.dataset.k; Object.values(eEl).forEach(o => { if (o.e.kind === k) o.g.style.display = v ? '' : 'none'; }); document.querySelectorAll('#edges tr').forEach(tr => { if (tr.dataset.k === k) tr.hidden = !v; }); });
-  $('varied').innerHTML = NODES.filter(n => n.varies).map(n => n.varies.map(v => '<tr><td>' + nb(n.id) + ' ' + esc(n.name) + '</td><td>' + esc(v.what) + '</td><td>' + esc(v.how) + '</td><td>' + v.edges.map(eb).join('') + '</td></tr>').join('')).join('');
+    const k = b.dataset.k;
+    Object.values(eEl).forEach(o => { if (o.e.kind === k) o.g.style.display = v ? '' : 'none'; });
+    document.querySelectorAll('#edges tr').forEach(tr => { if (tr.dataset.k === k) tr.hidden = !v; });
+    updateFcount();
+  });
+
+  $('varied').innerHTML = NODES.filter(n => n.varies).map(n => n.varies.map(v => '<tr><td>' + nb(n.id) + ' ' + esc(n.name) + '</td><td>' + esc(v.what) + '</td><td>' + esc(v.how) + '</td><td><span class="edge-links">' + v.edges.map(eb).join('') + '</span></td></tr>').join('')).join('');
   $('edges').innerHTML = EDGES.map(e => '<tr data-k="' + esc(e.kind) + '"><td class="id">' + eb(e.id) + '</td><td>' + esc(e.from) + (e.reading ? ' (' + esc(e.reading) + ')' : '') + ' – ' + esc(e.to) + '</td><td>' + badge(e.kind) + '</td><td class="wide">' + esc(e.class) + '</td><td class="wide">' + esc(e.statement) + '</td><td class="wide">' + esc(e.status || '—') + '</td><td>' + e.sources.map(s => esc(s.key + ' ' + s.place)).join('; ') + '</td></tr>').join('');
   $('srcs').innerHTML = SOURCES.map(s => '<li>' + cite(s) + '</li>').join('');
+
+  // Active nav highlighting
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const setNav = id => navLinks.forEach(l => {
+    if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
+    else l.removeAttribute('aria-current');
+  });
+  const navIds = ['map-section', 'about', 'tables', 'sources'];
+  navLinks.forEach(l => l.addEventListener('click', () => setNav(l.getAttribute('href').slice(1))));
+  const updateNavOnScroll = () => {
+    const y = window.scrollY + 120;
+    let cur = navIds[0];
+    for (const id of navIds) { const s = $(id); if (s && s.offsetTop <= y) cur = id; }
+    setNav(cur);
+  };
+  window.addEventListener('scroll', updateNavOnScroll, { passive: true });
   select();
 }
 </script>
