@@ -33,7 +33,6 @@
   }
 }
 * { box-sizing:border-box }
-html { scroll-behavior:auto }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 var(--body) }
 button { font:inherit; color:inherit }
 a { color:var(--focus); text-underline-offset:2px }
@@ -79,7 +78,7 @@ p { margin:0 }
 .filters-body { padding:8px 10px; display:grid; gap:8px; border-top:1px solid var(--line) }
 @media (min-width:721px) {
   .filters-sum { display:none }
-  .filters-body { border-top:0; padding:8px 10px }
+  .filters-body { border-top:0 }
 }
 .row { display:flex; flex-wrap:wrap; gap:6px 7px; align-items:center }
 
@@ -109,7 +108,7 @@ p { margin:0 }
 .zoom-ctrls { display:inline-flex; align-items:center; gap:4px; margin-left:auto }
 .zbtn { min-width:30px; min-height:28px; padding:2px 8px; border:1px solid var(--ctrl-line); border-radius:5px; background:var(--surface); color:var(--ink); font:600 .8rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center }
 .zbtn:hover { background:var(--surface-2); border-color:var(--ink) }
-.map-stage { overflow:hidden; position:relative; background:var(--surface); touch-action:pan-y }
+.map-stage { overflow:clip; position:relative; background:var(--surface); touch-action:pan-y }
 .map-stage.zoomed { cursor:grab; touch-action:none }
 .map-stage.dragging { cursor:grabbing }
 #map { display:block; width:100%; height:auto }
@@ -118,13 +117,16 @@ p { margin:0 }
 .edge { fill:none; stroke-linecap:round }
 .edge.sel { stroke-width:4.5 }
 .hit { fill:none; stroke:transparent; stroke-width:16; cursor:pointer; outline:none }
-.hit:focus-visible { stroke:var(--focus); stroke-opacity:.45 }
+.hit:focus-visible { stroke:var(--focus); stroke-opacity:.72 }
 .node { cursor:pointer; outline:none }
+.node rect.nhit { fill:transparent; stroke:none; pointer-events:all }
 .node rect.card-bg { stroke:var(--node-stroke); stroke-width:1.25 }
 .node:hover rect.card-bg { stroke:var(--ink); stroke-width:1.6 }
 .node.sel rect.card-bg, .node:focus-visible rect.card-bg { stroke:var(--focus); stroke-width:2.6 }
-.nid { font:600 13.5px var(--mono); fill:var(--ink) }
-.nname { font:500 12.5px var(--body); fill:var(--nname) }
+.nid { font:600 14px var(--mono); fill:var(--ink) }
+.nname { font:500 13.5px var(--body); fill:var(--nname) }
+#map.portrait .nid { font-size:14.5px }
+#map.portrait .nname { font-size:14px }
 .node .ring { fill:none; stroke:var(--vary); stroke-width:2.2; stroke-dasharray:4 3; display:none }
 .showvar .varies .ring { display:block }
 /* Dimmed state: recess unselected edges softly, keep unselected nodes neutral & AA-readable */
@@ -135,10 +137,10 @@ p { margin:0 }
 .dim .node:not(.on) .nname { fill:var(--dim-nname) }
 
 /* Detail panel */
-.panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; gap:14px; position:sticky; top:calc(var(--nav-h) + 12px); max-height:calc(100vh - var(--nav-h) - 24px); overflow:auto }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; gap:14px; position:sticky; top:calc(var(--nav-h) + 12px); max-height:calc(100vh - var(--nav-h) - 24px); overflow:auto; scroll-margin-top:calc(var(--nav-h) + 12px) }
 .panel-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px }
 .panel-head { display:grid; gap:4px; min-width:0 }
-.panel-head h2 { outline:none; font-size:1.22rem }
+.panel-head h2 { outline:none; font-size:1.22rem; scroll-margin-top:calc(var(--nav-h) + 20px) }
 .panel-head h2:focus-visible { outline:2px solid var(--focus); outline-offset:3px; border-radius:3px }
 .panel-close { flex:0 0 auto; border:1px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:5px; padding:4px 10px; min-height:32px; font-size:.82rem; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:5px }
 .panel-close:hover { background:var(--surface-2); border-color:var(--ink) }
@@ -151,7 +153,7 @@ dd { margin:3px 0 0; overflow-wrap:anywhere }
 ul { margin:0; padding-left:1.25em; display:grid; gap:4px }
 ul.plain { list-style:none; padding:0; display:grid; gap:6px }
 .rel-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 7px }
-.link { background:none; border:0; padding:1px 2px; border-radius:3px; cursor:pointer; color:var(--focus); font-family:var(--mono); font-weight:600; font-size:.9em; text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; text-align:left }
+.link { background:none; border:0; padding:1px 2px; border-radius:3px; cursor:pointer; color:var(--focus); font-family:var(--mono); font-weight:600; font-size:.9em; text-decoration:underline; text-underline-offset:2px; text-decoration-thickness:1px; text-align:left; scroll-margin-top:calc(var(--nav-h) + 16px) }
 .link:hover { background:var(--focus-soft) }
 .panel-head h2 .link { font-size:inherit; padding:0 2px }
 .edge-links { display:inline-flex; flex-wrap:wrap; gap:6px }
@@ -198,7 +200,8 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .panel-close { min-height:44px; min-width:44px; padding:8px 12px }
   .map-bar { padding:8px 10px }
   .panel { padding:14px }
-  .rel-row .link { padding:6px 4px }
+  .rel-row { align-items:center; gap:4px 6px }
+  .rel-row .link { min-width:44px; min-height:44px; padding:6px 8px; display:inline-flex; align-items:center; justify-content:center }
   .srcs-card { padding:14px 16px }
   .srcs { columns:1 }
 }
@@ -321,7 +324,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     else { n.bx = n.x; n.by = n.y; }
   });
 
-  const svg = $('map'), stage = $('stage');
+  const svg = $('map'), stage = $('stage'), mapCard = stage.parentElement;
   const gGrid = el('g', { 'aria-hidden': 'true' }, svg), gE = el('g', {}, svg), gN = el('g', {}, svg);
   const pairs = {}, eEl = {}, nEl = {};
   EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
@@ -331,39 +334,32 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(true); } });
   };
 
-  Object.values(pairs).forEach(list => list.forEach((e, i) => {
-    const K = KINDS.find(k => k.id === e.kind);
-    const g = el('g', { class: 'eg' }, gE);
-    const p = el('path', { class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
-    const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
-    el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + e.from + ' – ' + e.to;
-    keyed(h, kb => select('e', e.id, kb, h));
-    eEl[e.id] = { g, p, h, e, idx: i, count: list.length };
-  }));
-
-  const nMeta = {};
-  NODES.forEach(n => {
-    const g = el('g', { class: 'node' + (n.varies ? ' varies' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name }, gN);
-    const ring = el('rect', { rx: 10, class: 'ring' }, g);
-    const bg = el('rect', { rx: 6, fill: cc(n.category), class: 'card-bg' }, g);
-    const tid = el('text', { y: -4, 'text-anchor': 'middle', class: 'nid' }, g); tid.textContent = n.id;
-    const tnm = el('text', { y: 13, 'text-anchor': 'middle', class: 'nname' }, g); tnm.textContent = n.short;
-    keyed(g, kb => select('n', n.id, kb, g));
-    nEl[n.id] = g;
-    nMeta[n.id] = { n, g, ring, bg, tid, tnm, w: 100, h: 46, x: n.bx, y: n.by };
-  });
-
   // Zoom & pan state
   let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, zoom = 1, panX = 0, panY = 0, isPortrait = false;
+  function curVB() {
+    const vw = baseVB.w / zoom, vh = baseVB.h / zoom;
+    const vx = baseVB.x + (baseVB.w - vw) / 2 + panX;
+    const vy = baseVB.y + (baseVB.h - vh) / 2 + panY;
+    return { x: vx, y: vy, w: vw, h: vh };
+  }
   function applyVB() {
     const vw = baseVB.w / zoom, vh = baseVB.h / zoom;
     const maxPanX = (baseVB.w - vw) / 2, maxPanY = (baseVB.h - vh) / 2;
     panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
     panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
-    const vx = baseVB.x + (baseVB.w - vw) / 2 + panX;
-    const vy = baseVB.y + (baseVB.h - vh) / 2 + panY;
-    svg.setAttribute('viewBox', vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
+    const vb = curVB();
+    svg.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
     stage.classList.toggle('zoomed', zoom > 1.01);
+  }
+  function panIntoView(x, y, hw, hh) {
+    if (zoom <= 1.01) return;
+    const vb = curVB(), pad = 10;
+    if (x - hw < vb.x + pad || x + hw > vb.x + vb.w - pad || y - hh < vb.y + pad || y + hh > vb.y + vb.h - pad) {
+      panX = x - (baseVB.x + baseVB.w / 2);
+      panY = y - (baseVB.y + baseVB.h / 2);
+      applyVB();
+    }
+    ensureInView(stage);
   }
   function setZoom(z) {
     zoom = Math.max(1, Math.min(3, z));
@@ -373,36 +369,85 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   $('z-in').addEventListener('click', () => setZoom(zoom * 1.25));
   $('z-out').addEventListener('click', () => setZoom(zoom / 1.25));
   $('z-fit').addEventListener('click', () => setZoom(1));
+  mapCard.addEventListener('keydown', ev => {
+    if (ev.target !== mapCard || zoom <= 1.01) return;
+    const stepX = (baseVB.w / zoom) * 0.18, stepY = (baseVB.h / zoom) * 0.18;
+    if (ev.key === 'ArrowLeft') panX -= stepX;
+    else if (ev.key === 'ArrowRight') panX += stepX;
+    else if (ev.key === 'ArrowUp') panY -= stepY;
+    else if (ev.key === 'ArrowDown') panY += stepY;
+    else return;
+    ev.preventDefault();
+    applyVB();
+  });
 
-  // Drag to pan when zoomed
-  let drag = null;
+  Object.values(pairs).forEach(list => list.forEach((e, i) => {
+    const K = KINDS.find(k => k.id === e.kind);
+    const g = el('g', { class: 'eg' }, gE);
+    const p = el('path', { class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
+    const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
+    el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + e.from + ' – ' + e.to;
+    keyed(h, kb => select('e', e.id, kb, h));
+    h.addEventListener('focus', () => {
+      if (zoom <= 1.01) return;
+      const pt = h.getPointAtLength(h.getTotalLength() / 2);
+      panIntoView(pt.x, pt.y, 12, 12);
+    });
+    eEl[e.id] = { g, p, h, e, idx: i, count: list.length };
+  }));
+
+  const nMeta = {};
+  NODES.forEach(n => {
+    const g = el('g', { class: 'node' + (n.varies ? ' varies' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name }, gN);
+    const nhit = el('rect', { rx: 8, class: 'nhit' }, g);
+    const ring = el('rect', { rx: 10, class: 'ring' }, g);
+    const bg = el('rect', { rx: 6, fill: cc(n.category), class: 'card-bg' }, g);
+    const tid = el('text', { y: -4, 'text-anchor': 'middle', class: 'nid' }, g); tid.textContent = n.id;
+    const tnm = el('text', { y: 14, 'text-anchor': 'middle', class: 'nname' }, g); tnm.textContent = n.short;
+    keyed(g, kb => select('n', n.id, kb, g));
+    g.addEventListener('focus', () => { const m = nMeta[n.id]; panIntoView(m.x, m.y, m.w / 2, m.h / 2); });
+    nEl[n.id] = g;
+    nMeta[n.id] = { n, g, nhit, ring, bg, tid, tnm, w: 100, h: 48, x: n.bx, y: n.by };
+  });
+
+  // Drag to pan when zoomed (capture only after drag threshold so clicks still clear)
+  let drag = null, justDragged = false;
   stage.addEventListener('pointerdown', ev => {
     if (zoom <= 1.01 || ev.button !== 0 || ev.target.closest('.node,.hit')) return;
-    drag = { x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false };
-    stage.setPointerCapture(ev.pointerId);
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false };
   });
   stage.addEventListener('pointermove', ev => {
-    if (!drag) return;
+    if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; stage.classList.add('dragging'); }
+    if (!drag.moved && Math.hypot(dx, dy) > 4) {
+      drag.moved = true;
+      stage.setPointerCapture(ev.pointerId);
+      stage.classList.add('dragging');
+    }
     if (!drag.moved) return;
     const r = svg.getBoundingClientRect();
     panX = drag.px - dx * (baseVB.w / zoom) / (r.width || 1);
     panY = drag.py - dy * (baseVB.h / zoom) / (r.height || 1);
     applyVB();
   });
-  const endDrag = () => { if (drag) { stage.classList.remove('dragging'); drag = null; } };
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); }
+    stage.classList.remove('dragging');
+    drag = null;
+  };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
 
   function renderLayout() {
     const cw = stage.clientWidth || window.innerWidth;
     isPortrait = cw < 580;
-    const h = isPortrait ? 44 : 46;
-    const padX = isPortrait ? 14 : 20, minW = isPortrait ? 72 : 96;
+    svg.classList.toggle('portrait', isPortrait);
+    const h = isPortrait ? 46 : 48;
+    const padX = isPortrait ? 12 : 18, minW = isPortrait ? 74 : 98;
     NODES.forEach(n => {
       const m = nMeta[n.id];
-      const tw = Math.max(m.tid.getComputedTextLength() || n.id.length * 8, m.tnm.getComputedTextLength() || n.short.length * 6.5);
+      const tw = Math.max(m.tid.getComputedTextLength() || n.id.length * 8.5, m.tnm.getComputedTextLength() || n.short.length * 7);
       m.w = Math.max(minW, Math.ceil(tw) + padX);
       m.h = h;
     });
@@ -410,11 +455,11 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     if (!isPortrait) {
       NODES.forEach(n => { const m = nMeta[n.id]; m.x = n.bx; m.y = n.by; });
       // Minimal horizontal collision clearance on desktop if measured labels sit close
-      for (let it = 0; it < 20; it++) {
+      for (let it = 0; it < 24; it++) {
         for (let i = 0; i < NODES.length; i++) {
           for (let j = i + 1; j < NODES.length; j++) {
             const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
-            const ox = (a.w + b.w) / 2 + 12 - Math.abs(a.x - b.x);
+            const ox = (a.w + b.w) / 2 + 10 - Math.abs(a.x - b.x);
             const oy = (a.h + b.h) / 2 + 10 - Math.abs(a.y - b.y);
             if (ox > 0 && oy > 0) {
               const s = a.x <= b.x ? -1 : 1;
@@ -427,20 +472,20 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       // Portrait projection preserving topological regions (top/left/center/right/bottom)
       const xs = NODES.map(n => n.bx), ys = NODES.map(n => n.by);
       const minBx = Math.min(...xs), maxBx = Math.max(...xs), minBy = Math.min(...ys), maxBy = Math.max(...ys);
-      const PW = 468, PH = 620;
+      const PW = 446, PH = 680;
       NODES.forEach(n => {
         const m = nMeta[n.id];
-        m.x = 56 + ((n.bx - minBx) / (maxBx - minBx || 1)) * (PW - 112);
-        m.y = 32 + ((n.by - minBy) / (maxBy - minBy || 1)) * (PH - 64);
+        m.x = 52 + ((n.bx - minBx) / (maxBx - minBx || 1)) * (PW - 104);
+        m.y = 34 + ((n.by - minBy) / (maxBy - minBy || 1)) * (PH - 68);
       });
-      for (let it = 0; it < 80; it++) {
+      for (let it = 0; it < 90; it++) {
         for (let i = 0; i < NODES.length; i++) {
           for (let j = i + 1; j < NODES.length; j++) {
             const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id];
-            const ox = (a.w + b.w) / 2 + 10 - Math.abs(a.x - b.x);
-            const oy = (a.h + b.h) / 2 + 14 - Math.abs(a.y - b.y);
+            const ox = (a.w + b.w) / 2 + 8 - Math.abs(a.x - b.x);
+            const oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
             if (ox > 0 && oy > 0) {
-              if (oy <= ox * 1.15) {
+              if (oy <= ox * 1.2) {
                 const s = a.y <= b.y ? -1 : 1;
                 a.y += s * oy * 0.52; b.y -= s * oy * 0.52;
               } else {
@@ -452,16 +497,20 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
         NODES.forEach(n => {
           const m = nMeta[n.id];
-          m.x = Math.max(m.w / 2 + 10, Math.min(PW - m.w / 2 - 10, m.x));
-          m.y = Math.max(m.h / 2 + 10, Math.min(PH - m.h / 2 - 10, m.y));
+          m.x = Math.max(m.w / 2 + 6, Math.min(PW - m.w / 2 - 6, m.x));
+          m.y = Math.max(m.h / 2 + 8, Math.min(PH - m.h / 2 - 8, m.y));
         });
       }
     }
 
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const hitMinH = isPortrait ? 56 : h;
     NODES.forEach(n => {
       const m = nMeta[n.id];
+      const hw = Math.max(m.w, hitMinH), hh = Math.max(m.h, hitMinH);
       m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')');
+      m.nhit.setAttribute('x', -hw / 2); m.nhit.setAttribute('y', -hh / 2);
+      m.nhit.setAttribute('width', hw); m.nhit.setAttribute('height', hh);
       m.ring.setAttribute('x', -m.w / 2 - 5); m.ring.setAttribute('y', -m.h / 2 - 5);
       m.ring.setAttribute('width', m.w + 10); m.ring.setAttribute('height', m.h + 10);
       m.bg.setAttribute('x', -m.w / 2); m.bg.setAttribute('y', -m.h / 2);
@@ -470,7 +519,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       x1 = Math.max(x1, m.x + m.w / 2); y1 = Math.max(y1, m.y + m.h / 2);
     });
 
-    const pad = isPortrait ? 12 : 24;
+    const pad = isPortrait ? 6 : 16;
     baseVB = { x: x0 - pad, y: y0 - pad, w: (x1 - x0) + pad * 2, h: (y1 - y0) + pad * 2 };
 
     // Subtle background grid
@@ -542,25 +591,32 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const home = () => '<span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it; press Escape to clear.</p><p class="muted">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</p>';
 
   let activeSel = null, returnEl = null;
+  function ensureInView(elm) {
+    if (!elm || !elm.isConnected) return;
+    const r = elm.getBoundingClientRect(), topBar = 58;
+    if (r.top < topBar || r.bottom > window.innerHeight) {
+      const y = window.scrollY + r.top - Math.max(topBar + 8, (window.innerHeight - r.height) / 3);
+      window.scrollTo(0, Math.max(0, y));
+    }
+  }
   function select(t, id, moveFocus, triggerEl) {
     Object.values(nEl).forEach(g => g.classList.remove('sel', 'on'));
     Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
     svg.classList.toggle('dim', !!t);
     if (!t) {
-      const prev = returnEl || (activeSel && (activeSel.t === 'n' ? nEl[activeSel.id] : eEl[activeSel.id].h));
+      const prev = returnEl;
       activeSel = null; returnEl = null;
       panel.innerHTML = home();
-      if (moveFocus && prev && prev.isConnected) prev.focus({ preventScroll: true });
+      if (moveFocus && prev && prev.isConnected) { prev.focus(); ensureInView(prev); }
       return;
     }
     activeSel = { t, id };
-    if (triggerEl) returnEl = triggerEl;
-    else returnEl = t === 'n' ? nEl[id] : eEl[id].h;
+    returnEl = triggerEl || (t === 'n' ? nEl[id] : eEl[id].h);
     const mark = e => { eEl[e.id].g.classList.add('on'); nEl[e.from].classList.add('on'); nEl[e.to].classList.add('on'); };
     if (t === 'n') { nEl[id].classList.add('sel', 'on'); EDGES.filter(e => e.from === id || e.to === id).forEach(mark); panel.innerHTML = nodePanel(NODE[id]); }
     else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
     panel.scrollTop = 0;
-    if (moveFocus) { const h2 = panel.querySelector('h2'); if (h2) h2.focus({ preventScroll: true }); }
+    if (moveFocus) { const h2 = panel.querySelector('h2'); if (h2) { h2.focus(); ensureInView(h2); } }
   }
 
   document.addEventListener('click', ev => {
@@ -569,9 +625,10 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const t = b.dataset.edge ? 'e' : 'n', id = b.dataset.edge || b.dataset.node;
     const fromTable = !!b.closest('table');
     select(t, id, ev.detail === 0 || fromTable, fromTable ? b : (t === 'n' ? nEl[id] : eEl[id].h));
-    if (fromTable) panel.scrollIntoView({ block: 'nearest' });
+    if (fromTable) { panel.scrollIntoView({ block: 'nearest' }); ensureInView(panel.querySelector('h2') || panel); }
   });
   svg.addEventListener('click', ev => {
+    if (justDragged) return;
     if (ev.target === svg || ev.target.tagName === 'line') select();
   });
   document.addEventListener('keydown', ev => {
