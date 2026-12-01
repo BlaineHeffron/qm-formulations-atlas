@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Formulations of quantum mechanics and the relations between them, quoted from public sources.">
+<link rel="icon" href="data:,">
+<title>Atlas of formulations of quantum mechanics</title>
+<style>
+:root { --bg:#eef1f4; --surface:#fff; --ink:#16202b; --muted:#566272; --line:#d3dae2; --grid:#e6ebf0; --focus:#1f5fbf; --vary:#b8461b; color-scheme:light;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace }
+@media (prefers-color-scheme:dark) { :root { --bg:#0e1318; --surface:#151c23; --ink:#e3e9ef; --muted:#98a5b3; --line:#2a3440; --grid:#1c242d; --focus:#7fb0ff; --vary:#ef8a5c; color-scheme:dark } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 var(--body) }
+.wrap { max-width:1320px; margin:0 auto; padding:28px 16px 64px; display:grid; gap:28px; grid-template-columns:minmax(0,1fr) }
+h1,h2,h3 { margin:0; line-height:1.2; text-wrap:balance } h1 { font-size:2rem } h2 { font-size:1.35rem } h3 { font-size:1.05rem }
+p { margin:0 } .prose { display:grid; gap:10px; max-width:78ch } .muted { color:var(--muted) }
+.skip { position:absolute; left:-9999px } .skip:focus { left:16px; top:8px; background:var(--surface); padding:8px; z-index:9 }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+button { font:inherit; color:inherit } :focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+.chip { font:500 .82rem var(--mono); border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; text-align:left }
+.chip[aria-pressed="false"] { opacity:.55 }
+.main { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:20px; align-items:start }
+.box { background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:auto; min-width:0 }
+#map { display:block; width:100%; min-width:680px; height:auto }
+.edge { fill:none; stroke-linecap:round } .edge.sel { stroke-width:5 }
+.hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none } .hit:focus-visible { stroke:var(--focus); stroke-opacity:.4 }
+.node { cursor:pointer; outline:none } .node rect { stroke:var(--line); stroke-width:1.2 } .node:hover rect { stroke:var(--ink) }
+.node.sel rect,.node:focus-visible rect { stroke:var(--focus); stroke-width:2.5 }
+.nid { font:600 12.5px var(--mono); fill:var(--ink) } .nname { font:500 11.5px var(--body); fill:var(--muted) }
+.node .ring { fill:none; stroke:var(--vary); stroke-width:2; stroke-dasharray:3 3; display:none } .showvar .varies .ring { display:block }
+.dim .eg:not(.on),.dim .node:not(.on) { opacity:.16 }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:18px; display:grid; gap:14px; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto }
+@media (max-width:980px) { .main { grid-template-columns:minmax(0,1fr) } .panel { position:static; max-height:none } }
+dl { margin:0; display:grid; gap:12px } dt { font:500 .72rem var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted) } dd { margin:2px 0 0; overflow-wrap:anywhere }
+.badge { font:600 .74rem var(--mono); border:1.5px solid currentColor; border-radius:4px; padding:1px 6px; white-space:nowrap }
+.quote { border-left:3px solid var(--line); padding-left:10px; margin-top:4px }
+ul { margin:0; padding-left:1.2em } ul.plain { list-style:none; padding:0; display:grid; gap:4px }
+.link { background:none; border:0; padding:2px 4px; border-radius:4px; cursor:pointer; color:var(--focus); text-align:left } .link:hover { text-decoration:underline }
+a { color:var(--focus) } .eyebrow { font:500 .74rem var(--mono); color:var(--muted) }
+table { border-collapse:collapse; width:100%; font-size:.88rem } th,td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid var(--line); min-width:120px } th { font:500 .74rem var(--mono); color:var(--muted) }
+td.id,th.id { min-width:60px; font-family:var(--mono) } td.wide { min-width:300px }
+.srcs { columns:2 340px; column-gap:28px; font-size:.86rem; list-style:none; padding:0 } .srcs li { break-inside:avoid; padding:3px 0; overflow-wrap:anywhere }
+#err { color:var(--vary); font-weight:600 }
+</style>
+</head>
+<body>
+<a class="skip" href="#tables">Skip the map</a>
+<div class="wrap">
+ <header class="prose"><h1>Atlas of formulations of quantum mechanics</h1>
+ <p>Formulations of quantum mechanics and relations between them, quoted from publicly available papers. Each relation holds only in its stated class.</p>
+ <p class="muted" id="counts"></p><p id="err" hidden></p></header>
+ <div class="row" id="kinds" role="group" aria-label="Show relations of kind"></div>
+ <div class="row" id="cats"></div>
+ <main class="main"><div class="box" tabindex="0" role="region" aria-label="Map, scrollable"><svg id="map" role="group" aria-label="Map of formulations and relations"></svg></div>
+ <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside></main>
+ <section class="prose" id="about"><h2>About</h2>
+ <p>The atlas lists formulations of quantum mechanics, the postulates as their sources state them, and the relations between formulations that the sources state. Each relation holds only in its stated class.</p>
+ <div id="kindlist"></div>
+ <p>Quotes are verbatim in “…”; typography such as superscripts follows the printed page, and nested or broken lines are joined. “p4” after a source key means page 4 of the PDF of the arXiv version listed under Sources. Journal articles and books are cited by section, equation or journal page. Experimental status is reported as printed; where papers disagree, both are quoted and neither is preferred.</p>
+ <h3>Open items (not done)</h3>
+ <ul><li>Historical primary papers (Born–Jordan, Moyal, Aharonov–Bergmann–Lebowitz, Ghirardi–Rimini–Weber, Wallstrom, Griffiths 1984, Kaiser et al. 1984) were not read.</li>
+ <li>Several long sources were read only in the parts quoted: DK beyond its abstract, introduction, conclusions and quoted places; NB beyond chapters 11–16; BG beyond the quoted sections.</li>
+ <li>The full proofs of Barandes and of Sorkin were not checked.</li>
+ <li>Bounds on collapse from matter-wave interferometry are missing, as is a table of noise models for continuous spontaneous localization.</li>
+ <li>There is no complete map of papers that simulate quantum theory with real numbers.</li>
+ <li>Statements that no test was found rest on a limited literature search of December 2026.</li></ul></section>
+ <section id="tables"><h2>What the rival formulations vary</h2><div class="box" tabindex="0" role="region" aria-label="Table of varied features, scrollable"><table><thead><tr><th>Formulation</th><th>What is varied</th><th>How</th><th>Relations</th></tr></thead><tbody id="varied"></tbody></table></div></section>
+ <section><h2>All relations</h2><div class="box" tabindex="0" role="region" aria-label="Table of relations, scrollable"><table><thead><tr><th class="id">Id</th><th>Between</th><th>Kind</th><th>Class or domain</th><th>Statement</th><th>Experimental status</th><th>Sources</th></tr></thead><tbody id="edges"></tbody></table></div></section>
+ <section><h2>Sources</h2><ul class="srcs" id="srcs"></ul></section>
+ <footer class="muted">License: data and text <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>, code <a href="LICENSE">MIT</a>; quoted passages remain the work of their authors and are outside both licenses.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const FILES = ['categories', 'kinds', 'nodes', 'edges', 'sources'];
+Promise.all(FILES.map(f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f); return r.json(); }))).then(d => start(...d))
+  .catch(e => { $('err').hidden = false; $('err').textContent = 'The data files could not be loaded (' + e.message + '). Serve this folder over HTTP, for example with: python3 -m http.server'; });
+
+function start(CATS, KINDS, NODES, EDGES, SOURCES) {
+  const NODE = Object.fromEntries(NODES.map(n => [n.id, n])), CAT = Object.fromEntries(CATS.map(c => [c.id, c])), SRC = Object.fromEntries(SOURCES.map(s => [s.key, s]));
+  // Theme colours come from the data: one custom property per category and per kind.
+  const vars = m => CATS.map((c, i) => '--c' + i + ':' + c[m]).concat(KINDS.map((k, i) => '--k' + i + ':' + k[m])).join(';');
+  const st = document.createElement('style');
+  st.textContent = ':root{' + vars('light') + '}@media (prefers-color-scheme:dark){:root{' + vars('dark') + '}}'; document.head.appendChild(st);
+  const kc = k => 'var(--k' + KINDS.findIndex(x => x.id === k) + ')', cc = c => 'var(--c' + CATS.findIndex(x => x.id === c) + ')';
+  const badge = k => '<span class="badge" style="color:' + kc(k) + '">' + esc(k) + '</span>';
+  // Positions: x, y from the data; nodes without them go in rows below the others.
+  let W = 1000, low = 690, free = 0; NODES.forEach(n => { if (n.x != null) { W = Math.max(W, n.x + 100); low = Math.max(low, n.y + 60); } });
+  const extra = NODES.filter(n => n.x == null); extra.forEach(n => { n.x = 120 + (free % 5) * 190; n.y = low + 30 + Math.floor(free / 5) * 80; free++; });
+  const H = low + Math.ceil(extra.length / 5) * 80, svg = $('map'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  for (let x = 0; x <= W; x += 50) el('line', { x1: x, y1: 0, x2: x, y2: H, stroke: 'var(--grid)' }, svg);
+  for (let y = 0; y <= H; y += 50) el('line', { x1: 0, y1: y, x2: W, y2: y, stroke: 'var(--grid)' }, svg);
+  const gE = el('g', {}, svg), gN = el('g', {}, svg), pairs = {}, eEl = {}, nEl = {};
+  EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
+  const keyed = (g, f) => { g.addEventListener('click', f); g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } }); };
+  Object.values(pairs).forEach(list => list.forEach((e, i) => {
+    const flip = e.from > e.to ? -1 : 1, a = NODE[e.from], b = NODE[e.to], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, off = (i - (list.length - 1) / 2) * 34 * flip;
+    const path = 'M' + a.x + ',' + a.y + ' Q' + ((a.x + b.x) / 2 - dy / len * off) + ',' + ((a.y + b.y) / 2 + dx / len * off) + ' ' + b.x + ',' + b.y, K = KINDS.find(k => k.id === e.kind);
+    const g = el('g', { class: 'eg' }, gE), p = el('path', { d: path, class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
+    const h = el('path', { d: path, class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
+    el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + e.from + ' – ' + e.to; keyed(h, () => select('e', e.id)); eEl[e.id] = { g, p, e };
+  }));
+  NODES.forEach(n => {
+    const w = Math.max(92, n.short.length * 6.4 + 18), g = el('g', { class: 'node' + (n.varies ? ' varies' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name, transform: 'translate(' + n.x + ',' + n.y + ')' }, gN);
+    el('rect', { x: -w / 2 - 5, y: -26, width: w + 10, height: 52, rx: 10, class: 'ring' }, g); el('rect', { x: -w / 2, y: -21, width: w, height: 42, rx: 6, fill: cc(n.category) }, g);
+    el('text', { y: -3, 'text-anchor': 'middle', class: 'nid' }, g).textContent = n.id; el('text', { y: 13, 'text-anchor': 'middle', class: 'nname' }, g).textContent = n.short;
+    keyed(g, () => select('n', n.id)); nEl[n.id] = g;
+  });
+  const href = s => s.arxiv ? 'https://arxiv.org/abs/' + s.arxiv : s.doi ? 'https://doi.org/' + s.doi : '';
+  const a = (u, t) => '<a href="' + esc(u) + '" rel="noopener noreferrer">' + esc(t) + '</a>';
+  const cite = s => '<span class="eyebrow">' + esc(s.key) + '</span> ' + esc(s.authors) + ', <i>' + esc(s.title) + '</i>' + (s.ref ? ', ' + esc(s.ref) : s.year ? ' (' + esc(s.year) + ')' : '') + (s.arxiv ? ', ' + a(href(s), 'arXiv:' + s.arxiv) : '') + (s.doi ? ', ' + a('https://doi.org/' + s.doi, 'doi:' + s.doi) : '');
+  const srcList = l => '<ul class="plain">' + l.map(s => '<li>' + cite(SRC[s.key]) + (s.place ? ' — ' + esc(s.place) : '') + '</li>').join('') + '</ul>';
+  const nb = id => '<button class="link" data-node="' + esc(id) + '">' + esc(id) + '</button>', eb = id => '<button class="link" data-edge="' + esc(id) + '">' + esc(id) + '</button>';
+  const row = (t, v) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>';
+  const uniq = l => [...new Set(l.map(q => q.key))].map(key => ({ key }));
+  function nodePanel(n) {
+    const es = EDGES.filter(e => e.from === n.id || e.to === n.id);
+    return '<div><span class="eyebrow">' + esc(CAT[n.category].label) + '</span><h2>' + esc(n.name) + '</h2></div><dl>' + row('Postulates (summary)', esc(n.postulates)) +
+      row('As print states them', n.quotes.map(q => '<p class="quote">“' + esc(q.text) + '” <span class="muted">(' + esc(q.key) + ' ' + esc(q.place) + ')</span></p>').join('')) +
+      (n.varies ? row('What it varies', '<ul>' + n.varies.map(v => '<li>' + esc(v.what) + ': ' + esc(v.how) + ' ' + v.edges.map(eb).join('') + '</li>').join('') + '</ul>') : '') +
+      row('Relations (' + es.length + ')', '<ul class="plain">' + es.map(e => { const o = e.from === n.id ? e.to : e.from; return '<li>' + eb(e.id) + badge(e.kind) + ' ' + nb(o) + esc(NODE[o].short) + '</li>'; }).join('') + '</ul>') + row('Sources', srcList(uniq(n.quotes))) + '</dl>';
+  }
+  function edgePanel(e) {
+    return '<div><span class="eyebrow">Relation ' + esc(e.id) + '</span><h2>' + nb(e.from) + (e.reading ? ' (' + esc(e.reading) + ') ' : '') + ' – ' + nb(e.to) + ' ' + badge(e.kind) + '</h2><p class="muted">' + esc(KINDS.find(k => k.id === e.kind).label) + '</p></div><dl>' +
+      row('Class or domain', esc(e.class)) + row('Statement', esc(e.statement)) + (e.status ? row('Experimental status', esc(e.status)) : '') + row('Sources and places', srcList(e.sources)) + '</dl>';
+  }
+  const panel = $('panel');
+  const home = () => '<span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it; press Escape to clear.</p><p class="muted">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</p>';
+  function select(t, id) {
+    Object.values(nEl).forEach(g => g.classList.remove('sel', 'on')); Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
+    svg.classList.toggle('dim', !!t); if (!t) { panel.innerHTML = home(); return; }
+    const mark = e => { eEl[e.id].g.classList.add('on'); nEl[e.from].classList.add('on'); nEl[e.to].classList.add('on'); };
+    if (t === 'n') { nEl[id].classList.add('sel', 'on'); EDGES.filter(e => e.from === id || e.to === id).forEach(mark); panel.innerHTML = nodePanel(NODE[id]); }
+    else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
+    panel.scrollTop = 0;
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-edge],[data-node]'); if (!b) return; const t = b.dataset.edge ? 'e' : 'n'; select(t, b.dataset.edge || b.dataset.node); if (b.closest('table')) panel.scrollIntoView({ block: 'nearest' }); });
+  svg.addEventListener('click', ev => { if (ev.target === svg || ev.target.tagName === 'line') select(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') select(); });
+  // Controls, counts, legends
+  $('counts').textContent = NODES.length + ' formulations, ' + EDGES.length + ' relations: ' + KINDS.map(k => EDGES.filter(e => e.kind === k.id).length + ' ' + k.id).join(', ') + '.';
+  $('kinds').innerHTML = KINDS.map(k => '<button class="chip" aria-pressed="true" data-k="' + esc(k.id) + '"><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="' + kc(k.id) + '" stroke-width="' + k.width + '"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/></svg>' + esc(k.id) + ' · ' + esc(k.label) + '</button>').join('') + '<button class="chip" id="mark" aria-pressed="false">Mark formulations that vary a feature</button>';
+  $('kindlist').innerHTML = '<ul>' + KINDS.map(k => '<li>' + badge(k.id) + ' ' + esc(k.label) + '.</li>').join('') + '</ul>';
+  $('cats').innerHTML = '<span class="eyebrow">Categories</span>' + CATS.map(c => '<span class="chip" style="background:' + cc(c.id) + ';cursor:default">' + esc(c.label) + '</span>').join('');
+  $('kinds').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v);
+    if (b.id === 'mark') { svg.classList.toggle('showvar', v); return; }
+    const k = b.dataset.k; Object.values(eEl).forEach(o => { if (o.e.kind === k) o.g.style.display = v ? '' : 'none'; }); document.querySelectorAll('#edges tr').forEach(tr => { if (tr.dataset.k === k) tr.hidden = !v; }); });
+  $('varied').innerHTML = NODES.filter(n => n.varies).map(n => n.varies.map(v => '<tr><td>' + nb(n.id) + ' ' + esc(n.name) + '</td><td>' + esc(v.what) + '</td><td>' + esc(v.how) + '</td><td>' + v.edges.map(eb).join('') + '</td></tr>').join('')).join('');
+  $('edges').innerHTML = EDGES.map(e => '<tr data-k="' + esc(e.kind) + '"><td class="id">' + eb(e.id) + '</td><td>' + esc(e.from) + (e.reading ? ' (' + esc(e.reading) + ')' : '') + ' – ' + esc(e.to) + '</td><td>' + badge(e.kind) + '</td><td class="wide">' + esc(e.class) + '</td><td class="wide">' + esc(e.statement) + '</td><td class="wide">' + esc(e.status || '—') + '</td><td>' + e.sources.map(s => esc(s.key + ' ' + s.place)).join('; ') + '</td></tr>').join('');
+  $('srcs').innerHTML = SOURCES.map(s => '<li>' + cite(s) + '</li>').join('');
+  select();
+}
+</script>
+</body>
+</html>

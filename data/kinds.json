@@ -1,0 +1,34 @@
+[
+ {
+  "id": "EQ",
+  "label": "same predictions in the stated class",
+  "light": "#0d6b70",
+  "dark": "#5cc3c7",
+  "width": 3.2,
+  "dash": ""
+ },
+ {
+  "id": "EQ-dom",
+  "label": "same predictions on a stated domain",
+  "light": "#2f9499",
+  "dark": "#3e9ea3",
+  "width": 2,
+  "dash": ""
+ },
+ {
+  "id": "MAP",
+  "label": "a structural relation or translation",
+  "light": "#6b7787",
+  "dark": "#8994a3",
+  "width": 1.6,
+  "dash": "7 5"
+ },
+ {
+  "id": "DIV",
+  "label": "predictions differ; experimental status as printed",
+  "light": "#b8461b",
+  "dark": "#ef8a5c",
+  "width": 2.4,
+  "dash": "1.5 5"
+ }
+]

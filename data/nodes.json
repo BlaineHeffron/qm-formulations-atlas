@@ -1,0 +1,467 @@
+[
+ {
+  "id": "HS",
+  "category": "textbook",
+  "name": "Textbook Hilbert-space quantum theory",
+  "short": "Textbook Hilbert space",
+  "x": 500,
+  "y": 330,
+  "postulates": "Complex Hilbert spaces, projective measurements, the Born rule and tensor-product composition, as listed in postulates (i)–(iv) with complex spaces.",
+  "quotes": [
+   {
+    "text": "To every physical system S, there corresponds a Hilbert space HS and its state is represented by a normalized vector φ in HS",
+    "key": "RE",
+    "place": "p1, postulate (i)"
+   },
+   {
+    "text": "As originally introduced by Dirac and von Neumann [1, 2], the Hilbert spaces HS in (i) are traditionally taken to be complex.",
+    "key": "RE",
+    "place": "p1"
+   }
+  ]
+ },
+ {
+  "id": "WMM",
+  "category": "translation",
+  "name": "Matrix and wave mechanics (canonical commutation relations)",
+  "short": "Matrix & wave",
+  "x": 175,
+  "y": 165,
+  "postulates": "The Weyl form of the canonical commutation relations on a Hilbert space.",
+  "quotes": [
+   {
+    "text": "Consider pairs (U, V ) of unitary representations of Rⁿ on a Hilbert space H, satisfying the commutation rule",
+    "key": "RO",
+    "place": "Theorem 2.2"
+   }
+  ]
+ },
+ {
+  "id": "PI",
+  "category": "translation",
+  "name": "Path integral",
+  "short": "Path integral",
+  "x": 105,
+  "y": 315,
+  "postulates": "The probability is the squared modulus of a sum of contributions from paths, each with the classical action as its phase.",
+  "quotes": [
+   {
+    "text": "the absolute square of a sum of complex contributions, one from each path in the region.",
+    "key": "FE",
+    "place": "§3, Postulate I"
+   },
+   {
+    "text": "The paths contribute equally in magnitude, but the phase of their contribution is the classical action (in units of ℏ)",
+    "key": "FE",
+    "place": "§4, Postulate II"
+   }
+  ]
+ },
+ {
+  "id": "PS",
+  "category": "translation",
+  "name": "Phase-space quantum mechanics",
+  "short": "Phase space",
+  "x": 160,
+  "y": 465,
+  "postulates": "Real normalized phase-space functions obeying the star-projection conditions, with Moyal dynamics.",
+  "quotes": [
+   {
+    "text": "The necessary and sufficient conditions for real normalized phase space functions to be pure or mixed quantum states are those stated in equations (30,98).",
+    "key": "DP",
+    "place": "p25"
+   }
+  ]
+ },
+ {
+  "id": "ALG",
+  "category": "translation",
+  "name": "Algebraic quantum theory",
+  "short": "Algebraic",
+  "x": 290,
+  "y": 555,
+  "postulates": "A *-algebra of observables with positive, normalized linear functionals as states.",
+  "quotes": [
+   {
+    "text": "positive, normalized linear functionals",
+    "key": "FR",
+    "place": "p6"
+   },
+   {
+    "text": "generate a real associative unital algebra A",
+    "key": "DA",
+    "place": "p38"
+   }
+  ]
+ },
+ {
+  "id": "BOHM",
+  "category": "extra",
+  "name": "de Broglie–Bohm mechanics",
+  "short": "de Broglie–Bohm",
+  "x": 880,
+  "y": 255,
+  "postulates": "A wave function obeying the Schrödinger equation, an actual configuration moving by the guidance law, and the quantum equilibrium measure on initial configurations.",
+  "quotes": [
+   {
+    "text": "We’ve arrived at Bohmian mechanics: for our system of N particles the state is given by",
+    "key": "DGZ",
+    "place": "p13, with eqs. (3.11)–(3.12)"
+   },
+   {
+    "text": "More precisely, for given fixed Ψ0 we equip the space Q = {Q} of initial configurations with",
+    "key": "DGZ",
+    "place": "p30"
+   },
+   {
+    "text": "the quantum equilibrium probability distribution",
+    "key": "DGZ",
+    "place": "p30"
+   }
+  ]
+ },
+ {
+  "id": "NEL",
+  "category": "extra",
+  "name": "Nelson stochastic mechanics",
+  "short": "Nelson stochastic",
+  "x": 915,
+  "y": 395,
+  "postulates": "Diffusion with coefficient inversely proportional to the mass and a dynamical law, with a quantisation condition.",
+  "quotes": [
+   {
+    "text": "we shall postulate that the diffusion coefficient ν is inversely proportional to the mass m of the particle.",
+    "key": "NB",
+    "place": "ch. 15"
+   },
+   {
+    "text": "We make the dynamical assumption F = ma",
+    "key": "NB",
+    "place": "ch. 15"
+   },
+   {
+    "text": "we first need to impose the N -particle quantization condition",
+    "key": "DB",
+    "place": "p7"
+   }
+  ]
+ },
+ {
+  "id": "COL",
+  "category": "rival",
+  "name": "Dynamical collapse models",
+  "short": "Dynamical collapse",
+  "x": 745,
+  "y": 190,
+  "postulates": "Schrödinger dynamics plus spontaneous stochastic localization of the wave function.",
+  "quotes": [
+   {
+    "text": "Each particle of a system of n distinguishable particles experiences, with a mean rate λi , a sudden spontaneous localization process.",
+    "key": "BG",
+    "place": "p41"
+   }
+  ]
+ },
+ {
+  "id": "EV",
+  "category": "reading",
+  "name": "Everett (relative state)",
+  "short": "Everett",
+  "x": 345,
+  "y": 75,
+  "postulates": "A linear wave equation everywhere and at all times; observers are part of the system.",
+  "quotes": [
+   {
+    "text": "It postulates that a wave function that obeys a linear wave equation everywhere and at all times supplies a complete mathematical model for every isolated physical system without exception.",
+    "key": "EV",
+    "place": "§3"
+   }
+  ]
+ },
+ {
+  "id": "READ",
+  "category": "reading",
+  "name": "Consistent histories, QBism, relational quantum mechanics",
+  "short": "Histories · QBism · RQM",
+  "x": 520,
+  "y": 55,
+  "postulates": "Three readings of one formalism: probabilities for sets of histories; probabilities of agents; limited relative information.",
+  "quotes": [
+   {
+    "text": "the standard (Born) rule for transition probabilities in a quantum system is a consequence of the refinement rule for probabilities",
+    "key": "GR",
+    "place": "p3 (histories)"
+   },
+   {
+    "text": "Quantum states determine probabilities through the Born rule.",
+    "key": "FM",
+    "place": "p2 (QBism)"
+   },
+   {
+    "text": "Postulate 1 (Limited information). There is a maximum amount of relevant information that can be extracted from a system.",
+    "key": "RV",
+    "place": "p11 (relational)"
+   }
+  ]
+ },
+ {
+  "id": "TSVF",
+  "category": "reading",
+  "name": "Two-state vector formalism",
+  "short": "Two-state vector",
+  "x": 695,
+  "y": 75,
+  "postulates": "States fixed by measurements both before and after the time considered.",
+  "quotes": [
+   {
+    "text": "there should be a complete measurement in the past of time t and a complete measurement after the time t",
+    "key": "AV",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "REC",
+  "category": "reconstruction",
+  "name": "Reconstruction in general probabilistic theories",
+  "short": "GPT reconstruction",
+  "x": 585,
+  "y": 470,
+  "postulates": "Finiteness, local tomography, equivalence of subspaces, symmetry, all measurements allowed, with continuity; edges to other theories use the four postulates of BMU.",
+  "quotes": [
+   {
+    "text": "Requirement 1 (Finiteness). A state space with capacity c = 2 has finite dimension d.",
+    "key": "MM",
+    "place": "p5"
+   },
+   {
+    "text": "Requirement 2 (Local tomography). The state of a composite system AB is completely characterized by the statistics of measurements on the subsystems A, B.",
+    "key": "MM",
+    "place": "p5"
+   }
+  ]
+ },
+ {
+  "id": "CAR",
+  "category": "reconstruction",
+  "name": "Reverse physics",
+  "short": "Reverse physics",
+  "x": 335,
+  "y": 215,
+  "postulates": "Separate mathematical and physical conditions whose logical relations are studied over a background formulation.",
+  "quotes": [
+   {
+    "text": "The state space of a quantum system is represented by the projective space P (H) of a separable complex Hilbert space H.",
+    "key": "CTA",
+    "place": "p4, condition QSTO:H"
+   },
+   {
+    "text": "Theorem 7. Over QE-DENS+[B]MUTEX+[B]PMIX, conditions BR-BORN, BR-ENT and BR-ORME are equivalent.",
+    "key": "CTA",
+    "place": "p8"
+   }
+  ]
+ },
+ {
+  "id": "RQT",
+  "category": "rival",
+  "name": "Real quantum theory",
+  "short": "Real QM",
+  "x": 335,
+  "y": 640,
+  "postulates": "The textbook postulates with real Hilbert spaces.",
+  "quotes": [
+   {
+    "text": "assumes real Hilbert spaces HS in (i)",
+    "key": "RE",
+    "place": "p2"
+   }
+  ],
+  "varies": [
+   {
+    "what": "Number field",
+    "how": "real numbers instead of complex numbers (RE p2)",
+    "edges": [
+     "E27",
+     "E28",
+     "E29"
+    ]
+   },
+   {
+    "what": "State-space dimension of a two-level system",
+    "how": "2 for the real bit (WIL p17)",
+    "edges": [
+     "E41a"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HQT",
+  "category": "rival",
+  "name": "Quaternionic quantum theory",
+  "short": "Quaternionic QM",
+  "x": 625,
+  "y": 640,
+  "postulates": "Hilbert space with quaternion scalars, a positive semidefinite inner product and inner-product-preserving evolution.",
+  "quotes": [
+   {
+    "text": "a Hilbert space structure with quaternion scalars, a positive semidefinite inner product, and an inner product-preserving time development",
+    "key": "AD",
+    "place": "p1"
+   },
+   {
+    "text": "amplitudes are now quaternions instead of complex numbers.",
+    "key": "MK",
+    "place": "p4"
+   }
+  ],
+  "varies": [
+   {
+    "what": "Number field",
+    "how": "quaternions instead of complex numbers (MK p4)",
+    "edges": [
+     "E31",
+     "E32",
+     "E33"
+    ]
+   },
+   {
+    "what": "State-space dimension of a two-level system",
+    "how": "5 for the quaternionic bit (WIL p17)",
+    "edges": [
+     "E41b"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HOI",
+  "category": "rival",
+  "name": "Higher-order interference (quantum measure theory)",
+  "short": "Higher-order interf.",
+  "x": 775,
+  "y": 630,
+  "postulates": "A measure on histories satisfying a sum-rule at a chosen level of a hierarchy; higher levels permit higher-order interference.",
+  "quotes": [
+   {
+    "text": "can thus be replaced by the assumption that they obey the fundamental sum-rule (2).",
+    "key": "SO",
+    "place": "p8"
+   },
+   {
+    "text": "The fourth and higher sum-rules define still more general forms of measure theory",
+    "key": "SO",
+    "place": "p6"
+   }
+  ],
+  "varies": [
+   {
+    "what": "Order of interference",
+    "how": "third- and higher-order interference terms allowed (SO p6)",
+    "edges": [
+     "E35",
+     "E24"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ALTB",
+  "category": "rival",
+  "name": "Alternative Born rules",
+  "short": "Alt. Born rules",
+  "x": 895,
+  "y": 540,
+  "postulates": "The same pure states and dynamics as quantum theory with a different measurement and probability rule.",
+  "quotes": [
+   {
+    "text": "we consider all theories that have the same pure states, dynamics and system-composition rule as quantum theory, but have a different structure of measurements and a different rule for assigning probabilities",
+    "key": "GM2",
+    "place": "p2"
+   }
+  ],
+  "varies": [
+   {
+    "what": "Born exponent",
+    "how": "power n instead of 2 (EN p5)",
+    "edges": [
+     "E36",
+     "E38"
+    ]
+   },
+   {
+    "what": "Measurement rule",
+    "how": "other outcome rules, e.g. three perfectly distinguishable states on C² (GM1 p6)",
+    "edges": [
+     "E37",
+     "E25"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "BALL",
+  "category": "rival",
+  "name": "d-ball bits and the GPT landscape",
+  "short": "d-ball bits",
+  "x": 480,
+  "y": 630,
+  "postulates": "Two-level systems whose state space is a Euclidean ball, in theories with continuous reversibility and tomographic locality; also theories restricted to two-outcome measurements.",
+  "quotes": [
+   {
+    "text": "Continuous Reversibility (for every pair of pure states there is a continuous reversible transformation which maps one state onto the other) and Tomographic Locality",
+    "key": "MA",
+    "place": "p4"
+   },
+   {
+    "text": "each subsystem has a state space with the geometry of the Euclidean ball",
+    "key": "MA",
+    "place": "p4"
+   },
+   {
+    "text": "feasible n-outcome measurements are only those that can be implemented by selecting from two-outcome measurements.",
+    "key": "HU",
+    "place": "p1"
+   }
+  ],
+  "varies": [
+   {
+    "what": "State-space dimension of a two-level system",
+    "how": "dimension of the ball “not being necessarily equal to three” (MA p4)",
+    "edges": [
+     "E39",
+     "E40"
+    ]
+   },
+   {
+    "what": "Measurement arity",
+    "how": "n-outcome measurements built from two-outcome measurements (HU p1)",
+    "edges": [
+     "E44"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "IND",
+  "category": "extra",
+  "name": "Indivisible stochastic processes",
+  "short": "Indivisible stochastic",
+  "x": 770,
+  "y": 420,
+  "postulates": "Stochastic maps on configurations that act linearly on probability distributions; the system always has a configuration.",
+  "quotes": [
+   {
+    "text": "that act linearly on probability distributions over C",
+    "key": "BA",
+    "place": "p3"
+   },
+   {
+    "text": "always fundamentally in a specific configuration",
+    "key": "BA",
+    "place": "p9"
+   }
+  ]
+ }
+]

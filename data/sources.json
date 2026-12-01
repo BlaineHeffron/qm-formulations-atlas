@@ -1,0 +1,535 @@
+[
+ {
+  "key": "AD",
+  "authors": "Stephen L. Adler",
+  "title": "Does the Peres experiment using photons test for hyper-complex (quaternionic) quantum theories?",
+  "year": 2016,
+  "arxiv": "1604.04950v3",
+  "doi": "10.1103/physreva.95.060101"
+ },
+ {
+  "key": "AL",
+  "authors": "Albert Aloy et al.",
+  "title": "Theory-independent monitoring of the decoherence of a superconducting qubit with generalized contextuality",
+  "year": 2024,
+  "arxiv": "2411.13421v2",
+  "doi": "10.1038/s41467-026-69030-x"
+ },
+ {
+  "key": "AV",
+  "authors": "Yakir Aharonov, Lev Vaidman",
+  "title": "The Two-State Vector Formalism: an Updated Review",
+  "year": 2001,
+  "arxiv": "quant-ph/0105101v2"
+ },
+ {
+  "key": "BA",
+  "authors": "Jacob A. Barandes",
+  "title": "The Stochastic-Quantum Correspondence",
+  "year": 2023,
+  "arxiv": "2302.10778v3",
+  "doi": "10.31389/pop.186"
+ },
+ {
+  "key": "BG",
+  "authors": "Angelo Bassi, GianCarlo Ghirardi",
+  "title": "Dynamical Reduction Models",
+  "year": 2003,
+  "arxiv": "quant-ph/0302164v2",
+  "doi": "10.1016/s0370-1573(03)00103-0"
+ },
+ {
+  "key": "BH",
+  "authors": "Pedro Barrios Hita et al.",
+  "title": "Quantum mechanics based on real numbers: A consistent description",
+  "year": 2025,
+  "arxiv": "2503.17307v2",
+  "doi": "10.1103/4k13-sdjh"
+ },
+ {
+  "key": "BMU",
+  "authors": "Howard Barnum, Markus P. Mueller, Cozmin Ududec",
+  "title": "Higher-order interference and single-system postulates characterizing quantum theory",
+  "year": 2014,
+  "arxiv": "1403.4147v4",
+  "doi": "10.1088/1367-2630/16/12/123029"
+ },
+ {
+  "key": "BT",
+  "authors": "Jacob A. Barandes",
+  "title": "The Stochastic-Quantum Theorem",
+  "year": 2023,
+  "arxiv": "2309.03085v2"
+ },
+ {
+  "key": "BZ",
+  "authors": "John C. Baez",
+  "title": "Division Algebras and Quantum Theory",
+  "year": 2011,
+  "arxiv": "1101.5690v3",
+  "doi": "10.1007/s10701-011-9566-z"
+ },
+ {
+  "key": "CB",
+  "authors": "M. Carlesso, A. Bassi, P. Falferi, A. Vinante",
+  "title": "Experimental bounds on collapse models from gravitational wave detectors",
+  "year": 2016,
+  "arxiv": "1606.04581v3",
+  "doi": "10.1103/physrevd.94.124036"
+ },
+ {
+  "key": "CH",
+  "authors": "Ming-Cheng Chen et al.",
+  "title": "Ruling out real-valued standard formalism of quantum theory",
+  "year": 2021,
+  "arxiv": "2103.08123v3",
+  "doi": "10.1103/physrevlett.128.040403"
+ },
+ {
+  "key": "CM",
+  "authors": "M. Correggi, G. Morchio",
+  "title": "Quantum Mechanics and Stochastic Mechanics for compatible observables at different times",
+  "year": 2001,
+  "arxiv": "quant-ph/0112021v1",
+  "doi": "10.1006/aphy.2002.6236"
+ },
+ {
+  "key": "CTA",
+  "authors": "Gabriele Carcassi, Tobias Thrien, Christine A. Aidala",
+  "title": "Reverse Physics for Quantum Mechanics",
+  "year": 2026,
+  "arxiv": "2608.27543v2"
+ },
+ {
+  "key": "DA",
+  "authors": "Francois David",
+  "title": "A short introduction to the quantum formalism[s]",
+  "year": 2012,
+  "arxiv": "1211.5627v1"
+ },
+ {
+  "key": "DB",
+  "authors": "Maaneli Derakhshani, Guido Bacciagaluppi",
+  "title": "On Multi-Time Correlations in Stochastic Mechanics",
+  "year": 2022,
+  "arxiv": "2208.14189v1"
+ },
+ {
+  "key": "DC",
+  "authors": "Borivoje Dakic, Tomasz Paterek, Caslav Brukner",
+  "title": "Density cubes and higher-order interference theories",
+  "year": 2013,
+  "arxiv": "1308.2822v2",
+  "doi": "10.1088/1367-2630/16/2/023028"
+ },
+ {
+  "key": "DE",
+  "authors": "D. Deutsch",
+  "title": "Quantum theory as a universal physical theory",
+  "ref": "Int. J. Theor. Phys. 24, 1–41 (1985)",
+  "doi": "10.1007/BF00670071"
+ },
+ {
+  "key": "DGZ",
+  "authors": "Detlef Dürr, Sheldon Goldstein, Nino Zanghí",
+  "title": "Quantum Equilibrium and the Origin of Absolute Uncertainty",
+  "year": 2003,
+  "arxiv": "quant-ph/0308039v1",
+  "doi": "10.1007/bf01049004"
+ },
+ {
+  "key": "DK",
+  "authors": "Fay Dowker, Adrian Kent",
+  "title": "On the Consistent Histories Approach to Quantum Mechanics",
+  "year": 1994,
+  "arxiv": "gr-qc/9412067v2",
+  "doi": "10.1007/bf02183396"
+ },
+ {
+  "key": "DL",
+  "authors": "David Deutsch",
+  "title": "The Logic of Experimental Tests, Particularly of Everettian Quantum Theory",
+  "year": 2015,
+  "arxiv": "1508.02048v3"
+ },
+ {
+  "key": "DLN",
+  "authors": "Aurélien Drezet, Dustin Lazarovici, Bernard Michael Nabet",
+  "title": "Comment on \"Energy-speed relationship of quantum particles challenges Bohmian mechanics\"",
+  "year": 2025,
+  "arxiv": "2508.04756v2"
+ },
+ {
+  "key": "DO",
+  "authors": "Sandro Donadi et al.",
+  "title": "Novel CSL bounds from the noise-induced radiation emission from atoms",
+  "year": 2021,
+  "arxiv": "2107.11237v1",
+  "doi": "10.1140/epjc/s10052-021-09556-0"
+ },
+ {
+  "key": "DP",
+  "authors": "Nuno Costa Dias, Joao Nuno Prata",
+  "title": "Admissible states in quantum phase space",
+  "year": 2004,
+  "arxiv": "hep-th/0402008v1",
+  "doi": "10.1016/j.aop.2004.03.008"
+ },
+ {
+  "key": "EN",
+  "authors": "Lydia Vermeyden et al.",
+  "title": "An Experimental Test of Envariance",
+  "year": 2014,
+  "arxiv": "1408.7087v1"
+ },
+ {
+  "key": "EV",
+  "authors": "H. Everett III",
+  "title": "“Relative State” Formulation of Quantum Mechanics",
+  "ref": "Rev. Mod. Phys. 29, 454–462 (1957)",
+  "doi": "10.1103/RevModPhys.29.454"
+ },
+ {
+  "key": "FE",
+  "authors": "R. P. Feynman",
+  "title": "Space-Time Approach to Non-Relativistic Quantum Mechanics",
+  "ref": "Rev. Mod. Phys. 20, 367–387 (1948)",
+  "doi": "10.1103/RevModPhys.20.367"
+ },
+ {
+  "key": "FM",
+  "authors": "Christopher A. Fuchs, N. David Mermin, Ruediger Schack",
+  "title": "An Introduction to QBism with an Application to the Locality of Quantum Mechanics",
+  "year": 2013,
+  "arxiv": "1311.5253v1",
+  "doi": "10.1119/1.4874855"
+ },
+ {
+  "key": "FR",
+  "authors": "Christopher J. Fewster, Kasia Rejzner",
+  "title": "Algebraic Quantum Field Theory -- an introduction",
+  "year": 2019,
+  "arxiv": "1904.04051v2"
+ },
+ {
+  "key": "GA",
+  "authors": "Jonathan Gantner",
+  "title": "On the Equivalence of Complex and Quaternionic Quantum Mechanics",
+  "year": 2017,
+  "arxiv": "1709.07289v1"
+ },
+ {
+  "key": "GM1",
+  "authors": "Thomas D. Galley, Lluis Masanes",
+  "title": "Classification of all alternatives to the Born rule in terms of informational properties",
+  "year": 2016,
+  "arxiv": "1610.04859v3",
+  "doi": "10.22331/q-2017-07-14-15"
+ },
+ {
+  "key": "GM2",
+  "authors": "Thomas D. Galley, Lluis Masanes",
+  "title": "Any modification of the Born rule leads to a violation of the purification and local tomography principles",
+  "year": 2018,
+  "arxiv": "1801.06414v4",
+  "doi": "10.22331/q-2018-11-06-104"
+ },
+ {
+  "key": "GO",
+  "authors": "Esteban S. Gómez et al.",
+  "title": "Device-Independent Certification of a Nonprojective Qubit Measurement",
+  "year": 2016,
+  "arxiv": "1604.01417v2",
+  "doi": "10.1103/physrevlett.117.260401"
+ },
+ {
+  "key": "GR",
+  "authors": "Robert B. Griffiths",
+  "title": "Consistent Histories and Quantum Reasoning",
+  "year": 1996,
+  "arxiv": "quant-ph/9606004v1",
+  "doi": "10.1103/physreva.54.2759"
+ },
+ {
+  "key": "GS",
+  "authors": "Sebastian Gstir et al.",
+  "title": "Towards probing for hypercomplex quantum mechanics in a waveguide interferometer",
+  "year": 2021,
+  "arxiv": "2104.11577v2",
+  "doi": "10.1088/1367-2630/ac2451"
+ },
+ {
+  "key": "HU",
+  "authors": "Xiao-Min Hu et al.",
+  "title": "Observation of stronger-than-binary correlations with entangled photonic qutrits",
+  "year": 2017,
+  "arxiv": "1712.06557v2",
+  "doi": "10.1103/physrevlett.120.180402"
+ },
+ {
+  "key": "HW",
+  "authors": "Timothée Hoffreumon, Mischa P. Woods",
+  "title": "The Locality of Quantum Theory Does Not Require Complex Numbers",
+  "year": 2025,
+  "arxiv": "2504.02808v3",
+  "doi": "10.1103/s5z8-5v7x"
+ },
+ {
+  "key": "KA",
+  "authors": "Thomas Kauten et al.",
+  "title": "Obtaining tight bounds on higher-order interferences with a 5-path interferometer",
+  "year": 2015,
+  "arxiv": "1508.03253v3",
+  "doi": "10.1088/1367-2630/aa5d98"
+ },
+ {
+  "key": "LA",
+  "authors": "Kai Sheng Lee et al.",
+  "title": "An atomic test of higher-order interference",
+  "year": 2019,
+  "arxiv": "1911.12953v1",
+  "doi": "10.1103/physreva.101.052111"
+ },
+ {
+  "key": "LI",
+  "authors": "Zheng-Da Li et al.",
+  "title": "Testing real quantum theory in an optical quantum network",
+  "year": 2021,
+  "arxiv": "2111.15128v1",
+  "doi": "10.1103/physrevlett.128.040402"
+ },
+ {
+  "key": "MA",
+  "authors": "Lluis Masanes, Markus P. Mueller, David Perez-Garcia, Remigiusz Augusiak",
+  "title": "Entanglement and the three-dimensionality of the Bloch ball",
+  "year": 2011,
+  "arxiv": "1111.4060v4"
+ },
+ {
+  "key": "MJ",
+  "authors": "I. J. Arnquist et al.",
+  "title": "Search for Spontaneous Radiation from Wavefunction Collapse in the Majorana Demonstrator",
+  "year": 2022,
+  "arxiv": "2202.01343v5",
+  "doi": "10.1103/physrevlett.129.080401"
+ },
+ {
+  "key": "MK",
+  "authors": "Matthew McKague",
+  "title": "Quaternionic quantum mechanics allows non-local boxes",
+  "year": 2009,
+  "arxiv": "0911.1761v1"
+ },
+ {
+  "key": "MM",
+  "authors": "Lluis Masanes, Markus P. Mueller",
+  "title": "A derivation of quantum theory from physical requirements",
+  "year": 2010,
+  "arxiv": "1004.1483v4",
+  "doi": "10.1088/1367-2630/13/6/063001"
+ },
+ {
+  "key": "MMG",
+  "authors": "Matthew McKague, Michele Mosca, Nicolas Gisin",
+  "title": "Simulating quantum systems using real Hilbert spaces",
+  "year": 2008,
+  "arxiv": "0810.1923v1",
+  "doi": "10.1103/physrevlett.102.020505"
+ },
+ {
+  "key": "MZ",
+  "authors": "Michael D. Mazurek, Matthew F. Pusey, Kevin J. Resch, Robert W. Spekkens",
+  "title": "Experimentally bounding deviations from quantum theory in the landscape of generalized probabilistic theories",
+  "year": 2017,
+  "arxiv": "1710.05948v3",
+  "doi": "10.1103/prxquantum.2.020302"
+ },
+ {
+  "key": "NB",
+  "authors": "E. Nelson",
+  "title": "Dynamical Theories of Brownian Motion",
+  "ref": "2nd ed.; first published by Princeton University Press (1967)",
+  "doi": "10.1515/9780691219615"
+ },
+ {
+  "key": "NT",
+  "authors": "Fabio Nicola, S. Ivan Trapasso",
+  "title": "On the pointwise convergence of the integral kernels in the Feynman-Trotter formula",
+  "year": 2019,
+  "arxiv": "1904.12531v1",
+  "doi": "10.1007/s00220-019-03524-2"
+ },
+ {
+  "key": "NT2",
+  "authors": "E. Nelson",
+  "title": "The Mystery of Stochastic Mechanics",
+  "ref": "slides of a talk"
+ },
+ {
+  "key": "OS",
+  "authors": "Elias Okon, Daniel Sudarsky",
+  "title": "Measurements according to Consistent Histories",
+  "year": 2013,
+  "arxiv": "1309.0792v2"
+ },
+ {
+  "key": "PC",
+  "authors": "Lorenzo M. Procopio, Lee A. Rozema, Borivoje Dakić, Philip Walther",
+  "title": "Comment on Adler's \"Does the Peres experiment using photons test for hyper-complex (quaternionic) quantum theories?\"",
+  "year": 2016,
+  "arxiv": "1607.01648v1",
+  "doi": "10.1103/physreva.96.036101"
+ },
+ {
+  "key": "PE",
+  "authors": "Asher Peres",
+  "title": "Quaternionic quantum interferometry",
+  "year": 1996,
+  "arxiv": "quant-ph/9605024v1"
+ },
+ {
+  "key": "PL",
+  "authors": "Marc-Oliver Pleinert, Alfredo Rueda, Eric Lutz, Joachim von Zanthier",
+  "title": "Testing higher-order quantum interference with many-particle states",
+  "year": 2020,
+  "arxiv": "2006.09496v2",
+  "doi": "10.1103/physrevlett.126.190401"
+ },
+ {
+  "key": "PR",
+  "authors": "Lorenzo M. Procopio et al.",
+  "title": "Experimental Test of Hyper-Complex Quantum Theories",
+  "year": 2016,
+  "arxiv": "1602.01624v2"
+ },
+ {
+  "key": "RE",
+  "authors": "Marc-Olivier Renou et al.",
+  "title": "Quantum theory based on real numbers can be experimentally falsified",
+  "year": 2021,
+  "arxiv": "2101.10873v2",
+  "doi": "10.1038/s41586-021-04160-4"
+ },
+ {
+  "key": "RO",
+  "authors": "J. Rosenberg",
+  "title": "A selective history of the Stone–von Neumann theorem",
+  "ref": "Contemporary Mathematics 365, 331–353 (2004)",
+  "doi": "10.1090/conm/365/06710"
+ },
+ {
+  "key": "RV",
+  "authors": "Carlo Rovelli",
+  "title": "Relational Quantum Mechanics",
+  "year": 1996,
+  "arxiv": "quant-ph/9609002v2",
+  "doi": "10.1007/bf02302261"
+ },
+ {
+  "key": "SH",
+  "authors": "V. Sharoglazova, M. Puplauskis, C. Mattschas, C. Toebes, J. Klaers",
+  "title": "Energy–speed relationship of quantum particles challenges Bohmian mechanics",
+  "ref": "Nature 643, 67–72 (2025)",
+  "doi": "10.1038/s41586-025-09099-4"
+ },
+ {
+  "key": "SI",
+  "authors": "Urbasi Sinha et al.",
+  "title": "Ruling Out Multi-Order Interference in Quantum Mechanics",
+  "year": 2010,
+  "arxiv": "1007.4193v1",
+  "doi": "10.1126/science.1190545"
+ },
+ {
+  "key": "SM",
+  "authors": "Simanraj Sadana, Lorenzo Maccone, Urbasi Sinha",
+  "title": "Quantum computers to test fundamental physics or viceversa",
+  "year": 2021,
+  "arxiv": "2111.02136v1"
+ },
+ {
+  "key": "SO",
+  "authors": "Rafael D. Sorkin",
+  "title": "Quantum Mechanics as Quantum Measure Theory",
+  "year": 1994,
+  "arxiv": "gr-qc/9401003v2",
+  "doi": "10.1142/s021773239400294x"
+ },
+ {
+  "key": "SU",
+  "authors": "S. J. Summers",
+  "title": "On the Stone–von Neumann Uniqueness Theorem and Its Ramifications",
+  "ref": "in John von Neumann and the Foundations of Quantum Physics, 135–152 (2001)",
+  "doi": "10.1007/978-94-017-2012-0_9"
+ },
+ {
+  "key": "VA",
+  "authors": "Antony Valentini",
+  "title": "Signal-Locality in Hidden-Variables Theories",
+  "year": 2001,
+  "arxiv": "quant-ph/0106098v2",
+  "doi": "10.1016/s0375-9601(02)00438-3"
+ },
+ {
+  "key": "VI",
+  "authors": "A. Vinante et al.",
+  "title": "Narrowing the parameter space of collapse models with ultracold layered force sensors",
+  "year": 2020,
+  "arxiv": "2002.09782v2",
+  "doi": "10.1103/physrevlett.125.100404"
+ },
+ {
+  "key": "VO",
+  "authors": "Tobias Vogl et al.",
+  "title": "Sensitive single-photon test of extended quantum theory with 2D hexagonal boron nitride",
+  "year": 2021,
+  "arxiv": "2103.17209v1",
+  "doi": "10.1103/physrevresearch.3.013296"
+ },
+ {
+  "key": "VPV",
+  "authors": "Sandro D. P. Vitenti, Patrick Peter, Antony Valentini",
+  "title": "Modeling the large-scale power deficit with smooth and discontinuous primordial spectra",
+  "year": 2019,
+  "arxiv": "1901.08885v2",
+  "doi": "10.1103/physrevd.100.043506"
+ },
+ {
+  "key": "VV",
+  "authors": "Antony Valentini, Mira Varma",
+  "title": "First constraint on Born-rule violations at high-energy colliders",
+  "year": 2026,
+  "arxiv": "2607.06938v1"
+ },
+ {
+  "key": "WE",
+  "authors": "Mirjam Weilenmann, Nicolas Gisin, Pavel Sekatski",
+  "title": "Partial independence suffices to rule out Real Quantum Theory experimentally",
+  "year": 2025,
+  "arxiv": "2502.20102v2",
+  "doi": "10.1103/3fv7-p8cs"
+ },
+ {
+  "key": "WIL",
+  "authors": "Alexander Wilce",
+  "title": "A Royal Road to Quantum Theory (or Thereabouts)",
+  "year": 2016,
+  "arxiv": "1606.09306v2"
+ },
+ {
+  "key": "WU",
+  "authors": "Dian Wu et al.",
+  "title": "Experimental refutation of real-valued quantum mechanics under strict locality conditions",
+  "year": 2022,
+  "arxiv": "2201.04177v2",
+  "doi": "10.1103/physrevlett.129.140401"
+ },
+ {
+  "key": "XE",
+  "authors": "E. Aprile et al.",
+  "title": "Challenging Spontaneous Quantum Collapse with XENONnT",
+  "year": 2025,
+  "arxiv": "2506.05507v2",
+  "doi": "10.1103/2jm3-4976"
+ }
+]

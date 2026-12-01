@@ -1,0 +1,808 @@
+[
+ {
+  "id": "E1",
+  "from": "WMM",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Finitely many degrees of freedom; weakly continuous unitary Weyl families acting irreducibly on a Hilbert space",
+  "statement": "“any irreducible representation of the Weyl form of the CCR for n degrees of freedom is unitarily equivalent to the corresponding Schrödinger representation” (SU §1). For “some other abstract Hilbert space (“matrix mechanics”)” the representations “are unitarily equivalent to one another” in the case of a single free particle (RO §2, end). Outside the class: P and Q that are only essentially self-adjoint on a common domain “need not be unitarily equivalent to the Schrödinger representation” (SU §1), and for infinitely many degrees of freedom the analogue of the theorem “is false” (SU §1).",
+  "sources": [
+   {
+    "key": "SU",
+    "place": "§1, Theorem 1 and the paragraph after it"
+   },
+   {
+    "key": "RO",
+    "place": "§2, end of section"
+   }
+  ]
+ },
+ {
+  "id": "E2",
+  "from": "PI",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Lagrangian quadratic in the velocities, no spin",
+  "statement": "The “postulates are able to describe what can be described by non-relativistic quantum mechanics, neglecting spin.” (FE §6, end). Class: “Actually, we shall only succeed in doing this when the Lagrangian L in (11) is a quadratic, but perhaps inhomogeneous, form in the velocities” (FE §6).",
+  "sources": [
+   {
+    "key": "FE",
+    "place": "§6, end of section; class: §6, opening"
+   }
+  ]
+ },
+ {
+  "id": "E3",
+  "from": "PI",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Time-sliced (Feynman–Trotter) kernels; free Hamiltonian the Weyl quantisation of a real quadratic form; potential in the Sjöstrand class M^{∞,1}(R^d); times with det B_t ≠ 0",
+  "statement": "The integral kernels of the time-sliced approximations converge to the kernel of the propagator, “hence uniformly on compact subsets” (NT p7, Theorem 1.3 (2)).",
+  "sources": [
+   {
+    "key": "NT",
+    "place": "Theorem 1.3, p6–p7"
+   }
+  ]
+ },
+ {
+  "id": "E4",
+  "from": "PS",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "One-dimensional systems with flat phase space; phase-space functions satisfying (30) pure, (98) mixed",
+  "statement": "“The necessary and sufficient conditions for real normalized phase space functions to be pure or mixed quantum states are those stated in equations (30,98).” (DP p25). The conditions are preserved under Moyal evolution (DP p9, Theorem 1).",
+  "sources": [
+   {
+    "key": "DP",
+    "place": "p25; domain p3"
+   }
+  ]
+ },
+ {
+  "id": "E5",
+  "from": "ALG",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "A state ω on a unital *-algebra",
+  "statement": "GNS theorem: for a state ω on a unital *-algebra A, “there is a representation (Hω, Dω, πω ) of A and a unit vector” Ωω with ω(A) = ⟨Ωω|πω(A)Ωω⟩, “unique up to unitary equivalence” (FR p8).",
+  "sources": [
+   {
+    "key": "FR",
+    "place": "p8, Theorem 10"
+   }
+  ]
+ },
+ {
+  "id": "E6",
+  "from": "ALG",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Systems of finitely many degrees of freedom, sufficiently regular irreducible representations of the CCR",
+  "statement": "“irreducible representation of the commutation relations is unitarily equivalent to the Schrödinger representation” (FR p3). Outside the class, in quantum field theory, “unitarily inequivalent representations” occur (FR p3).",
+  "sources": [
+   {
+    "key": "FR",
+    "place": "p3"
+   }
+  ]
+ },
+ {
+  "id": "E7",
+  "from": "BOHM",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Initial configurations distributed by, or typical for, the quantum equilibrium distribution |Ψ0|²; N-particle Schrödinger equation; the disputed claim E45 concerns this domain",
+  "statement": "“We prove that for every initial ψ, this agreement with the predictions of the quantum formalism is obtained for typical—i.e., for the overwhelming majority of—choices of initial q.” (DGZ p20). Typicality is with respect to “quantum equilibrium” (DGZ p20).",
+  "sources": [
+   {
+    "key": "DGZ",
+    "place": "p20; measure p30"
+   }
+  ]
+ },
+ {
+  "id": "E8",
+  "from": "BOHM",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Deterministic hidden-variables theories reproducing quantum theory in equilibrium; two wings; ensembles out of equilibrium",
+  "statement": "“there are instantaneous signals at the statistical level if and only if the ensemble is in quantum nonequilibrium” (VA p4).",
+  "sources": [
+   {
+    "key": "VA",
+    "place": "p4, theorem"
+   },
+   {
+    "key": "VV",
+    "place": "p1"
+   },
+   {
+    "key": "VPV",
+    "place": "p20"
+   }
+  ],
+  "status": "Collider model of Born-rule violation (angular smearing of Bhabha scattering, √s = 29 GeV): “Our results yield an upper bound ε < 0.042 at 95% confidence” (VV p1); a detailed model “will not be needed here” (VV p1). Primordial power spectrum: “the fit is only marginally better than for the standard power law” (VPV p20). No test of the signalling observable found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E9",
+  "from": "BOHM",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Two-time position correlations of entangled non-interacting subsystems in a stationary state, Hamiltonian (3.1) of CM; process not conditioned on the first measurement",
+  "statement": "Claim: coincides with the quantum result “if and only if ψ is a product” (CM p10). The quantum predictions “are perfectly defined and can be confronted with the corresponding predictions of Bohm and Nelson mechanics” (CM p2).",
+  "sources": [
+   {
+    "key": "CM",
+    "place": "p10, Proposition 3.1; p2–p3"
+   }
+  ],
+  "status": "Disputed in print. Rebuttal reported by CM p3: “Bell proposed to include the measurement apparata in the system [9], and to consider only position measurements of pointers, all at the same”; CM p3 calls this “a totally unrealistic constraint on measurements”. No test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E10",
+  "from": "NEL",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Position density at one time; quantisation condition imposed",
+  "statement": "“stochastic and quantum mechanics give the same probability density |ψ|² for the position of the particles at the given time.” (NB ch. 16). The quantisation condition: “we first need to impose the N -particle quantization condition” (DB p7).",
+  "sources": [
+   {
+    "key": "NB",
+    "place": "ch. 16, opening"
+   },
+   {
+    "key": "DB",
+    "place": "p7"
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "from": "NEL",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Two-time position correlations of entangled non-interacting subsystems in a stationary state, Hamiltonian (3.1) of CM; process not conditioned on the first measurement",
+  "statement": "Claim: “Here we have an empirical difference between the predictions of quantum mechanics and stochastic mechanics.” (NT2 slide 18); two-particle correlations “coincide with the QM result, eq. (3.4), if and only if ψ is a product.” (CM p14).",
+  "sources": [
+   {
+    "key": "NT2",
+    "place": "slide 18"
+   },
+   {
+    "key": "CM",
+    "place": "p13–p14, Proposition 3.2"
+   },
+   {
+    "key": "DB",
+    "place": "p13"
+   }
+  ],
+  "status": "Disputed in print. Rebuttal: “whenever position is actually measured in such a way that the measurement result is encoded in the degrees of freedom of some macroscopic object, the multi-time correlations calculated in stochastic mechanics will coincide with those calculated in standard quantum mechanics.” (DB p13). No test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E12",
+  "from": "NEL",
+  "to": "BOHM",
+  "kind": "EQ-dom",
+  "class": "Position observables only, one time",
+  "statement": "“if only position observables are considered, Bohm Mechanics and Nelson Stochastic Mechanics give exactly the same predictions as Schrödinger Quantum Mechanics.” (CM p2). CM qualifies this for different times (E9, E11).",
+  "sources": [
+   {
+    "key": "CM",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E13",
+  "from": "COL",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Models of BG (QMSL, CSL); macroscopic superpositions, spontaneous radiation and heating",
+  "statement": "“Dynamical reduction models require a precise change of quantum dynamics, so that they constitute a theory genuinely different from standard quantum mechanics.” (BG p147).",
+  "sources": [
+   {
+    "key": "BG",
+    "place": "p147"
+   },
+   {
+    "key": "XE",
+    "place": "p4"
+   },
+   {
+    "key": "DO",
+    "place": "p9–p10"
+   },
+   {
+    "key": "MJ",
+    "place": "p5"
+   },
+   {
+    "key": "VI",
+    "place": "p1, p4"
+   },
+   {
+    "key": "CB",
+    "place": "p6"
+   }
+  ],
+  "status": "Each bound holds in the model its source names. Markovian CSL, X-ray emission: “upper limit of λ/r_C² < 3.0×10⁻³ s⁻¹m⁻² [3.7×10⁻³ s⁻¹m⁻²] at 90 % confidence level (C.L.) [95 % C.L.]” (XE p4); “the parameter set (r_C^GRW = 1×10⁻⁷ m, λ^GRW =1×10⁻¹⁶ s⁻¹) deviates from the best-fit result by 9.1 σ” (XE p4). Radiation from atoms: “λ < 5.2 · 10⁻¹³ s⁻¹” at r_C = 10⁻⁷ m, probability 0.95 (DO p9, eq. (15)). Germanium detectors, non-mass-proportional CSL: “λ/r_C² = (5.15 ± 0.16) × 10⁻⁶ s⁻¹m⁻²” as a 95% CL limit band (MJ p5); mass-proportional CSL with coherent emission from nuclei: “λ/r_C² = (4.94±0.15)×10⁻¹ s⁻¹m⁻²” (MJ p5). Cantilever force noise: “≤ 2.07×10⁻³⁶ N²/Hz at the 95% confidence level” (VI p4). LISA Pathfinder: “λ < 3 × 10⁻⁸ s⁻¹” at r_C = 10⁻⁷ m (CB p6). A coloured noise can evade some bounds: “they can be easily evaded by reasonable assumptions on the spectrum of the CSL noise” (VI p1). Matter-wave interferometry bounds are not included yet."
+ },
+ {
+  "id": "E14",
+  "from": "COL",
+  "to": "EV",
+  "kind": "DIV",
+  "class": "Collapse variants specifying when collapse happens",
+  "statement": "“Everettian quantum theory is in principle testable against ‘dynamical collapse’ stochastic theories such as the Ghirardi–Rimini–Weber theory with fixed parameters” (DL p28).",
+  "sources": [
+   {
+    "key": "DL",
+    "place": "p28"
+   }
+  ],
+  "status": "See E13 for bounds on collapse models; no separate test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E15",
+  "from": "EV",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Textbook theory with collapse placed at the observer; reversed measurement on an observer",
+  "statement": "“the empirical difference between the “interpretations” has become accessible.” (DE p. 36). Class: “any experiment to distinguish between the “interpretations” necessarily involves measurements by the observer on himself (or equivalently, by one observer on another)” (DE p. 32).",
+  "sources": [
+   {
+    "key": "DE",
+    "place": "§8, pp. 32, 36 (journal pages)"
+   }
+  ],
+  "status": "“The actual performance of this experiment, involving as it does fairly detailed adjustments inside an observer's brain and sense organs, is far beyond present-day technology” (DE p. 36). No test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E16",
+  "from": "EV",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Records of observers, in the limit of many measurements, up to measure zero",
+  "statement": "“the statistical assertions of Process 1 will appear to be valid to the observer, in almost all elements of the superposition” (EV §5).",
+  "sources": [
+   {
+    "key": "EV",
+    "place": "§5"
+   }
+  ]
+ },
+ {
+  "id": "E17",
+  "from": "READ",
+  "to": "HS",
+  "kind": "MAP",
+  "reading": "Consistent histories",
+  "class": "External information about apparatus states supplied",
+  "statement": "“Regarding the fact that CH makes predictions equivalent to those given by the Born rule, we agree that that is the case, but only after the external information about the possible final states for the measuring apparatuses is introduced.” (OS p13).",
+  "sources": [
+   {
+    "key": "OS",
+    "place": "p13"
+   }
+  ]
+ },
+ {
+  "id": "E18",
+  "from": "READ",
+  "to": "HS",
+  "kind": "MAP",
+  "reading": "Consistent histories",
+  "class": "Predictions conditional on a set of histories",
+  "statement": "“Conditioned on this assumption, we can make probabilistic predictions with the same scientific content as those of the Copenhagen interpretation.” (DK p71). Loss named: “this involves a loss of predictive power” (DK p43).",
+  "sources": [
+   {
+    "key": "DK",
+    "place": "p71; p43"
+   }
+  ]
+ },
+ {
+  "id": "E19",
+  "from": "READ",
+  "to": "HS",
+  "kind": "MAP",
+  "reading": "QBism",
+  "class": "Agents using the standard formalism",
+  "statement": "“Quantum states determine probabilities through the Born rule.” (FM p2). No statement in this source that its predictions equal the textbook ones was found; the edge rests on this quote alone.",
+  "sources": [
+   {
+    "key": "FM",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E20",
+  "from": "READ",
+  "to": "HS",
+  "kind": "MAP",
+  "reading": "Relational",
+  "class": "The three postulates of RV, including the superposition postulate",
+  "statement": "“Therefore the conventional formalism of quantum mechanics as well as the standard probability rules follow completely from the three postulates.” (RV p14). Its own caveat: “the reconstruction attempt is not fully successful.” (RV p12).",
+  "sources": [
+   {
+    "key": "RV",
+    "place": "p14; p12"
+   }
+  ]
+ },
+ {
+  "id": "E21",
+  "from": "TSVF",
+  "to": "HS",
+  "kind": "EQ",
+  "class": "Systems with both measurements fixed: “there should be a complete measurement in the past of time t and a complete measurement after the time t” (AV p4)",
+  "statement": "“No, the two formalisms describe the same theory with the same predictions.” (AV p2).",
+  "sources": [
+   {
+    "key": "AV",
+    "place": "p2; class p4"
+   }
+  ]
+ },
+ {
+  "id": "E22",
+  "from": "REC",
+  "to": "HS",
+  "kind": "EQ",
+  "class": "Finite-dimensional general probabilistic theories satisfying Requirements 1–5 of MM, with continuous reversible transformations",
+  "statement": "“If Requirement 4 is strengthened by imposing the continuity of reversible transformations, then the only theory that survives is QT.” (MM p12). Not derived, by the source's statement: “the update rule for the state after a measurement” and “the Schrödinger equation” (MM p12).",
+  "sources": [
+   {
+    "key": "MM",
+    "place": "p12; requirements p5"
+   }
+  ]
+ },
+ {
+  "id": "E23a",
+  "from": "REC",
+  "to": "BALL",
+  "kind": "MAP",
+  "class": "Finite-dimensional single systems; BMU Postulates 1–4; d-balls with a compact transitive reversible group",
+  "statement": "For the d-ball, energy is observable “if and only if d = 3.” (BMU p23, Lemma 34). On Postulates 1–3 alone: “Theorem 23. A system satisfies Postulates 1, 2 and 3 if and only if it is an irreducible Jordan system or a classical system.” (BMU p13).",
+  "sources": [
+   {
+    "key": "BMU",
+    "place": "p23, Lemma 34; p13, Theorem 23"
+   }
+  ]
+ },
+ {
+  "id": "E23b",
+  "from": "REC",
+  "to": "RQT",
+  "kind": "MAP",
+  "class": "Finite-dimensional single systems; BMU Postulates 1–4",
+  "statement": "“Energy is not observable on any N -level real quantum mechanics state space.” (BMU p26)",
+  "sources": [
+   {
+    "key": "BMU",
+    "place": "p26"
+   }
+  ]
+ },
+ {
+  "id": "E23c",
+  "from": "REC",
+  "to": "HQT",
+  "kind": "MAP",
+  "class": "Finite-dimensional single systems, N ≥ 3 levels; BMU Postulates 1–3 allow, 4 excludes",
+  "statement": "“For N ≥ 3, consider the N -level state space AN of quaternionic quantum mechanics, with any group of reversible transformations GN satisfying Postulate 2.” and “the only possibility is gN ⊇ sp(N ), and dim(sp(N )) = N (2N + 1), which is larger than dim(AN ).” (BMU p17), so energy is not observable there (Definition 30 requires an injective map). “the formally real irreducible Jordan algebras are the real, complex, and quaternionic quantum theories (for all finite dimensions)” (BMU p3).",
+  "sources": [
+   {
+    "key": "BMU",
+    "place": "p17; p3"
+   }
+  ]
+ },
+ {
+  "id": "E24",
+  "from": "REC",
+  "to": "HOI",
+  "kind": "MAP",
+  "class": "BMU Postulate 3 dropped",
+  "statement": "“drop the third postulate, and work out the new set of theories that satisfy only Postulates 1 and 2 (and possibly 4).”; existence of such a system is left open: “any system of this kind – if it exists” (BMU p3)",
+  "sources": [
+   {
+    "key": "BMU",
+    "place": "p3"
+   }
+  ]
+ },
+ {
+  "id": "E25",
+  "from": "REC",
+  "to": "ALTB",
+  "kind": "MAP",
+  "class": "Alternative measurement postulates satisfying C1, C2, C3 and the Finiteness Principle (local tomography), or C1–C4 (purification)",
+  "statement": "“All alternative measurements F3 and F9 satisfying C1, C2, C3 and the Finiteness Principle violate the local tomography principle.” (GM2 p4); “All alternative measurements postulates Fd satisfying C1, C2, C3 and C4 violate the purification principle.” (GM2 p4).",
+  "sources": [
+   {
+    "key": "GM2",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "E26",
+  "from": "CAR",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Over a separable complex Hilbert space with density operators, self-adjoint observables, the Born rule and von Neumann entropy (condition QSTO:H, CTA p4); mixture-preserving, time-independent evolution for Theorem 8",
+  "statement": "“The state space of a quantum system is represented by the projective space P (H) of a separable complex Hilbert space H.” (CTA p4). “Over QSTO:H+[B]EVMIX+EVTI, conditions DR-SCEQ, DR-UNIT, DR-EV, DR-PROB and DR-INFO are equivalent.” (CTA p9, Theorem 8; DR-SCEQ is the Schrödinger equation, DR-UNIT unitary evolution, DR-EV a bijective map of states, DR-PROB preservation of conditional probability, DR-INFO conservation of information entropy).",
+  "sources": [
+   {
+    "key": "CTA",
+    "place": "p4; p9, Theorem 8"
+   }
+  ]
+ },
+ {
+  "id": "E27",
+  "from": "RQT",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Three-party network, two independent sources, real Hilbert spaces, tensor-product composition (Renou's class)",
+  "statement": "“Tb (P ) ≤ 7.6605.” for any distribution with real quantum states and measurements in this class (RE p12, Theorem 3).",
+  "sources": [
+   {
+    "key": "RE",
+    "place": "p12, Theorem 3"
+   },
+   {
+    "key": "CH",
+    "place": "p4"
+   },
+   {
+    "key": "LI",
+    "place": "p4"
+   },
+   {
+    "key": "WU",
+    "place": "p5"
+   },
+   {
+    "key": "WE",
+    "place": "p5, footnote 4"
+   }
+  ],
+  "status": "“our quantum experiment gives a score of 8.09(1)”, “43 standard deviations” above 7.66 (CH p4; superconducting, same chip). “WEXP = 0.8508 ± 0.0218, which exceeds the upper bound WRQT ≈ 0.7486 set by real quantum theory by 4.70 standard deviations” (LI p4; optical). “The average result is 7.83(3), which violates the real bound of 7.66 by 5.30 standard deviations.” (WU p5; space-like separated, detection loophole open). WE p5 fn 4: “None of them achieves this in a loophole free manner.”"
+ },
+ {
+  "id": "E28",
+  "from": "RQT",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Finite system encoded with a rebit shared by all parties, or sources sharing one m-rebit state",
+  "statement": "“Any quantum experiment involving m independent sources Si can be simulated with a real quantum model, if the sources initially share one copy of the m rebit state” (WE p5); see also MMG p2.",
+  "sources": [
+   {
+    "key": "WE",
+    "place": "p5, Proposition"
+   },
+   {
+    "key": "MMG",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E29",
+  "from": "RQT",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Real theory with a modified composition rule (quotient or new combination rule), multipartite experiments",
+  "statement": "“two representation-local real theories that exactly reproduce all predictions of quantum theory, including those for Bell-nonlocal experiments.” (HW p2); “both theories are equivalent in this sense.” (BH p4).",
+  "sources": [
+   {
+    "key": "HW",
+    "place": "p2"
+   },
+   {
+    "key": "BH",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "E30",
+  "from": "RQT",
+  "to": "REC",
+  "kind": "MAP",
+  "class": "Local tomography as an axiom",
+  "statement": "“Making local tomography an axiom of physical theories has therefore been a standard way to rule out RQT in favour of QT.” (HW p1)",
+  "sources": [
+   {
+    "key": "HW",
+    "place": "p1"
+   }
+  ]
+ },
+ {
+  "id": "E31",
+  "from": "HQT",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Elementary relativistic systems with positive mass-squared operator; conjecture for the rest",
+  "statement": "“we are able to show that it holds true at least for elementary relativistic quantum systems.” (GA p8)",
+  "sources": [
+   {
+    "key": "GA",
+    "place": "p8, Conjecture 2.3; p19, Theorem 4.7"
+   }
+  ]
+ },
+ {
+  "id": "E32",
+  "from": "HQT",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Peres class: quaternionic phases that need not commute; single particle, three paths",
+  "statement": "“If F < 1, we may have quaternion quantum theory.” (PE p4).",
+  "sources": [
+   {
+    "key": "PE",
+    "place": "p4"
+   },
+   {
+    "key": "PR",
+    "place": "p5"
+   },
+   {
+    "key": "AD",
+    "place": "p2"
+   },
+   {
+    "key": "PC",
+    "place": "p2"
+   },
+   {
+    "key": "GS",
+    "place": "p13"
+   },
+   {
+    "key": "SM",
+    "place": "p3"
+   }
+  ],
+  "status": "“∆V = 0.0006 ± 0.005” (PR p5; visibility difference for one phase or both, refractive phases of opposite sign). Adler: “quaternionic effects in scattering decay asymptotically”; “the null results of the neutron scattering experiments do not in fact place useful bounds” (AD p2). Procopio et al. reply: “We show that there is no exponential damping in the transmitted wave.” and “our example is not in contradiction with Adler’s calculation” (PC p2). Coherent-light systematics study, no verdict (GS p13). Superconducting-processor Peres run: “The values of F are all smaller than one, but they are all statistically compatible with the value corrected by taking into account the readout and dephasing errors in the hardware” (SM p3)."
+ },
+ {
+  "id": "E33",
+  "from": "HQT",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Two or more subsystems",
+  "statement": "“if we consider two or more subsystems, quaternionic quantum mechanics is distinguishable from complex quantum mechanics and exhibits much stronger non-local effects.” (MK p2)",
+  "sources": [
+   {
+    "key": "MK",
+    "place": "p2"
+   }
+  ],
+  "status": "No test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E34",
+  "from": "HQT",
+  "to": "REC",
+  "kind": "MAP",
+  "class": "Composites",
+  "statement": "“the tensor product of two quaternionic Hilbert spaces is not a quaternionic Hilbert space.” (BZ p2)",
+  "sources": [
+   {
+    "key": "BZ",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E35",
+  "from": "HOI",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Sorkin's third-order term non-zero, single particle, three paths",
+  "statement": "“Straightforward calculation shows that I123 = 0 in quantum theory, regardless of the Hilbert space dimension of the system and the type of measurement. In fact all theories that are represented by Jordan algebras [34] have vanishing the third-order interference as well.” (DC p4). Sorkin's hierarchy of sum-rules: “The fourth and higher sum-rules define still more general forms of measure theory” (SO p6).",
+  "sources": [
+   {
+    "key": "DC",
+    "place": "p4"
+   },
+   {
+    "key": "SO",
+    "place": "p6"
+   },
+   {
+    "key": "SI",
+    "place": "p8"
+   },
+   {
+    "key": "KA",
+    "place": "p4"
+   },
+   {
+    "key": "VO",
+    "place": "p6"
+   },
+   {
+    "key": "PL",
+    "place": "p4"
+   },
+   {
+    "key": "LA",
+    "place": "p1"
+   }
+  ],
+  "status": "Sinha et al.: “single photons κ = 0.0064 ± 0.0120”, laser “κ = 0.0073 ± 0.0018 (power meter measurement)”; the paper's claim is a bound “to better than 0.01” (SI p8). Kauten et al., nonlinearity-corrected third order (Table II): 0.0 ± 3.1 (×10⁻⁵, classical), 1.3 ± 1.8 (×10⁻⁴, semi-classical), 0.0 ± 1.6 (×10⁻³, quantum); “All these values are within one standard deviation of the expected zero value.” (KA p4). “κ = 3.96(523) × 10⁻⁴” (VO p6). Many-particle fifth order: “κIC = (−4.41 ± 6.62) · 10⁻³” (PL p4). Stated caveat within quantum theory: “a small non-zero third-order interference term is actually expected in quantum multi-slit experiments, but is measurable only in the near field regime” (LA p1); in the interferometer of KA such effects “are of negligible influence” (KA p4)."
+ },
+ {
+  "id": "E36",
+  "from": "ALTB",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Power rule: probability from |ψ| to the power n, singlet correlations",
+  "statement": "“determines probabilities by raising the wavefunction to the power of n rather than Born’s rule which raises the wavefunction to the power of 2.” (EN p5).",
+  "sources": [
+   {
+    "key": "EN",
+    "place": "p5"
+   }
+  ],
+  "status": "“we find n = 2.01 ± 0.02 in good agreement with Born’s rule.” (EN p5). The fit assumes the model of EN."
+ },
+ {
+  "id": "E37",
+  "from": "ALTB",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Same pure states and dynamics as quantum theory, different measurements; C² with J = {1, 2}",
+  "statement": "The state space “has at least three perfectly distinguishable states when all effects are allowed.” (GM1 p6).",
+  "sources": [
+   {
+    "key": "GM1",
+    "place": "p6, Result 4"
+   }
+  ],
+  "status": "No test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E38",
+  "from": "ALTB",
+  "to": "HOI",
+  "kind": "MAP",
+  "class": "Probabilities from indistinguishable pathways by the squared-modulus rule",
+  "statement": "“The exponent 2 in the probability postulate implies that the superposition of more than two pathways gives the same probability that is obtained by separately considering the interference of all the couples of paths independently” (SM p3). “The exponent 2 ensures that the multipath probability can always be expressed in terms of the twopath and single-path ones.” (SM p3).",
+  "sources": [
+   {
+    "key": "SM",
+    "place": "p3, eqs. (8)–(12)"
+   }
+  ]
+ },
+ {
+  "id": "E39",
+  "from": "BALL",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Generalised probabilistic theory (GPT) of one two-level system; dimension or shape of its state space",
+  "statement": "The varied class: “each subsystem has a state space with the geometry of the Euclidean ball (like the Bloch ball of a quantum binary system but with its dimension not being necessarily equal to three)” (MA p4).",
+  "sources": [
+   {
+    "key": "MA",
+    "place": "p4"
+   },
+   {
+    "key": "MZ",
+    "place": "p3, p13, p17"
+   },
+   {
+    "key": "AL",
+    "place": "p6"
+   }
+  ],
+  "status": "Photon polarization: “We conclude with high confidence that the GPT that best describes our experiment has dimension 4.” (MZ p13; this is the GPT vector-space dimension), relative probability 0.9998 (MZ p13); ratio of volumes “0.977 ± 0.001” (MZ p17). Stated limit: “it is still possible that the true GPT describing photon polarization has dimension greater than 4 because it is possible that the sets of preparations and measurements we have implemented in our experiment are not tomographically complete for photon polarization.” (MZ p13). Superconducting qubit, rank-4 GPT: “The normalized state spaces are three-dimensional and similar to Bloch balls” (AL p6)."
+ },
+ {
+  "id": "E40",
+  "from": "BALL",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Two d-balls, connected groups, continuous reversibility, tomographic locality, d ≠ 3",
+  "statement": "“All such groups G correspond to dynamics with no interaction, hence, the associated theories have no entanglement.” (MA p10, Theorem 1). “It turns out that in all such theories, with the exception of QT, binary systems do not interact, hence, they cannot be entangled nor violate any Bell inequality.” (MA p4).",
+  "sources": [
+   {
+    "key": "MA",
+    "place": "p10, Theorem 1; p4"
+   }
+  ],
+  "status": "No dedicated test found in a limited literature search (December 2026)."
+ },
+ {
+  "id": "E41a",
+  "from": "RQT",
+  "to": "BALL",
+  "kind": "MAP",
+  "class": "Sharp bits in the sense of WIL (rank two, each state a mixture of two sharply distinguishable states)",
+  "statement": "“If A is a sharp bit, then Ω(A) is a ball of some finite dimension d.” and “If d is 2, 3 or 5, we have a real, complex or quaternionic bit.” (WIL p17). For the real bit d = 2.",
+  "sources": [
+   {
+    "key": "WIL",
+    "place": "p17, Corollary 1 and after"
+   }
+  ]
+ },
+ {
+  "id": "E41b",
+  "from": "HQT",
+  "to": "BALL",
+  "kind": "MAP",
+  "class": "Sharp bits in the sense of WIL (rank two, each state a mixture of two sharply distinguishable states)",
+  "statement": "“If A is a sharp bit, then Ω(A) is a ball of some finite dimension d.” and “If d is 2, 3 or 5, we have a real, complex or quaternionic bit.” (WIL p17). For the quaternionic bit d = 5.",
+  "sources": [
+   {
+    "key": "WIL",
+    "place": "p17, Corollary 1 and after"
+   }
+  ]
+ },
+ {
+  "id": "E42",
+  "from": "IND",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Finite configuration spaces; unistochastic dilation; chosen Θ",
+  "statement": "“Every indivisible stochastic process can be regarded as a subsystem of a unistochastic process.” (BT p18); “the newly introduced class of indivisible stochastic processes actually includes all quantum systems with finite-dimensional Hilbert spaces.” (BT p2).",
+  "sources": [
+   {
+    "key": "BT",
+    "place": "p18; p2"
+   }
+  ]
+ },
+ {
+  "id": "E44",
+  "from": "BALL",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Nonsignaling theories whose n-outcome measurements are selected from two-outcome ones; bipartite, entangled qutrits",
+  "statement": "“feasible n-outcome measurements are only those that can be implemented by selecting from two-outcome measurements.” (HU p1).",
+  "sources": [
+   {
+    "key": "HU",
+    "place": "p1–p3"
+   },
+   {
+    "key": "GO",
+    "place": "p3–p4"
+   }
+  ],
+  "status": "“Ia = 1.066 ± 0.007” , “a statistical significance corresponding to 9.4 standard deviations” (HU p2); fair sampling, “overall detection efficiency of 0.087 ± 0.001” (HU p3). Qubit nonprojective (quantum binary measurements, any dimension): “nature cannot be described in terms of binary quantum tests, not even when these tests are performed on twolevel quantum systems” (GO p4), with a fair-sampling assumption (GO p3)."
+ },
+ {
+  "id": "E45",
+  "from": "BOHM",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Photons in coupled waveguides, reflective potential step, evanescent region; claimed, disputed",
+  "statement": "Claim: “a vanishing v_S not only indicates non-directionality but also implies that the particles are at rest. Note that this implication is in contradiction with the conclusions drawn from our speed measurements” (SH, paragraph citing Fig. 3a).",
+  "sources": [
+   {
+    "key": "SH",
+    "place": "main section, paragraph before Fig. 4"
+   },
+   {
+    "key": "DLN",
+    "place": "p1"
+   }
+  ],
+  "status": "Disputed in print. A published experiment is claimed to contradict the guidance-law velocity (SH). Reply: “we explain why this claim is false and the experimental findings are in perfect agreement with Bohmian mechanics.” (DLN p1) and “Bohmian mechanics predicts the same wave functions and Born distributions as standard quantum mechanics” (DLN p1)."
+ }
+]

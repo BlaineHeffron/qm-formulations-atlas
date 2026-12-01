@@ -1,0 +1,38 @@
+[
+ {
+  "id": "textbook",
+  "label": "Textbook",
+  "light": "#e4e8ed",
+  "dark": "#222a33"
+ },
+ {
+  "id": "translation",
+  "label": "Translations",
+  "light": "#d9eeee",
+  "dark": "#16393b"
+ },
+ {
+  "id": "reading",
+  "label": "Readings",
+  "light": "#e6e1f3",
+  "dark": "#2b2640"
+ },
+ {
+  "id": "extra",
+  "label": "Extra structure",
+  "light": "#f4ead2",
+  "dark": "#3a3120"
+ },
+ {
+  "id": "rival",
+  "label": "Rivals",
+  "light": "#f5dfd8",
+  "dark": "#3e2620"
+ },
+ {
+  "id": "reconstruction",
+  "label": "Reconstructions",
+  "light": "#dfe9d8",
+  "dark": "#233420"
+ }
+]
