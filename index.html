@@ -465,13 +465,14 @@ function catPalette(hex, dark) {
   return { fill, acc, brd };
 }
 
-function restOpacity(hex, dark) {
+// Derive resting line opacity from data hex + dash against --surface (#ffffff light / #131a22 dark)
+function restOpacity(hex, dash, dark) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex);
   if (!m) return 0.82;
   const n = parseInt(m[1], 16), fg = [(n >> 16) & 255, (n >> 8) & 255, n & 255], bg = dark ? [19, 26, 34] : [255, 255, 255];
   const lum = rgb => rgb.reduce((s, c, i) => { const v = c / 255; return s + [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
   const bgL = lum(bg), target = dark ? 4.2 : 3.22;
-  for (let a = 72; a <= 92; a += 2) {
+  for (let a = dash ? 72 : 88; a <= 92; a += 2) {
     const f = a / 100, bL = lum(fg.map((c, i) => c * f + bg[i] * (1 - f)));
     if ((Math.max(bL, bgL) + 0.05) / (Math.min(bL, bgL) + 0.05) >= target) return f;
   }
@@ -502,7 +503,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       const pal = catPalette(c[mode], dark);
       out.push('--c' + i + ':' + pal.fill, '--c' + i + '-a:' + pal.acc, '--c' + i + '-b:' + pal.brd);
     });
-    KINDS.forEach((k, i) => out.push('--k' + i + ':' + k[mode], '--ko' + i + ':' + restOpacity(k[mode], dark)));
+    KINDS.forEach((k, i) => out.push('--k' + i + ':' + k[mode], '--ko' + i + ':' + restOpacity(k[mode], k.dash, dark)));
     return out.join(';');
   };
   const st = document.createElement('style');
@@ -619,7 +620,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   });
   sortedPairs.forEach(list => list.forEach((e, i) => {
     const K = KINDS.find(k => k.id === e.kind);
-    const g = el('g', { class: 'eg', 'data-kind': e.kind, style: '--ko:var(--ko' + kindIdx[e.kind] + ')' }, gE);
+    const g = el('g', { class: 'eg', style: '--ko:var(--ko' + kindIdx[e.kind] + ')' }, gE);
     const p = el('path', { class: 'edge', stroke: kc(e.kind), 'stroke-width': K.width, 'stroke-dasharray': K.dash || 'none' }, g);
     const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
     el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + NODE[e.from].short + ' – ' + NODE[e.to].short;
@@ -777,6 +778,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   function renderLayout() {
     isPortrait = (stage.clientWidth || window.innerWidth) < 540;
     svg.classList.toggle('portrait', isPortrait);
+    svg.removeAttribute('viewBox');
     const barW = 4.5, markScale = isPortrait ? 0.96 : 0.88, padX = isPortrait ? 25 : 26, minW = isPortrait ? 96 : 112;
     const stdH1 = isPortrait ? 68 : 52, stdH2 = 86, hubH = isPortrait ? 90 : 60, tx = (barW / 2).toFixed(1);
 
@@ -907,17 +909,20 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       });
     });
 
-    if (isPortrait) Object.values(eEl).sort((u, v) => v.p.getTotalLength() - u.p.getTotalLength()).forEach(o => gE.appendChild(o.g));
+    if (isPortrait) {
+      const order = Object.values(eEl).sort((u, v) => v.p.getTotalLength() - u.p.getTotalLength());
+      const covered = (pt, idx) => NODES.some(n => { const m = nMeta[n.id]; return Math.abs(pt.x - m.x) <= m.w / 2 && Math.abs(pt.y - m.y) <= Math.max(m.h, hitMinH) / 2; }) ||
+        order.slice(idx + 1).some(o => o.h.isPointInStroke(pt));
+      for (let pass = 0; pass < 2; pass++) for (const o of [...order]) {
+        const idx = order.indexOf(o), L = o.h.getTotalLength();
+        if (![.15, .2, .3, .4, .45, .5, .55, .6, .7, .8, .85].some(f => !covered(o.h.getPointAtLength(L * f), idx))) {
+          order.push(order.splice(idx, 1)[0]);
+        }
+      }
+      order.forEach(o => gE.appendChild(o.g));
+    }
     baseVB = { x: ex0 - pad, y: ey0 - pad, w: (ex1 - ex0) + pad * 2, h: (ey1 - ey0) + pad * 2 };
     drawGrid(baseVB); sheetVB = null; savedView = null; zoom = 1; panX = 0; panY = 0; applyVB();
-    if (isPortrait) {
-      const m = svg.getScreenCTM();
-      if (m) for (let pass = 0; pass < 2; pass++) Object.values(eEl).forEach(o => {
-        const L = o.h.getTotalLength();
-        const ok = [.2, .3, .4, .45, .5, .55, .6, .7, .8].some(f => { const pt = o.h.getPointAtLength(L * f); return document.elementFromPoint(pt.x * m.a + pt.y * m.c + m.e, pt.x * m.b + pt.y * m.d + m.f) === o.h; });
-        if (!ok) gE.appendChild(o.g);
-      });
-    }
   }
 
   renderLayout();
