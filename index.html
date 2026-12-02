@@ -222,7 +222,7 @@ ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 .rel-list { list-style:none; padding:0; margin:0; display:grid; gap:5px }
 .rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:2px }
 .rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:6px 6px 6px 9px; min-height:36px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.3rem 3.9rem minmax(0,1fr) 12px; align-items:center; gap:2px 6px; transition:border-color .12s, background .12s }
-.rel-row-btn .chev { width:12px; height:12px; flex-basis:12px; transform:rotate(-90deg); color:var(--muted) }
+.rel-row-btn .chev { width:12px; height:12px; transform:rotate(-90deg); color:var(--muted) }
 .rel-row-btn:hover .chev { color:var(--focus) }
 .rel-row-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .rel-row-btn .badge { justify-self:start }
@@ -510,7 +510,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
   const keyed = (g, f) => { g.addEventListener('click', () => f(false)); g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(true); } }); };
 
-  let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, zoom = 1, panX = 0, panY = 0, isPortrait = false, sheetVB = null, savedView = null;
+  let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, layoutW = 0, zoom = 1, panX = 0, panY = 0, isPortrait = false, sheetVB = null, savedView = null;
   function drawGrid(vb) {
     gGrid.innerHTML = '';
     const s = 50, x0 = Math.floor((vb.x - s) / s) * s, y0 = Math.floor((vb.y - s) / s) * s, x1 = vb.x + vb.w + s, y1 = vb.y + vb.h + s;
@@ -685,7 +685,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   }
 
   function renderLayout() {
-    isPortrait = (stage.clientWidth || window.innerWidth) < 540;
+    layoutW = stage.clientWidth || window.innerWidth; isPortrait = layoutW < 540;
     svg.classList.toggle('portrait', isPortrait); stage.classList.toggle('portrait', isPortrait);
     svg.removeAttribute('viewBox');
     const barW = 4.5, markScale = isPortrait ? 0.96 : 0.92, padX = 24, minW = isPortrait ? 98 : 114;
@@ -845,8 +845,9 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       }
       order.forEach(o => gE.appendChild(o.g));
     }
-    // portrait keeps a clear band under the boxes for the zoom control
-    baseVB = { x: ex0 - pad, y: ey0 - pad, w: (ex1 - ex0) + pad * 2, h: (ey1 - ey0) + pad * 2 + (isPortrait ? 96 : 0) };
+    // portrait keeps a 64px band under the boxes for the zoom control, sized from the rendered scale
+    const vbW = (ex1 - ex0) + pad * 2, band = isPortrait ? 64 * vbW / (stage.clientWidth || vbW) - pad : 0;
+    baseVB = { x: ex0 - pad, y: ey0 - pad, w: vbW, h: (ey1 - ey0) + pad * 2 + band };
     drawGrid(baseVB); sheetVB = null; savedView = null; zoom = 1; panX = 0; panY = 0; applyVB();
   }
 
@@ -857,8 +858,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     resizeTimer = setTimeout(() => {
       const narrow = window.innerWidth <= 720;
       if (narrow !== wasNarrow) { wasNarrow = narrow; fbox.open = !narrow; }
-      const nextPortrait = (stage.clientWidth || window.innerWidth) < 540;
-      if (nextPortrait !== isPortrait) renderLayout();
+      const sw = stage.clientWidth || window.innerWidth;
+      if ((sw < 540) !== isPortrait || (isPortrait && sw !== layoutW)) renderLayout();
       if (activeSel && window.innerWidth <= 720) frameSheetSelection(activeSel.t, activeSel.id);
       else if (sheetVB && window.innerWidth > 720) { sheetVB = null; drawGrid(baseVB); applyVB(); }
       alignPanelFold();
