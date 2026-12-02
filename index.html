@@ -676,7 +676,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     isPortrait = (stage.clientWidth || window.innerWidth) < 540;
     svg.classList.toggle('portrait', isPortrait);
     svg.removeAttribute('viewBox');
-    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.92, padX = isPortrait ? 24 : 24, minW = isPortrait ? 98 : 114;
+    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.92, padX = 24, minW = isPortrait ? 98 : 114;
     const stdH1 = isPortrait ? 70 : 54, stdH2 = 86, hubH = isPortrait ? 90 : 62, tx = (barW / 2).toFixed(1);
 
     NODES.forEach(n => {
@@ -768,7 +768,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       let bestBend = 0, bestScore = Infinity;
       for (const cand of bends) {
         if (Math.abs(cand) > maxDirectBend && bestScore < 12000) continue;
-        let score = Math.abs(cand) * (isPortrait ? 2.2 : 2.2);
+        let score = Math.abs(cand) * 2.2;
         for (let k = 0; k < list.length; k++) {
           const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, tb = cand + (k - (list.length - 1) / 2) * pairSpread;
           score += samplePenalty(curvePts(ps.x, ps.y, mx + nx * tb, my + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
