@@ -94,11 +94,10 @@ p { margin:0 }
   .filters-sum { display:none }
   .filters-body { border-top:0; padding:6px 11px; gap:5px }
 }
-.filter-row { display:flex; flex-wrap:nowrap; gap:8px; align-items:center }
-.filter-label { display:inline; margin-right:2px }
-.kind-strip { list-style:none; margin:0; padding:5px 0 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 16px; font-size:.79rem; line-height:1.34; color:var(--muted) }
-.kind-strip li { display:inline-flex; align-items:baseline; gap:5px }
-.kind-strip-code { font:600 .74rem/1 var(--mono); color:var(--ink) }
+.filter-row { display:flex; flex-wrap:nowrap; gap:8px; align-items:stretch }
+.filter-label { display:inline-flex; align-items:center; margin-right:4px }
+.chip.chip-kind { flex:1 1 0; min-width:0; display:grid; grid-template-columns:auto auto minmax(0,1fr); align-content:start; gap:2px 7px; padding:5px 11px 6px; white-space:normal }
+.chip-def { grid-column:1 / -1; font:400 .77rem/1.28 var(--body); color:var(--muted) }
 
 .chip { font:500 .83rem/1.2 var(--body); border:1.25px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:var(--r-ctrl); padding:5px 11px; min-height:36px; cursor:pointer; display:inline-flex; gap:7px; align-items:center; text-align:left; white-space:nowrap; transition:border-color .12s, background .12s }
 .chip:hover { border-color:var(--ink); background:var(--surface-2) }
@@ -108,7 +107,7 @@ p { margin:0 }
 .chip[aria-pressed="true"] .chk { background:var(--kcol, var(--focus)); border-color:var(--kcol, var(--focus)); color:var(--surface) }
 .chip[aria-pressed="false"] { border-style:dashed; color:var(--muted); background:var(--surface) }
 .chip[aria-pressed="false"] .chk svg { opacity:0 }
-.chip-mark { margin-left:auto }
+.chip-mark { margin-left:auto; align-self:center; flex:0 1 200px; white-space:normal }
 .chip-mark[aria-pressed="false"] { border-style:solid; color:var(--ink); background:var(--surface) }
 .chip-mark[aria-pressed="true"] { background:var(--vary-soft); border-color:var(--vary); color:var(--ink) }
 .chip-mark[aria-pressed="true"] .chk { background:var(--vary); border-color:var(--vary); color:var(--surface) }
@@ -123,35 +122,32 @@ p { margin:0 }
 .map-stage.dragging { cursor:grabbing }
 #map { display:block; width:100%; height:auto }
 @media (min-width:1021px) { #map { max-height:clamp(460px, calc(100vh - 288px), 740px) } }
-.map-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding:6px 12px; border-top:1px solid var(--line); background:var(--surface-2) }
+.map-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:8px 12px; min-height:44px; border-top:1px solid var(--line); background:var(--surface-2) }
 .cats-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.81rem; color:var(--ink) }
-@media (min-width:1240px) and (max-width:1379px) {
-  .map-bar { flex-wrap:nowrap; gap:6px 8px; padding:6px 10px }
-  .cats-key { gap:5px 7px; font-size:.78rem }
-  .cat-swatch { width:16px; flex:0 0 16px }
-}
 .eyebrow { font:600 .74rem/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
 .cat-item { display:inline-flex; align-items:center; gap:5px; white-space:nowrap }
 .cat-swatch { width:18px; height:14px; border-radius:var(--r-sm); border:1.5px solid var(--cacc, var(--ctrl-line)); background:var(--cfill, var(--surface)); display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; color:var(--cacc, var(--ink)) }
 .cat-swatch svg { width:9px; height:9px; display:block }
 
-.zoom-ctrls { display:inline-flex; align-items:stretch; margin-left:auto; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); overflow:hidden; background:var(--surface) }
-.zbtn { min-width:36px; min-height:36px; padding:2px 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s }
+.zoom-ctrls { position:absolute; left:12px; bottom:12px; z-index:2; display:flex; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); overflow:hidden; background:var(--surface); box-shadow:var(--card-shadow) }
+.zbtn { min-width:40px; min-height:40px; padding:0 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s }
 .zbtn:last-child { border-right:0 }
 .zbtn:hover { background:var(--surface-2) }
 .zbtn:focus-visible { outline-offset:-2px }
 
 /* SVG graph */
 .eg { opacity:var(--ko, .88); transition:opacity .12s }
+.edge-halo { fill:none; stroke:var(--focus); stroke-opacity:.3; stroke-width:12; stroke-linecap:round; display:none; pointer-events:none }
+.eg.sel .edge-halo { display:inline }
 .eg:hover, .eg.on { opacity:1 !important }
 .edge { fill:none; stroke-linecap:round }
 .edge-core { fill:none; stroke:var(--surface); stroke-width:1.4; stroke-linecap:butt; pointer-events:none }
 .eg:hover .edge { stroke-width:3.6 }
 .eg:hover .edge.is-dbl { stroke-width:4.8 }
 .eg:hover .edge-core { stroke-width:1.6 }
-.edge.sel { stroke-width:4.5 }
-.edge.sel.is-dbl { stroke-width:5.4 }
-.edge.sel + .edge-core { stroke-width:1.75 }
+.edge.sel { stroke-width:4.6 }
+.edge.sel.is-dbl { stroke-width:5.6 }
+.edge.sel + .edge-core { stroke-width:1.8 }
 .hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none }
 .hit:focus-visible { stroke:var(--focus); stroke-opacity:.72 }
 .node { cursor:pointer; outline:none }
@@ -172,7 +168,7 @@ p { margin:0 }
 #map.portrait .node.hub .nname { font-size:23.8px }
 .node .ring { fill:none; stroke:var(--vary); stroke-width:2.2; stroke-dasharray:4 3; display:none }
 .showvar .varies .ring { display:block }
-.dim .eg:not(.on) { opacity:.15 !important }
+.dim .eg:not(.on) { opacity:.3 !important }
 .dim .eg:not(.on):hover { opacity:.88 !important }
 .dim .node:not(.on) rect.card-bg { fill:var(--dim-fill) !important; stroke:var(--dim-stroke) !important; stroke-width:1.15 }
 .dim .node:not(.on) .cat-bar, .dim .node:not(.on) .cat-mark { opacity:.72 }
@@ -187,12 +183,14 @@ p { margin:0 }
 .panel-fade, .panel-foot { display:none }
 @media (min-width:1021px) {
   .panel-slot { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:var(--card-shadow); overflow:hidden }
-  .panel { position:absolute; top:0; left:0; right:0; bottom:var(--panel-foot, 0px); border:0; border-radius:0; box-shadow:none; overflow-y:auto; padding:13px 17px 12px; scrollbar-width:thin; scrollbar-color:var(--thumb) var(--track); scroll-padding-top:24px; scroll-padding-bottom:16px }
+  .panel { position:absolute; inset:0; border:0; border-radius:0; box-shadow:none; overflow-y:auto; padding:13px 17px max(12px, var(--panel-foot, 0px)); scrollbar-width:thin; scrollbar-color:var(--thumb) var(--track); scroll-padding-top:24px; scroll-padding-bottom:calc(var(--panel-foot, 0px) + 8px) }
   .panel-fade { display:block; position:absolute; left:0; right:10px; pointer-events:none; opacity:0; transition:opacity .15s; z-index:4 }
   .panel-fade-top { top:0; height:22px; background:linear-gradient(to bottom, var(--surface) 14%, transparent) }
-  .panel-foot { display:flex; position:absolute; left:0; right:0; bottom:0; height:var(--panel-foot, 0px); background:var(--surface); align-items:flex-end; justify-content:center; padding-bottom:4px; z-index:4; border-top:1px solid var(--line); pointer-events:none }
+  .panel-foot { display:flex; position:absolute; left:0; right:10px; bottom:0; height:var(--panel-foot, 0px); background:linear-gradient(to bottom, color-mix(in srgb, var(--surface) 35%, transparent), var(--surface) 62%); align-items:flex-end; justify-content:center; padding-bottom:6px; z-index:4; pointer-events:none }
+  .panel-foot .scroll-more { pointer-events:auto }
   .panel-slot:not(.can-down) .panel-foot { display:none }
-  .scroll-more { color:var(--muted); font:600 .73rem/1 var(--mono); letter-spacing:.03em; display:inline-flex; align-items:center; gap:4px; padding:2px 8px }
+  .scroll-more { border:0; background:transparent; color:var(--muted); font:500 .8rem/1 var(--body); display:inline-flex; align-items:center; gap:5px; padding:4px 10px; min-height:26px; border-radius:var(--r-ctrl); cursor:pointer }
+  .scroll-more:hover { color:var(--ink); background:var(--surface-2) }
   .panel-slot.can-up .panel-fade-top { opacity:1 }
 }
 .sheet-handle { display:none }
@@ -218,12 +216,15 @@ ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 /* Relation rows: primary full-row button + secondary node chip */
 .rel-list { list-style:none; padding:0; margin:0; display:grid; gap:5px }
 .rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:6px }
-.rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:5px 9px; min-height:36px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.5rem 4.15rem minmax(0,1fr); align-items:center; gap:7px; transition:border-color .12s, background .12s }
+.rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:6px 8px 6px 10px; min-height:38px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.4rem 4.15rem minmax(0,1fr) 14px; align-items:center; gap:7px; transition:border-color .12s, background .12s }
+.rel-row-btn .chev { transform:rotate(-90deg); color:var(--muted) }
+.rel-row-btn:hover .chev { color:var(--focus) }
 .rel-row-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .rel-row-btn .badge { justify-self:start }
 .rel-id { font:600 .77rem/1.2 var(--mono); color:var(--muted); white-space:nowrap }
-.rel-name { font-size:.86rem; font-weight:500; color:var(--ink); overflow-wrap:break-word }
-.link-chip.rel-node-chip { min-height:36px; min-width:3rem; padding:3px 7px; font-size:.75rem; background:var(--surface-2) }
+.rel-name { font-size:.86rem; font-weight:500; color:var(--ink); overflow-wrap:break-word; display:grid; gap:1px }
+.rel-class { font-size:.78rem; font-weight:400; line-height:1.3; color:var(--muted); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+.link-chip.rel-node-chip { min-height:38px; min-width:3rem; padding:3px 6px; font-size:.75rem; border-color:transparent; background:transparent; text-decoration:underline dotted; text-underline-offset:3px }
 
 .kind-key { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:.89rem; line-height:1.4 }
 .kind-key li { display:grid; grid-template-columns:6.1rem minmax(0,1fr); align-items:center; gap:8px }
@@ -235,7 +236,6 @@ ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 .idx-group { display:grid; gap:4px }
 .idx-cat { display:flex; align-items:center; gap:6px; font:600 .77rem/1.3 var(--body); color:var(--muted) }
 .idx-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 6px }
-.idx-list li:last-child:nth-child(odd) { grid-column:1 / -1 }
 .idx-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:5px 8px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink); transition:border-color .12s, background .12s }
 .idx-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .idx-name { font-size:.82rem; font-weight:500; line-height:1.22; color:var(--ink) }
@@ -280,15 +280,16 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .main { grid-template-columns:minmax(0,1fr) }
   .about-card { grid-template-columns:minmax(0,1fr); padding:18px }
   .about-open { border-left:0; border-top:1px solid var(--line); padding:16px 0 0 }
-  .filter-row { flex-wrap:wrap }
-  .chip-mark { margin-left:0 }
+  .filter-row { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; align-items:stretch }
+  .filter-label { display:none }
+  .chip-mark { grid-column:1 / -1; margin-left:0; justify-self:start; white-space:normal }
 }
 
 @media (max-width:720px) {
   :root { --gutter:14px }
   .topbar-in { gap:4px }
   .nav { gap:0 }
-  .nav a { padding:10px 8px; font-size:.84rem }
+  .nav a { padding:0 10px; min-height:var(--nav-h); min-width:44px; justify-content:center; font-size:.875rem }
   .wrap { padding:6px var(--gutter) 48px; gap:24px }
   section, .workspace, .masthead { scroll-margin-top:calc(var(--nav-h) + 14px) }
   .masthead { gap:2px }
@@ -298,18 +299,16 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .counts { font-size:.8rem; line-height:1.3; text-wrap:balance }
   .workspace { gap:6px }
   .filter-label { display:none }
-  .filter-row { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; align-items:stretch }
+  .filter-row { grid-template-columns:repeat(2, minmax(0,1fr)) }
   .chip { min-height:44px; padding:8px 10px; width:100%; justify-content:flex-start }
-  .chip-mark { grid-column:1 / -1; margin-left:0; white-space:normal }
-  .kind-strip { display:grid; gap:3px; font-size:.78rem; padding-top:6px }
-  .kind-strip li { display:grid; grid-template-columns:3.55rem minmax(0,1fr); gap:6px; align-items:baseline }
-  .zbtn { min-width:44px; min-height:44px; padding:4px 10px; font-size:.88rem }
+  .zbtn { min-width:44px; min-height:44px; font-size:.88rem }
+  .zoom-ctrls { left:8px; bottom:8px }
   .panel-close { min-height:44px; min-width:44px; padding:8px 12px }
   .map-bar { padding:8px 10px; gap:8px }
   .cats-key { gap:6px 10px; font-size:.79rem; width:100% }
   .cats-key .eyebrow { flex:1 0 100%; margin-bottom:-1px }
   .panel { padding:14px 15px 16px; gap:12px }
-  .rel-row-btn { min-height:44px; padding:8px 9px; grid-template-columns:2.4rem 4.1rem minmax(0,1fr); gap:6px }
+  .rel-row-btn { min-height:44px; padding:8px 8px 8px 9px; grid-template-columns:2.4rem 4.1rem minmax(0,1fr) 14px; gap:6px }
   .link-chip.rel-node-chip, .link-chip { min-height:44px; min-width:44px; padding:6px 9px }
   .panel-head h2 .link-chip { min-height:40px; min-width:44px; padding:5px 10px }
   .idx-list { grid-template-columns:minmax(0,1fr); gap:5px }
@@ -319,11 +318,14 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .tbl-node-btn { min-height:44px; padding:6px 8px }
   .srcs-card { padding:14px 16px }
   .srcs { columns:1 }
-  .panel.sheet-open { position:fixed; left:0; right:0; bottom:0; z-index:30; max-height:38vh; overflow-y:auto; border-radius:14px 14px 0 0; border:1.25px solid var(--ctrl-line); border-bottom:0; box-shadow:0 -8px 28px rgba(15,23,42,.22); padding:9px 16px 20px }
-  .panel.sheet-open .sheet-handle { display:block; width:36px; height:4px; border-radius:2px; background:var(--ctrl-line); opacity:.45; margin:0 auto 2px; flex:0 0 4px }
+  .panel.sheet-open { position:fixed; left:0; right:0; bottom:0; z-index:30; max-height:max(236px, 30vh); overflow-y:auto; overscroll-behavior:contain; border-radius:14px 14px 0 0; border:1.25px solid var(--ctrl-line); border-bottom:0; box-shadow:0 -8px 28px rgba(15,23,42,.22); padding:0 16px 20px; gap:10px; transition:max-height .18s }
+  .panel.sheet-open.expanded { max-height:86vh }
+  .panel.sheet-open .sheet-handle { display:flex; position:sticky; top:0; z-index:1; flex:0 0 32px; align-items:center; justify-content:center; width:calc(100% + 32px); margin:0 -16px -6px; border:0; padding:0; background:var(--surface); cursor:pointer }
+  .sheet-handle::before { content:""; width:40px; height:4px; border-radius:2px; background:var(--ctrl-line) }
+  .sheet-handle:focus-visible { outline-offset:-3px }
 }
 @media (prefers-reduced-motion:reduce) {
-  .chev, .eg, .nav a, .chip, .zbtn, .panel-close, .rel-row-btn, .idx-btn, .link-chip, .id-chip, .tbl-node-btn, .panel-fade { transition:none }
+  .chev, .eg, .nav a, .chip, .zbtn, .panel-close, .rel-row-btn, .idx-btn, .link-chip, .id-chip, .tbl-node-btn, .panel-fade, .panel { transition:none }
 }
 </style>
 </head>
@@ -352,27 +354,26 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
    <summary class="filters-sum"><span class="filters-sum-l"><span>Filters</span><span class="filters-state" id="fstate"></span></span><span class="filters-act"><span class="act-show">Show</span><span class="act-hide">Hide</span><svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
    <div class="filters-body">
     <div class="filter-row" id="kinds" role="group" aria-label="Show relations of kind"></div>
-    <ul class="kind-strip" id="kindstrip"></ul>
    </div>
   </details>
   <main class="main is-home" id="main-grid">
    <div class="card map-card">
     <div class="map-stage" id="stage" tabindex="0" role="region" aria-label="Map, scrollable">
      <svg id="map" role="group" aria-label="Map of formulations and relations"></svg>
-    </div>
-    <div class="map-bar">
-     <div class="cats-key" id="cats"></div>
      <div class="zoom-ctrls" role="group" aria-label="Map zoom">
       <button type="button" class="zbtn" id="z-out" aria-label="Zoom out">−</button>
       <button type="button" class="zbtn" id="z-fit" aria-label="Fit map">Fit</button>
       <button type="button" class="zbtn" id="z-in" aria-label="Zoom in">+</button>
      </div>
     </div>
+    <div class="map-bar">
+     <div class="cats-key" id="cats"></div>
+    </div>
    </div>
    <div class="panel-slot" id="panel-slot">
     <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside>
     <div class="panel-fade panel-fade-top" aria-hidden="true"></div>
-    <div class="panel-foot" aria-hidden="true"><span class="scroll-more">More <svg width="12" height="12" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="panel-foot" aria-hidden="true"><button type="button" class="scroll-more" id="scroll-more" tabindex="-1"><span id="more-count"></span><svg width="12" height="12" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    </div>
   </main>
  </div>
@@ -444,8 +445,9 @@ function restOpacity(hex, dash, dark) {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return .9;
   const n = parseInt(m[1], 16), fg = [(n >> 16) & 255, (n >> 8) & 255, n & 255], bg = dark ? [19, 26, 34] : [255, 255, 255];
   const lum = rgb => rgb.reduce((s, c, i) => { const v = c / 255; return s + [.2126, .7152, .0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); }, 0);
-  const bgL = lum(bg), target = dark ? 4.5 : 3.6;
-  for (let a = dash ? 86 : 92; a <= 100; a += 2) {
+  // Dashed kinds (MAP, DIV) rest lighter: the lowest opacity that keeps 3.1:1 against the map surface
+  const bgL = lum(bg), target = dash ? 3.1 : dark ? 4.5 : 3.6;
+  for (let a = dash ? 50 : 92; a <= 100; a += 2) {
     const f = a / 100, bL = lum(fg.map((c, i) => c * f + bg[i] * (1 - f)));
     if ((Math.max(bL, bgL) + .05) / (Math.min(bL, bgL) + .05) >= target) return f;
   }
@@ -469,12 +471,12 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   document.head.appendChild(st);
 
   const kc = k => 'var(--k' + kindIdx[k] + ')', cc = c => 'var(--c' + catIdx[c] + ')', ca = c => 'var(--c' + catIdx[c] + '-a)', cb = c => 'var(--c' + catIdx[c] + '-b)';
-  const isDbl = k => !k.dash && k.width >= 3;
+  const isDbl = k => !k.dash && k.width >= 3, restW = k => isDbl(k) ? 4.3 : k.dash ? k.width * .82 : Math.max(1.85, k.width);
   const badge = k => '<span class="badge" style="--bcol:' + kc(k) + '">' + esc(k) + '</span>';
   const swatchHtml = cid => '<span class="cat-swatch" style="--cfill:' + cc(cid) + ';--cacc:' + ca(cid) + '" aria-hidden="true">' + markSvg(catIdx[cid]) + '</span>';
   const lineSvg = (k, w) => '<svg class="mini-line" width="' + w + '" height="8" aria-hidden="true">' + (isDbl(k)
     ? '<line x1="1" y1="2.2" x2="' + (w - 1) + '" y2="2.2" stroke="' + kc(k.id) + '" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5.8" x2="' + (w - 1) + '" y2="5.8" stroke="' + kc(k.id) + '" stroke-width="1.5" stroke-linecap="round"/>'
-    : '<line x1="1" y1="4" x2="' + (w - 1) + '" y2="4" stroke="' + kc(k.id) + '" stroke-width="' + Math.max(1.85, k.width) + '" stroke-linecap="round"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/>') + '</svg>';
+    : '<line x1="1" y1="4" x2="' + (w - 1) + '" y2="4" stroke="' + kc(k.id) + '" stroke-width="' + restW(k) + '" stroke-linecap="round"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/>') + '</svg>';
 
   const fbox = $('filters'), workspace = $('map-section');
   let wasNarrow = window.innerWidth <= 720, savedFiltersOpen = null;
@@ -542,13 +544,14 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   sortedPairs.forEach(list => list.forEach((e, i) => {
     const K = KINDS.find(k => k.id === e.kind), dbl = isDbl(K);
     const g = el('g', { class: 'eg', style: '--ko:var(--ko' + kindIdx[e.kind] + ')' }, gE);
-    const p = el('path', { class: 'edge' + (dbl ? ' is-dbl' : ''), stroke: kc(e.kind), 'stroke-width': dbl ? 4.3 : Math.max(1.85, K.width), 'stroke-dasharray': K.dash || 'none' }, g);
+    const halo = el('path', { class: 'edge-halo' }, g);
+    const p = el('path', { class: 'edge' + (dbl ? ' is-dbl' : ''), stroke: kc(e.kind), 'stroke-width': restW(K), 'stroke-dasharray': K.dash || 'none' }, g);
     const core = dbl ? el('path', { class: 'edge-core' }, g) : null;
     const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
     el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + NODE[e.from].short + ' – ' + NODE[e.to].short;
     keyed(h, kb => select('e', e.id, kb, h));
     h.addEventListener('focus', () => { if (zoom > 1.01 && !sheetVB) { const pt = h.getPointAtLength(h.getTotalLength() / 2); panIntoView(pt.x, pt.y, 12, 12); } });
-    eEl[e.id] = { g, p, core, h, e, idx: i, count: list.length };
+    eEl[e.id] = { g, p, halo, core, h, e, idx: i, count: list.length };
   }));
 
   const nMeta = {};
@@ -569,7 +572,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   });
 
   let drag = null, justDragged = false;
-  stage.addEventListener('pointerdown', ev => { if (!sheetVB && zoom > 1.01 && ev.button === 0 && !ev.target.closest('.node,.hit')) drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false }; });
+  stage.addEventListener('pointerdown', ev => { if (!sheetVB && zoom > 1.01 && ev.button === 0 && !ev.target.closest('.node,.hit,.zoom-ctrls')) drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false }; });
   stage.addEventListener('pointermove', ev => {
     if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
@@ -618,7 +621,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         const oid = NODES[i].id, isEnd = oid === skipA || oid === skipB;
         if (isEnd && (frac < 0.1 || frac > 0.9)) continue;
         const m = nMeta[oid], ep = isEnd ? -1 : pad, rx = m.w / 2 + ep - Math.abs(px - m.x), ry = m.h / 2 + ep - Math.abs(py - m.y);
-        if (rx > 0 && ry > 0) pen += 24000 + Math.min(rx, ry) * 140;
+        if (rx > 0 && ry > 0) pen += 400000 + Math.min(rx, ry) * 4000;
       }
       if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += isPortrait ? 900 : 220;
       if (routed && frac >= 0.14 && frac <= 0.86 && s % 2 === 0) {
@@ -639,18 +642,20 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     return pen;
   }
 
-  function buildPorts(edgeList) {
+  function buildPorts(edgeList, aim) {
     const buckets = Object.fromEntries(NODES.map(n => [n.id, { T: [], B: [], L: [], R: [] }]));
     const pickSide = (m, ox, oy) => {
       const dx = ox - m.x, dy = oy - m.y;
+      if (isPortrait && m.col !== 'C' && Math.abs(dx) > m.w / 2) return dx > 0 ? 'R' : 'L';
       return Math.abs(dx) / (m.w / 2 || 1) > Math.abs(dy) / (m.h / 2 || 1) * 1.15 ? (dx >= 0 ? 'R' : 'L') : (dy >= 0 ? 'B' : 'T');
     };
     edgeList.forEach(e => {
       const a = nMeta[e.from], b = nMeta[e.to], o = eEl[e.id], slot = o.idx - (o.count - 1) / 2;
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
-      const sa = pickSide(a, b.x, b.y), sb = pickSide(b, a.x, a.y);
-      buckets[e.from][sa].push({ key: e.id + ':from', sort: (sa === 'T' || sa === 'B' ? b.x + slot * nx * 6 : b.y + slot * ny * 6) });
-      buckets[e.to][sb].push({ key: e.id + ':to', sort: (sb === 'T' || sb === 'B' ? a.x + slot * nx * 6 : a.y + slot * ny * 6) });
+      // a port faces the other box, or the curve's own control point once a first route is known
+      const [tax, tay, tbx, tby] = aim[e.id] || [b.x, b.y, a.x, a.y], sa = pickSide(a, tax, tay), sb = pickSide(b, tbx, tby);
+      buckets[e.from][sa].push({ key: e.id + ':from', sort: (sa === 'T' || sa === 'B' ? tax + slot * nx * 6 : tay + slot * ny * 6) });
+      buckets[e.to][sb].push({ key: e.id + ':to', sort: (sb === 'T' || sb === 'B' ? tbx + slot * nx * 6 : tby + slot * ny * 6) });
     });
     const out = {};
     NODES.forEach(n => {
@@ -658,8 +663,9 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       ['T', 'B', 'L', 'R'].forEach(side => {
         const arr = buckets[n.id][side].sort((u, v) => u.sort - v.sort);
         if (!arr.length) return;
-        const horiz = side === 'T' || side === 'B', usable = (horiz ? m.w : m.h) - (m.hub ? 18 : 22);
-        const step = Math.min(m.hub ? 15 : 13, arr.length > 1 ? usable / (arr.length - 1) : 0), span = step * (arr.length - 1);
+        // the hub spreads its ports evenly along the whole side; other boxes keep a compact group
+        const horiz = side === 'T' || side === 'B', usable = (horiz ? m.w : m.h) - (m.hub ? 20 : 22);
+        const step = arr.length > 1 ? Math.min(m.hub ? usable : 13, usable / (arr.length - 1)) : 0, span = step * (arr.length - 1);
         arr.forEach((item, idx) => {
           const off = arr.length > 1 ? -span / 2 + idx * step : 0;
           out[item.key] = side === 'T' ? { x: m.x + off, y: m.y - m.h / 2 - 1 }
@@ -710,25 +716,33 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     });
     if (!isPortrait) {
       for (let it = 0; it < 40; it++) for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
-        const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
-        if (ox > 0 && oy > 0) { const s = a.x <= b.x ? -1 : 1; a.x += s * ox * 0.5; b.x -= s * ox * 0.5; }
+        const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], hub = a.hub || b.hub, ox = (a.w + b.w) / 2 + (hub ? 64 : 34) - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + (hub ? 40 : 16) - Math.abs(a.y - b.y);
+        if (ox > 0 && oy > 0) { const s = a.x <= b.x ? -1 : 1, wa = a.hub ? 0 : b.hub ? 1 : 0.5; a.x += s * ox * wa; b.x -= s * ox * (1 - wa); }
       }
     } else {
-      const PW = 644, PH = 1130, mX = 14, mY = 14, xs = NODES.map(n => nMeta[n.id].x), ys = NODES.map(n => nMeta[n.id].y);
-      const minX = Math.min(...xs), spanX = Math.max(...xs) - minX || 1, minY = Math.min(...ys), spanY = Math.max(...ys) - minY || 1;
-      NODES.forEach(n => { const m = nMeta[n.id]; m.x = 76 + ((m.x - minX) / spanX) * (PW - 152); m.y = 58 + ((m.y - minY) / spanY) * (PH - 116); });
-      for (let it = 0; it < 260; it++) {
-        for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
-          const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 38 - Math.abs(a.y - b.y);
-          if (ox > 0 && oy > 0) {
-            const wa = a.hub ? 0.2 : 0.5, wb = b.hub ? 0.2 : 0.5, tot = wa + wb;
-            if (oy <= ox * 1.25) { const s = a.y <= b.y ? -1 : 1; a.y += s * oy * wa / tot; b.y -= s * oy * wb / tot; }
-            else { const s = a.x <= b.x ? -1 : 1; a.x += s * ox * wa / tot; b.x -= s * ox * wb / tot; }
-          }
-        }
-        NODES.forEach(n => { const m = nMeta[n.id]; m.x = Math.max(m.w / 2 + mX, Math.min(PW - m.w / 2 - mX, m.x)); m.y = Math.max(m.h / 2 + mY, Math.min(PH - m.h / 2 - mY, m.y)); });
-      }
+      // portrait: boxes left and right of the hub stack in two side columns; the hub, boxes straight above it and
+      // secondary hubs (at the foot) share the centre, so lines into the hub never run behind another box
+      const PW = 644, G = 58, cols = { L: [], C: [], R: [] }, open = [];
+      NODES.forEach(n => {
+        const m = nMeta[n.id], d = n.bx - hubNode.bx;
+        m.col = n === hubNode || secHubs.includes(n) || (Math.abs(d) <= 120 && n.by < hubNode.by) ? 'C' : d < -120 ? 'L' : d > 120 ? 'R' : null;
+        if (m.col) cols[m.col].push(m); else open.push(m);
+      });
+      open.forEach(m => cols[cols.L.length <= cols.R.length ? 'L' : 'R'].push(m));
+      const ys = NODES.map(n => n.by), minY = Math.min(...ys), spanY = Math.max(...ys) - minY || 1;
+      const colH = Math.max(...['L', 'R'].map(c => cols[c].reduce((t, m) => t + m.h + G, -G)));
+      const xOf = { L: 24 + Math.max(...cols.L.map(m => m.w)) / 2, C: PW / 2, R: PW - 24 - Math.max(...cols.R.map(m => m.w)) / 2 };
+      Object.entries(cols).forEach(([c, list]) => {
+        let prev = null;
+        list.sort((u, v) => (secHubs.includes(u.n) - secHubs.includes(v.n)) || u.n.by - v.n.by).forEach(m => {
+          m.x = xOf[c]; m.y = secHubs.includes(m.n) ? colH - m.h / 2 : m.h / 2 + (m.n.by - minY) / spanY * (colH - m.h);
+          if (prev) m.y = Math.max(m.y, prev.y + (prev.h + m.h) / 2 + G);
+          prev = m;
+        });
+        for (let i = list.length - 1, lim = colH; i >= 0; i--) { const m = list[i]; m.y = Math.min(m.y, lim - m.h / 2); lim = m.y - m.h / 2 - G; }
+      });
     }
+
 
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     const hitMinH = isPortrait ? 80 : stdH1;
@@ -748,17 +762,19 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     });
 
     const pad = 16, bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
-    const ports = buildPorts(EDGES), spread = isPortrait ? 30 : 26, obsPad = isPortrait ? 7 : 6, laneSep = isPortrait ? 18 : 14;
+    const aim = {}, spread = isPortrait ? 30 : 26, obsPad = isPortrait ? 13 : 13, laneSep = isPortrait ? 18 : 14;
     const bends = [0, 10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 124, -124, 152, -152, 184, -184, 220, -220, 260, -260, 305, -305];
     const cubOff = [0, 26, -26, 54, -54, 84, -84, 118, -118, 156, -156, 200, -200, 245, -245];
-    let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
-    const routed = [];
+    let ex0, ey0, ex1, ey1, ports, routed, hits = 0;
     const pairOrder = isPortrait ? [...sortedPairs].sort((la, lb) => {
       const tier = l => (!isHub(l[0].from) && !isHub(l[0].to)) ? 2 : (l.length === 1 ? 1 : 0);
       const ta = tier(la), tb = tier(lb), dist = e => Math.hypot(nMeta[e.to].x - nMeta[e.from].x, nMeta[e.to].y - nMeta[e.from].y);
       return ta !== tb ? ta - tb : (ta === 1 ? dist(lb[0]) - dist(la[0]) : dist(la[0]) - dist(lb[0]));
     }) : sortedPairs;
 
+    // second pass only if a curve still crosses a box: its ports then face its first route
+    for (let pass = 0; pass < 2 && (pass === 0 || hits); pass++) {
+    ports = buildPorts(EDGES, aim); routed = []; hits = 0; ex0 = x0; ey0 = y0; ex1 = x1; ey1 = y1;
     pairOrder.forEach(list => {
       const e0 = list[0], ps0 = ports[e0.id + ':from'], pe0 = ports[e0.id + ':to'];
       const dx = pe0.x - ps0.x, dy = pe0.y - ps0.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
@@ -782,9 +798,10 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null, bestCub = null;
         const tryQuad = (tb, driftCost, wide) => {
           if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (!wide && Math.abs(tb) > maxDirectBend + (list.length === 1 && len < 160 ? 6 : 24))) return;
-          const tcx = mx + nx * tb, tcy = my + ny * tb, pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 36, false);
+          // an exactly straight axis-aligned line would have an empty bounding box; bow it slightly
+          const bow = Math.abs(tb) < 3 && (Math.abs(pe.x - ps.x) < 1 || Math.abs(pe.y - ps.y) < 1) ? 4 : 0, tcx = mx + nx * (tb + bow), tcy = my + ny * (tb + bow), pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 64, false);
           const sc = driftCost + Math.abs(tb) * (isPortrait ? 1.4 : 0.9) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
-          if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
+          if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { aim: [tcx, tcy, tcx, tcy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
         };
         for (const delta of deltas) { tryQuad(baseForEdge + delta, Math.abs(delta) * 2.2, false); if (edgeScore < 12) break; }
         if (edgeScore >= 12000) for (const cand of bends) tryQuad(cand, Math.abs(cand - baseForEdge) * 1.1 + Math.abs(cand) * 0.35, true);
@@ -793,14 +810,15 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
           for (const oA of cubOff) for (const oB of cubOff) {
             if (usedCub.some(uc => Math.hypot(uc[0] - oA, uc[1] - oB) < 44)) continue;
             const cAx = pAx + nx * oA, cAy = pAy + ny * oA, cBx = pBx + nx * oB, cBy = pBy + ny * oB;
-            const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 32, true);
+            const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 56, true);
             const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
-            if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
+            if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { aim: [cAx, cAy, cBx, cBy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
           }
         }
+        if (edgeScore >= 400000 && !pass) { hits++; aim[e.id] = bestCurve.aim; }
         if (bestCurve.quad) usedBends.push(edgeBend);
         else if (bestCub) usedCub.push(bestCub);
-        o.p.setAttribute('d', bestCurve.d); if (o.core) o.core.setAttribute('d', bestCurve.d); o.h.setAttribute('d', bestCurve.d);
+        o.p.setAttribute('d', bestCurve.d); o.halo.setAttribute('d', bestCurve.d); if (o.core) o.core.setAttribute('d', bestCurve.d); o.h.setAttribute('d', bestCurve.d);
         const rpts = [];
         for (let s = 3; s < bestCurve.pts.length / 2 - 3; s += 2) rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
         routed.push(rpts); sibRouted.push(rpts);
@@ -810,6 +828,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
       });
     });
+    }
 
     if (isPortrait) {
       const order = Object.values(eEl).sort((u, v) => v.p.getTotalLength() - u.p.getTotalLength());
@@ -821,7 +840,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       }
       order.forEach(o => gE.appendChild(o.g));
     }
-    baseVB = { x: ex0 - pad, y: ey0 - pad, w: (ex1 - ex0) + pad * 2, h: (ey1 - ey0) + pad * 2 };
+    // portrait keeps a clear band under the boxes for the zoom control
+    baseVB = { x: ex0 - pad, y: ey0 - pad, w: (ex1 - ex0) + pad * 2, h: (ey1 - ey0) + pad * 2 + (isPortrait ? 96 : 0) };
     drawGrid(baseVB); sheetVB = null; savedView = null; zoom = 1; panX = 0; panY = 0; applyVB();
   }
 
@@ -854,9 +874,12 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     '<li><span class="kind-key-mark">' + lineSvg(k, 26) + badge(k.id) + '</span><span>' + esc(k.label) + '.</span></li>'
   ).join('') + '</ul>';
 
+  const handle = '<button type="button" class="sheet-handle" aria-expanded="false" aria-label="Details"></button>';
+  const chevSvg = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function nodePanel(n) {
-    const es = EDGES.filter(e => e.from === n.id || e.to === n.id);
-    return '<div class="sheet-handle" aria-hidden="true"></div>' +
+    const es = EDGES.filter(e => e.from === n.id || e.to === n.id), other = e => e.from === n.id ? e.to : e.from;
+    const same = e => es.filter(f => f.kind === e.kind && other(f) === other(e)).length > 1;
+    return handle +
       '<div class="panel-head"><div class="panel-bar"><span class="panel-cat">' + swatchHtml(n.category) + '<span class="eyebrow">' + esc(CAT[n.category].label) + '</span></span>' + closeBtn + '</div><h2 tabindex="-1">' + esc(n.name) + '</h2></div><dl>' +
       row('Postulates (summary)', esc(n.postulates)) +
       row('As print states them', n.quotes.map(q => '<p class="quote">“' + esc(q.text) + '” <span class="muted">(' + esc(q.key) + ' ' + esc(q.place) + ')</span></p>').join('')) +
@@ -866,13 +889,13 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         return '<li class="rel-row"><button type="button" class="rel-row-btn" data-edge="' + esc(e.id) + '">' +
           '<span class="rel-id">' + esc(e.id) + '</span>' +
           badge(e.kind) +
-          '<span class="rel-name">' + esc(NODE[o].short) + '</span>' +
+          '<span class="rel-name">' + esc(NODE[o].short) + (same(e) ? '<span class="rel-class">' + esc(e.class) + '</span>' : '') + '</span>' + chevSvg +
           '</button><button type="button" class="link link-chip rel-node-chip" data-node="' + esc(o) + '" aria-label="' + esc(o + ': ' + NODE[o].name) + '" title="' + esc(NODE[o].name) + '">' + esc(o) + '</button></li>';
       }).join('') + '</ul>') +
       row('Sources', srcList(uniq(n.quotes))) + '</dl>';
   }
   function edgePanel(e) {
-    return '<div class="sheet-handle" aria-hidden="true"></div>' +
+    return handle +
       '<div class="panel-head"><div class="panel-bar"><span class="eyebrow">Relation ' + esc(e.id) + '</span>' + closeBtn + '</div>' +
       '<h2 tabindex="-1">' + nbChip(e.from) + (e.reading ? ' (' + esc(e.reading) + ')' : '') + ' – ' + nbChip(e.to) + ' ' + badge(e.kind) + '</h2>' +
       '<p class="edge-names">' + esc(NODE[e.from].name) + ' – ' + esc(NODE[e.to].name) + '</p>' +
@@ -888,13 +911,23 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const maxS = panel.scrollHeight - panel.clientHeight, has = maxS > 4;
     panelSlot.classList.toggle('can-up', has && panel.scrollTop > 4);
     panelSlot.classList.toggle('can-down', has && panel.scrollTop < maxS - 4);
+    if (!panelSlot.classList.contains('can-down')) return;
+    // "2 more relations": the first list that continues below the fold, counted in its own noun
+    const fold = panel.getBoundingClientRect().bottom - (parseFloat(panelSlot.style.getPropertyValue('--panel-foot')) || 0) + 2;
+    for (const [sel, one, many] of [['.rel-row', 'relation', 'relations'], ['.idx-list li', 'formulation', 'formulations'], ['dd .plain > p', 'source', 'sources']]) {
+      const n = [...panel.querySelectorAll(sel)].filter(it => it.getBoundingClientRect().bottom > fold).length;
+      if (n) { $('more-count').textContent = n + ' more ' + (n === 1 ? one : many); return; }
+    }
+    $('more-count').textContent = '';
   }
+  panel.addEventListener('focusin', ev => { if (panelSlot.classList.contains('can-down') && ev.target.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom - (parseFloat(panelSlot.style.getPropertyValue('--panel-foot')) || 0)) ev.target.scrollIntoView({ block: 'nearest' }); });
+  $('scroll-more').addEventListener('click', () => panel.scrollBy({ top: panel.clientHeight - 48, behavior: 'smooth' }));
   function alignPanelFold() {
     if (window.innerWidth < 1021) { panelSlot.style.removeProperty('--panel-foot'); updatePanelScroll(); return; }
     panelSlot.style.setProperty('--panel-foot', '0px');
     if (panel.scrollHeight - panel.clientHeight <= 4) { updatePanelScroll(); return; }
     const sr = panelSlot.getBoundingClientRect(), rng = document.createRange(), slotIn = sr.bottom - 1;
-    let cutY = Math.min(slotIn, window.innerHeight) - 24;
+    let cutY = Math.min(slotIn, window.innerHeight) - 34;
     const firstBot = el => {
       const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
@@ -911,7 +944,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       });
       const tw = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
-        if (!n.nodeValue.trim()) continue;
+        if (!n.nodeValue.trim() || n.parentNode.closest('.rel-class')) continue;
         rng.selectNodeContents(n);
         for (const c of rng.getClientRects()) if (c.height >= 2 && c.top < cutY - 1 && c.bottom > cutY + 1) cutY = Math.min(cutY, c.top);
       }
@@ -924,10 +957,11 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
       });
     }
-    panelSlot.style.setProperty('--panel-foot', Math.max(24, Math.floor(slotIn - cutY)) + 'px');
+    panelSlot.style.setProperty('--panel-foot', Math.max(34, Math.floor(slotIn - cutY)) + 'px');
     updatePanelScroll();
   }
-  panel.addEventListener('scroll', updatePanelScroll, { passive: true });
+  const expandSheet = on => { panel.classList.toggle('expanded', on); const hb = panel.querySelector('.sheet-handle'); if (hb) hb.setAttribute('aria-expanded', String(on)); };
+  panel.addEventListener('scroll', () => { updatePanelScroll(); if (panel.classList.contains('sheet-open') && panel.scrollTop > 24 && !panel.classList.contains('expanded')) expandSheet(true); }, { passive: true });
 
   const homeIndexHtml = '<div class="home-index"><span class="eyebrow">Formulations</span>' +
     CATS.map(c => {
@@ -972,7 +1006,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   }
   function select(t, id, moveFocus, triggerEl, homeIdxId) {
     Object.values(nEl).forEach(g => g.classList.remove('sel', 'on'));
-    Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
+    Object.values(eEl).forEach(o => { o.g.classList.remove('on', 'sel'); o.p.classList.remove('sel'); });
+    panel.classList.remove('expanded');
     svg.classList.toggle('dim', !!t); mainGrid.classList.toggle('is-home', !t); workspace.classList.toggle('has-sel', !!t); panel.classList.toggle('sheet-open', !!t);
     if (!t) {
       const prev = returnEl, prevHome = returnHomeId; activeSel = returnEl = returnHomeId = null;
@@ -986,7 +1021,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     activeSel = { t, id }; returnEl = triggerEl || (t === 'n' ? nEl[id] : eEl[id].h); returnHomeId = homeIdxId || null;
     const mark = e => { eEl[e.id].g.classList.add('on'); nEl[e.from].classList.add('on'); nEl[e.to].classList.add('on'); };
     if (t === 'n') { nEl[id].classList.add('sel', 'on'); EDGES.filter(e => e.from === id || e.to === id).forEach(mark); panel.innerHTML = nodePanel(NODE[id]); }
-    else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
+    else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); eEl[id].g.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
     panel.scrollTop = 0;
     if (window.innerWidth <= 720) { window.scrollTo(0, 0); frameSheetSelection(t, id); }
     requestAnimationFrame(alignPanelFold);
@@ -994,6 +1029,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   }
   document.addEventListener('click', ev => {
     if (ev.target.closest('#close-panel')) { select(null, null, true); return; }
+    if (ev.target.closest('.sheet-handle')) { expandSheet(!panel.classList.contains('expanded')); return; }
     const b = ev.target.closest('[data-edge],[data-node]'); if (!b) return;
     const t = b.dataset.edge ? 'e' : 'n', id = b.dataset.edge || b.dataset.node, fromT = !!b.closest('table'), fromH = !!b.closest('.home-index');
     select(t, id, ev.detail === 0 || fromT || fromH, fromT ? b : (t === 'n' ? nEl[id] : eEl[id].h), fromH ? id : null);
@@ -1005,8 +1041,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const chkSvg = '<span class="chk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.8 5.2L4 7.4L8.3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const ringSvg = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="3" fill="none" stroke="var(--vary)" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>';
   $('counts').innerHTML = '<span class="tok">' + NODES.length + ' formulations, ' + EDGES.length + ' relations:</span> ' + KINDS.map((k, ki) => '<span class="tok">' + EDGES.filter(e => e.kind === k.id).length + ' ' + esc(k.id) + (ki < KINDS.length - 1 ? ',' : '.') + '</span>').join(' ');
-  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k => '<button type="button" class="chip" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '" title="' + esc(k.id + ' — ' + k.label) + '">' + chkSvg + lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span></button>').join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
-  $('kindstrip').innerHTML = KINDS.map(k => '<li><span class="kind-strip-code">' + esc(k.id) + '</span><span>' + esc(k.label) + '</span></li>').join('');
+  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k => '<button type="button" class="chip chip-kind" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '">' + chkSvg + lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span><span class="chip-def">' + esc(k.label) + '</span></button>').join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
   const updateFilterState = () => {
     const on = document.querySelectorAll('#kinds button[data-k][aria-pressed="true"]').length;
     $('fstate').textContent = on + ' of ' + KINDS.length + ' on' + ($('mark')?.getAttribute('aria-pressed') === 'true' ? ' · Mark on' : '');
