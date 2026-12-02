@@ -48,64 +48,59 @@ a { color:var(--focus); text-underline-offset:2px }
 .skip { position:absolute; left:-9999px }
 .skip:focus { left:16px; top:8px; background:var(--surface); color:var(--ink); border:2px solid var(--focus); border-radius:var(--r-sm); padding:8px 12px; z-index:45 }
 
-/* Persistent slim navigation bar */
+/* Navigation */
 .topbar { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--line) }
 .topbar-in { max-width:1440px; margin:0 auto; padding:0 var(--gutter); min-height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:12px }
-.brand { display:inline-flex; align-items:center; min-height:44px; font-weight:700; font-size:.97rem; letter-spacing:-.015em; color:var(--ink); text-decoration:none; padding:6px 6px 6px 0; white-space:nowrap }
+.brand { display:inline-flex; align-items:center; min-height:44px; font:700 .97rem var(--body); letter-spacing:-.015em; color:var(--ink); text-decoration:none; padding:6px 6px 6px 0; white-space:nowrap }
 .brand:hover { color:var(--focus) }
 .nav { display:flex; align-items:center; gap:4px; flex-wrap:nowrap }
-.nav a { color:var(--muted); text-decoration:none; font-size:.875rem; font-weight:500; padding:10px 11px; border-bottom:2px solid transparent; border-radius:var(--r-sm) var(--r-sm) 0 0; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; transition:color .12s ease, background .12s ease }
+.nav a { color:var(--muted); text-decoration:none; font:500 .875rem var(--body); padding:10px 11px; border-bottom:2px solid transparent; border-radius:var(--r-sm) var(--r-sm) 0 0; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; transition:color .12s, background .12s }
 .nav a:hover { color:var(--ink); background:var(--surface-2) }
 .nav a[aria-current="location"] { color:var(--ink); font-weight:600; border-bottom-color:var(--focus) }
 
-/* Page shell — one consistent gutter rule across desktop widths */
-.wrap { max-width:1440px; margin:0 auto; padding:12px var(--gutter) 64px; display:grid; gap:36px; grid-template-columns:minmax(0,1fr) }
-.workspace { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
-section, .workspace { scroll-margin-top:calc(var(--nav-h) + 22px) }
-
-/* Compact scholarly masthead & unified heading scale */
-.masthead { display:grid; gap:3px; scroll-margin-top:calc(var(--nav-h) + 22px) }
+/* Shell & masthead */
+.wrap { max-width:1440px; margin:0 auto; padding:10px var(--gutter) 64px; display:grid; gap:36px; grid-template-columns:minmax(0,1fr) }
+.workspace { display:grid; gap:8px; grid-template-columns:minmax(0,1fr) }
+section, .workspace, .masthead { scroll-margin-top:calc(var(--nav-h) + 22px) }
+.masthead { display:grid; gap:3px }
 @media (min-width:960px) {
   .masthead { grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:20px }
   .masthead h1 { grid-column:1; grid-row:1 }
   .masthead .counts { grid-column:2; grid-row:1; justify-self:end; white-space:nowrap }
-  .masthead .lead { grid-column:1 / -1; grid-row:2 }
-  .masthead #err { grid-column:1 / -1 }
+  .masthead .lead, .masthead #err { grid-column:1 / -1 }
 }
 h1,h2,h3 { margin:0; line-height:1.2; letter-spacing:-.018em }
-h1, .sec > h2 { font-size:clamp(1.34rem, 1.85vw, 1.64rem); font-weight:700 }
+h1, .sec > h2 { font-size:clamp(1.34rem, 1.85vw, 1.62rem); font-weight:700 }
 h2 { font-size:1.2rem; font-weight:650 }
 h3 { font-size:1.02rem; font-weight:650 }
-.lead { max-width:78ch; color:var(--ink); font-size:.92rem; line-height:1.44 }
+.lead { max-width:78ch; color:var(--ink); font-size:.92rem; line-height:1.42 }
 .counts { font-size:.84rem; color:var(--muted); font-variant-numeric:tabular-nums }
 p { margin:0 }
 .muted { color:var(--muted) }
 #err { color:var(--vary); font-weight:600 }
 
-/* Integrated filter bar (desktop) & labelled disclosure with full 44px targets (mobile) */
+/* Filters */
 .filters-box { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:var(--card-shadow) }
-.filters-sum { list-style:none; cursor:pointer; padding:6px 12px; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:600; font-size:.88rem; color:var(--ink) }
+.filters-sum { list-style:none; cursor:pointer; padding:6px 12px; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; font:600 .88rem var(--body); color:var(--ink) }
 .filters-sum::-webkit-details-marker { display:none }
 .filters-sum-l { display:inline-flex; align-items:baseline; gap:8px; min-width:0 }
 .filters-state { font:500 .81rem/1.2 var(--mono); color:var(--muted); font-variant-numeric:tabular-nums }
-.filters-act { display:inline-flex; align-items:center; gap:5px; font-size:.82rem; font-weight:500; color:var(--muted); flex:0 0 auto }
-.filters-box[open] .act-show { display:none }
-.filters-box:not([open]) .act-hide { display:none }
-.chev { width:14px; height:14px; flex:0 0 14px; color:var(--muted); transition:transform .12s ease }
+.filters-act { display:inline-flex; align-items:center; gap:5px; font:500 .82rem var(--body); color:var(--muted); flex:0 0 auto }
+.filters-box[open] .act-show, .filters-box:not([open]) .act-hide { display:none }
+.chev { width:14px; height:14px; flex:0 0 14px; color:var(--muted); transition:transform .12s }
 .filters-box[open] .chev { transform:rotate(180deg) }
-.filters-body { padding:8px 10px 9px; border-top:1px solid var(--line); display:grid; gap:7px }
+.filters-body { padding:7px 10px 8px; border-top:1px solid var(--line); display:grid; gap:6px }
 @media (min-width:721px) {
   .filters-sum { display:none }
-  .filters-body { border-top:0; padding:7px 12px 7px; gap:6px }
+  .filters-body { border-top:0; padding:6px 11px; gap:5px }
 }
 .filter-row { display:flex; flex-wrap:nowrap; gap:8px; align-items:center }
 .filter-label { display:inline; margin-right:2px }
-.kind-strip { list-style:none; margin:0; padding:6px 0 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px; font-size:.79rem; line-height:1.36; color:var(--muted) }
+.kind-strip { list-style:none; margin:0; padding:5px 0 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 16px; font-size:.79rem; line-height:1.34; color:var(--muted) }
 .kind-strip li { display:inline-flex; align-items:baseline; gap:5px }
 .kind-strip-code { font:600 .74rem/1 var(--mono); color:var(--ink) }
 
-/* Filter toggle buttons: quiet bordered controls, kind-coded active state */
-.chip { font:500 .83rem/1.2 var(--body); border:1.25px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:var(--r-ctrl); padding:6px 11px; min-height:36px; cursor:pointer; display:inline-flex; gap:7px; align-items:center; text-align:left; white-space:nowrap; transition:border-color .12s ease, background .12s ease }
+.chip { font:500 .83rem/1.2 var(--body); border:1.25px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:var(--r-ctrl); padding:5px 11px; min-height:36px; cursor:pointer; display:inline-flex; gap:7px; align-items:center; text-align:left; white-space:nowrap; transition:border-color .12s, background .12s }
 .chip:hover { border-color:var(--ink); background:var(--surface-2) }
 .chip .code { font:600 .81rem/1 var(--mono); white-space:nowrap }
 .chip .chk { width:15px; height:15px; flex:0 0 15px; border-radius:3px; border:1.5px solid var(--ctrl-line); background:var(--surface); display:inline-flex; align-items:center; justify-content:center }
@@ -118,7 +113,7 @@ p { margin:0 }
 .chip-mark[aria-pressed="true"] { background:var(--vary-soft); border-color:var(--vary); color:var(--ink) }
 .chip-mark[aria-pressed="true"] .chk { background:var(--vary); border-color:var(--vary); color:var(--surface) }
 
-/* Main map + detail panel grid (flush bottoms, zero dead column) */
+/* Main map + detail panel */
 .main { display:grid; grid-template-columns:minmax(0,1fr) 384px; gap:16px; align-items:stretch }
 @media (min-width:1380px) { .main { grid-template-columns:minmax(0,1fr) 404px } }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); min-width:0; box-shadow:var(--card-shadow) }
@@ -127,13 +122,11 @@ p { margin:0 }
 .map-stage.zoomed { cursor:grab; touch-action:none }
 .map-stage.dragging { cursor:grabbing }
 #map { display:block; width:100%; height:auto }
-@media (min-width:1021px) {
-  #map { max-height:clamp(440px, calc(100vh - 296px), 740px) }
-}
-.map-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding:7px 12px; border-top:1px solid var(--line); background:var(--surface-2) }
+@media (min-width:1021px) { #map { max-height:clamp(460px, calc(100vh - 288px), 740px) } }
+.map-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding:6px 12px; border-top:1px solid var(--line); background:var(--surface-2) }
 .cats-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.81rem; color:var(--ink) }
 @media (min-width:1240px) and (max-width:1379px) {
-  .map-bar { flex-wrap:nowrap; gap:6px 8px; padding:7px 10px }
+  .map-bar { flex-wrap:nowrap; gap:6px 8px; padding:6px 10px }
   .cats-key { gap:5px 7px; font-size:.78rem }
   .cat-swatch { width:16px; flex:0 0 16px }
 }
@@ -142,15 +135,14 @@ p { margin:0 }
 .cat-swatch { width:18px; height:14px; border-radius:var(--r-sm); border:1.5px solid var(--cacc, var(--ctrl-line)); background:var(--cfill, var(--surface)); display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; color:var(--cacc, var(--ink)) }
 .cat-swatch svg { width:9px; height:9px; display:block }
 
-/* Segmented zoom controls */
 .zoom-ctrls { display:inline-flex; align-items:stretch; margin-left:auto; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); overflow:hidden; background:var(--surface) }
-.zbtn { min-width:36px; min-height:36px; padding:2px 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s ease }
+.zbtn { min-width:36px; min-height:36px; padding:2px 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s }
 .zbtn:last-child { border-right:0 }
 .zbtn:hover { background:var(--surface-2) }
 .zbtn:focus-visible { outline-offset:-2px }
 
-/* SVG graph styling — data-derived resting edge contrast >= 3.2:1 in both themes */
-.eg { opacity:var(--ko, .88); transition:opacity .12s ease }
+/* SVG graph */
+.eg { opacity:var(--ko, .88); transition:opacity .12s }
 .eg:hover, .eg.on { opacity:1 !important }
 .edge { fill:none; stroke-linecap:round }
 .edge-core { fill:none; stroke:var(--surface); stroke-width:1.4; stroke-linecap:butt; pointer-events:none }
@@ -161,7 +153,6 @@ p { margin:0 }
 .edge.sel.is-dbl { stroke-width:5.4 }
 .edge.sel + .edge-core { stroke-width:1.75 }
 .hit { fill:none; stroke:transparent; stroke-width:14; cursor:pointer; outline:none }
-#map.portrait .hit { stroke-width:14 }
 .hit:focus-visible { stroke:var(--focus); stroke-opacity:.72 }
 .node { cursor:pointer; outline:none }
 .node rect.nhit { fill:transparent; stroke:none; pointer-events:all }
@@ -171,17 +162,16 @@ p { margin:0 }
 .node.hub rect.card-bg { stroke:var(--hub-stroke); stroke-width:2.1 }
 .node:hover rect.card-bg { stroke:var(--ink); stroke-width:1.9 }
 .node.sel rect.card-bg, .node:focus-visible rect.card-bg { stroke:var(--focus); stroke-width:2.8 }
-.nid { font:700 15.2px var(--mono); fill:var(--ink) }
-.node.hub .nid { font-size:16.2px }
-.nname { font:500 14.8px var(--body); fill:var(--nname) }
-.node.hub .nname { font-size:15.2px; font-weight:600 }
-#map.portrait .nid { font-size:21.4px }
-#map.portrait .node.hub .nid { font-size:22.2px }
-#map.portrait .nname { font-size:21px }
-#map.portrait .node.hub .nname { font-size:21.4px }
+.nid { font:700 17.2px var(--mono); fill:var(--ink) }
+.node.hub .nid { font-size:18.2px }
+.nname { font:500 16.6px var(--body); fill:var(--nname) }
+.node.hub .nname { font-size:17px; font-weight:600 }
+#map.portrait .nid { font-size:23.6px }
+#map.portrait .node.hub .nid { font-size:24.6px }
+#map.portrait .nname { font-size:23.2px }
+#map.portrait .node.hub .nname { font-size:23.8px }
 .node .ring { fill:none; stroke:var(--vary); stroke-width:2.2; stroke-dasharray:4 3; display:none }
 .showvar .varies .ring { display:block }
-/* Dimmed state: softly recess unselected lines, keep unselected nodes and category glyphs clearly readable */
 .dim .eg:not(.on) { opacity:.15 !important }
 .dim .eg:not(.on):hover { opacity:.88 !important }
 .dim .node:not(.on) rect.card-bg { fill:var(--dim-fill) !important; stroke:var(--dim-stroke) !important; stroke-width:1.15 }
@@ -191,20 +181,18 @@ p { margin:0 }
 .dim .node:not(.on) .nid { fill:var(--dim-nid) }
 .dim .node:not(.on) .nname { fill:var(--dim-nname) }
 
-/* Detail panel & desktop height alignment: single scrollable panel with row-snapped fold footer */
+/* Detail panel */
 .panel-slot { position:relative; min-width:0; display:flex; flex-direction:column }
 .panel { flex:1; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:var(--card-shadow); padding:14px 17px 16px; display:flex; flex-direction:column; gap:11px; min-width:0; scroll-margin-top:calc(var(--nav-h) + 14px) }
 .panel-fade, .panel-foot { display:none }
 @media (min-width:1021px) {
   .panel-slot { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:var(--card-shadow); overflow:hidden }
-  .panel { position:absolute; top:0; left:0; right:0; bottom:var(--panel-foot, 0px); border:0; border-radius:0; box-shadow:none; overflow-y:auto; padding:14px 17px 14px; scrollbar-width:thin; scrollbar-color:var(--thumb) var(--track); scroll-padding-top:24px; scroll-padding-bottom:18px }
-  .panel-fade { display:block; position:absolute; left:0; right:10px; pointer-events:none; opacity:0; transition:opacity .15s ease; z-index:4 }
+  .panel { position:absolute; top:0; left:0; right:0; bottom:var(--panel-foot, 0px); border:0; border-radius:0; box-shadow:none; overflow-y:auto; padding:13px 17px 12px; scrollbar-width:thin; scrollbar-color:var(--thumb) var(--track); scroll-padding-top:24px; scroll-padding-bottom:16px }
+  .panel-fade { display:block; position:absolute; left:0; right:10px; pointer-events:none; opacity:0; transition:opacity .15s; z-index:4 }
   .panel-fade-top { top:0; height:22px; background:linear-gradient(to bottom, var(--surface) 14%, transparent) }
-  .panel-foot { display:flex; position:absolute; left:0; right:0; bottom:0; height:var(--panel-foot, 0px); background:var(--surface); align-items:flex-end; justify-content:center; padding-bottom:6px; z-index:4; border-top:1px solid transparent; transition:border-color .15s ease }
-  .panel-slot.can-down .panel-foot { border-top-color:var(--line) }
+  .panel-foot { display:flex; position:absolute; left:0; right:0; bottom:0; height:var(--panel-foot, 0px); background:var(--surface); align-items:flex-end; justify-content:center; padding-bottom:4px; z-index:4; border-top:1px solid var(--line); pointer-events:none }
   .panel-slot:not(.can-down) .panel-foot { display:none }
-  .scroll-more { border:0; background:transparent; color:var(--muted); font:600 .74rem/1 var(--mono); letter-spacing:.03em; display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:var(--r-sm); cursor:pointer }
-  .scroll-more:hover { color:var(--ink); background:var(--surface-2) }
+  .scroll-more { color:var(--muted); font:600 .73rem/1 var(--mono); letter-spacing:.03em; display:inline-flex; align-items:center; gap:4px; padding:2px 8px }
   .panel-slot.can-up .panel-fade-top { opacity:1 }
 }
 .sheet-handle { display:none }
@@ -215,63 +203,60 @@ p { margin:0 }
 .panel-head h2:focus-visible { outline:2px solid var(--focus); outline-offset:3px; border-radius:3px }
 .edge-names { font-size:.91rem; font-weight:500; color:var(--ink) }
 .edge-kind-desc { font-size:.87rem; color:var(--muted) }
-.panel-close { flex:0 0 auto; border:1.25px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:var(--r-ctrl); padding:5px 11px; min-height:36px; font-size:.84rem; font-weight:500; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:border-color .12s ease, background .12s ease }
+.panel-close { flex:0 0 auto; border:1.25px solid var(--ctrl-line); background:var(--surface); color:var(--ink); border-radius:var(--r-ctrl); padding:5px 11px; min-height:36px; font:500 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:border-color .12s, background .12s }
 .panel-close:hover { background:var(--surface-2); border-color:var(--ink) }
-dl { margin:0; display:grid; gap:12px }
+dl { margin:0; display:grid; gap:11px }
 dt { font:600 .74rem/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
 dd { margin:4px 0 0; overflow-wrap:break-word; font-size:.9rem; line-height:1.45 }
 .badge { font:600 .73rem/1.2 var(--mono); border:1.5px solid var(--bcol,var(--ctrl-line)); background:color-mix(in srgb,var(--bcol,var(--line)) 11%,var(--surface)); color:var(--ink); border-radius:var(--r-sm); padding:2px 6px; white-space:nowrap; display:inline-block; text-align:center }
-.quote { border-left:3px solid var(--ctrl-line); padding-left:10px; margin-top:5px; font-size:.89rem; line-height:1.42 }
+.quote { border-left:3px solid var(--ctrl-line); padding-left:10px; margin-top:5px; font-size:.89rem; line-height:1.4 }
 .quote:first-child { margin-top:2px }
+.plain { display:grid; gap:6px }
+.panel dd .plain { font-size:.86rem; line-height:1.48; gap:5px }
 ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
-ul.plain { list-style:none; padding:0; display:grid; gap:6px }
 
-/* Single relation-target row + clearly secondary node-jump chip */
+/* Relation rows: primary full-row button + secondary node chip */
 .rel-list { list-style:none; padding:0; margin:0; display:grid; gap:5px }
 .rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:6px }
-.rel-row-btn { width:100%; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-ctrl); padding:5px 9px; min-height:36px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.5rem 4.15rem minmax(0,1fr); align-items:center; gap:7px; transition:border-color .12s ease, background .12s ease }
+.rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:5px 9px; min-height:36px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.5rem 4.15rem minmax(0,1fr); align-items:center; gap:7px; transition:border-color .12s, background .12s }
 .rel-row-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .rel-row-btn .badge { justify-self:start }
 .rel-id { font:600 .77rem/1.2 var(--mono); color:var(--muted); white-space:nowrap }
 .rel-name { font-size:.86rem; font-weight:500; color:var(--ink); overflow-wrap:break-word }
-.link-chip.rel-node-chip { min-height:36px; min-width:3.25rem; padding:3px 7px; font-size:.76rem }
+.link-chip.rel-node-chip { min-height:36px; min-width:3rem; padding:3px 7px; font-size:.75rem; background:var(--surface-2) }
 
-/* Unified relation-kind key (About) */
-.kind-key { list-style:none; padding:0; margin:0; display:grid; gap:7px; font-size:.83rem; line-height:1.4 }
+.kind-key { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:.89rem; line-height:1.4 }
 .kind-key li { display:grid; grid-template-columns:6.1rem minmax(0,1fr); align-items:center; gap:8px }
 .kind-key-mark { display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
 .kind-key .badge { min-width:3.65rem }
 
-/* Overview panel: flows naturally without duplicated relation key */
-.home-intro { display:grid; gap:5px; font-size:.88rem; line-height:1.45 }
+.home-intro { display:grid; gap:5px; font-size:.88rem; line-height:1.44 }
 .home-index { border-top:1px solid var(--line); padding-top:10px; display:grid; gap:8px }
 .idx-group { display:grid; gap:4px }
 .idx-cat { display:flex; align-items:center; gap:6px; font:600 .77rem/1.3 var(--body); color:var(--muted) }
 .idx-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 6px }
 .idx-list li:last-child:nth-child(odd) { grid-column:1 / -1 }
-.idx-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:5px 8px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink); transition:border-color .12s ease, background .12s ease }
+.idx-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:5px 8px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink); transition:border-color .12s, background .12s }
 .idx-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .idx-name { font-size:.82rem; font-weight:500; line-height:1.22; color:var(--ink) }
 .idx-id { font:600 .72rem/1.15 var(--mono); color:var(--muted) }
 .tok { white-space:nowrap }
 .cite-link { display:inline-block; max-width:100%; vertical-align:baseline }
 
-/* Unified Atlas ID chip dialect everywhere (edge panel, relation rows, About/Tables) */
+/* Unified Atlas ID chip dialect */
 .link { background:none; border:0; padding:0; cursor:pointer; color:var(--focus); font:600 .78rem/1.15 var(--mono); text-decoration:none; text-align:left; scroll-margin-top:calc(var(--nav-h) + 16px) }
-.link-chip, .id-chip { display:inline-flex; align-items:center; justify-content:center; min-height:28px; min-width:34px; padding:3px 7px; border:1px solid var(--ctrl-line); background:var(--surface); border-radius:var(--r-sm); color:var(--focus); font:600 .78rem/1.15 var(--mono); text-decoration:none; white-space:nowrap; transition:border-color .12s ease, background .12s ease }
+.link-chip, .id-chip { display:inline-flex; align-items:center; justify-content:center; min-height:28px; min-width:34px; padding:3px 7px; border:1px solid var(--ctrl-line); background:var(--surface); border-radius:var(--r-sm); color:var(--focus); font:600 .78rem/1.15 var(--mono); text-decoration:none; white-space:nowrap; transition:border-color .12s, background .12s }
 .link-chip:hover, .tbl-node-btn:hover .id-chip { background:var(--focus-soft); border-color:var(--focus) }
 .panel-head h2 .link-chip { font-size:.9rem; padding:3px 8px; min-height:31px; vertical-align:baseline }
 .edge-links { display:inline-flex; flex-wrap:wrap; gap:5px; vertical-align:middle }
-.tbl-node-btn { display:inline-flex; align-items:center; gap:8px; background:transparent; border:1px solid transparent; border-radius:var(--r-sm); padding:3px 6px; margin:-3px -6px; min-height:34px; cursor:pointer; text-align:left; color:var(--ink); transition:border-color .12s ease, background .12s ease }
+.tbl-node-btn { display:inline-flex; align-items:center; gap:8px; background:transparent; border:1px solid transparent; border-radius:var(--r-sm); padding:3px 6px; margin:-3px -6px; min-height:34px; cursor:pointer; text-align:left; color:var(--ink); transition:border-color .12s, background .12s }
 .tbl-node-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .src-key { font:600 .74rem/1.2 var(--mono); color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r-sm); padding:1px 5px; margin-right:5px; display:inline-block }
 
-/* Sections: About, Tables, Sources */
+/* About, Tables, Sources */
 .sec { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) }
 .about-card { padding:24px 26px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:22px 32px; align-items:start }
 .about-col { display:grid; gap:15px }
-.about-col .kind-key { font-size:.89rem; gap:8px }
-.about-col .kind-key li { grid-template-columns:6.1rem minmax(0,1fr); gap:8px }
 .about-open { border-left:1px solid var(--line); padding:2px 0 2px 28px; display:grid; gap:9px; color:var(--muted); font-size:.89rem; line-height:1.48 }
 .about-open h3 { font-size:.89rem; font-weight:600; color:var(--muted) }
 .about-open ul { gap:6px }
@@ -291,7 +276,6 @@ td.wide { min-width:280px }
 .srcs li { break-inside:avoid; padding:5px 0; overflow-wrap:break-word }
 footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
 
-/* Tablet stacked layout */
 @media (max-width:1020px) {
   .main { grid-template-columns:minmax(0,1fr) }
   .about-card { grid-template-columns:minmax(0,1fr); padding:18px }
@@ -300,15 +284,14 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .chip-mark { margin-left:0 }
 }
 
-/* Mobile layout (<= 720px): 44px targets, collapsed intro on selection, full-flow index */
 @media (max-width:720px) {
   :root { --gutter:14px }
   .topbar-in { gap:4px }
   .nav { gap:0 }
   .nav a { padding:10px 8px; font-size:.84rem }
   .wrap { padding:6px var(--gutter) 48px; gap:24px }
-  section, .workspace { scroll-margin-top:calc(var(--nav-h) + 14px) }
-  .masthead { scroll-margin-top:calc(var(--nav-h) + 14px); gap:2px }
+  section, .workspace, .masthead { scroll-margin-top:calc(var(--nav-h) + 14px) }
+  .masthead { gap:2px }
   .workspace.has-sel .masthead { display:none }
   .masthead h1, .sec > h2 { font-size:1.24rem; line-height:1.16 }
   .lead { font-size:.86rem; line-height:1.34 }
@@ -327,30 +310,17 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .cats-key .eyebrow { flex:1 0 100%; margin-bottom:-1px }
   .panel { padding:14px 15px 16px; gap:12px }
   .rel-row-btn { min-height:44px; padding:8px 9px; grid-template-columns:2.4rem 4.1rem minmax(0,1fr); gap:6px }
-  .link-chip.rel-node-chip { min-height:44px; min-width:44px; padding:6px 9px }
+  .link-chip.rel-node-chip, .link-chip { min-height:44px; min-width:44px; padding:6px 9px }
+  .panel-head h2 .link-chip { min-height:40px; min-width:44px; padding:5px 10px }
   .idx-list { grid-template-columns:minmax(0,1fr); gap:5px }
   .idx-btn { min-height:44px; padding:8px 10px; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px }
   .idx-name { font-size:.89rem }
   .idx-id { font-size:.78rem }
-  .link-chip { min-height:44px; min-width:44px; padding:6px 10px }
-  .panel-head h2 .link-chip { min-height:40px; min-width:44px; padding:5px 10px }
   .tbl-node-btn { min-height:44px; padding:6px 8px }
   .srcs-card { padding:14px 16px }
   .srcs { columns:1 }
-
-  /* Mobile bottom sheet when a node or edge is selected */
-  .panel.sheet-open {
-    position:fixed; left:0; right:0; bottom:0; z-index:30;
-    max-height:38vh; overflow-y:auto;
-    border-radius:14px 14px 0 0;
-    border:1.25px solid var(--ctrl-line); border-bottom:0;
-    box-shadow:0 -8px 28px rgba(15,23,42,.22);
-    padding:9px 16px 20px;
-  }
-  .panel.sheet-open .sheet-handle {
-    display:block; width:36px; height:4px; border-radius:2px;
-    background:var(--ctrl-line); opacity:.45; margin:0 auto 2px; flex:0 0 4px;
-  }
+  .panel.sheet-open { position:fixed; left:0; right:0; bottom:0; z-index:30; max-height:38vh; overflow-y:auto; border-radius:14px 14px 0 0; border:1.25px solid var(--ctrl-line); border-bottom:0; box-shadow:0 -8px 28px rgba(15,23,42,.22); padding:9px 16px 20px }
+  .panel.sheet-open .sheet-handle { display:block; width:36px; height:4px; border-radius:2px; background:var(--ctrl-line); opacity:.45; margin:0 auto 2px; flex:0 0 4px }
 }
 @media (prefers-reduced-motion:reduce) {
   .chev, .eg, .nav a, .chip, .zbtn, .panel-close, .rel-row-btn, .idx-btn, .link-chip, .id-chip, .tbl-node-btn, .panel-fade { transition:none }
@@ -402,7 +372,7 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
    <div class="panel-slot" id="panel-slot">
     <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside>
     <div class="panel-fade panel-fade-top" aria-hidden="true"></div>
-    <div class="panel-foot"><button type="button" class="scroll-more" id="panel-more" tabindex="-1" aria-hidden="true">More <svg width="12" height="12" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="panel-foot" aria-hidden="true"><span class="scroll-more">More <svg width="12" height="12" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
    </div>
   </main>
  </div>
@@ -453,76 +423,44 @@ const FILES = ['categories', 'kinds', 'nodes', 'edges', 'sources'];
 Promise.all(FILES.map(f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw new Error(f); return r.json(); }))).then(d => start(...d))
   .catch(e => { $('err').hidden = false; $('err').textContent = 'The data files could not be loaded (' + e.message + '). Serve this folder over HTTP, for example with: python3 -m http.server'; });
 
-// Derive stronger, hue-faithful fill and AA-contrast accent from each category's data hex
 function hexToHsl(hex) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return [210, 15, 50];
-  const n = parseInt(m[1], 16);
-  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return [210, 15, 50];
+  const n = parseInt(m[1], 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
   let h = 0, s = 0;
   if (mx !== mn) {
-    const df = mx - mn;
-    s = l > .5 ? df / (2 - mx - mn) : df / (mx + mn);
-    h = mx === r ? ((g - b) / df + (g < b ? 6 : 0)) : mx === g ? ((b - r) / df + 2) : ((r - g) / df + 4);
-    h *= 60;
+    const df = mx - mn; s = l > .5 ? df / (2 - mx - mn) : df / (mx + mn);
+    h = (mx === r ? (g - b) / df + (g < b ? 6 : 0) : mx === g ? (b - r) / df + 2 : (r - g) / df + 4) * 60;
   }
   return [h, s * 100, l * 100];
 }
-function hslCss(h, s, l) { return 'hsl(' + Math.round(h) + ' ' + Math.round(s) + '% ' + Math.round(l) + '%)'; }
+const hslCss = (h, s, l) => 'hsl(' + Math.round(h) + ' ' + Math.round(s) + '% ' + Math.round(l) + '%)';
 function catPalette(hex, dark) {
-  const [h, s] = hexToHsl(hex);
-  const sat = s < 22 ? Math.max(16, s) : Math.min(62, s * 1.25 + 10);
-  if (!dark) {
-    const fill = hslCss(h, Math.min(54, sat * 0.9), s < 22 ? 91 : 88);
-    const acc = hslCss(h, Math.min(72, s < 22 ? 28 : sat * 1.15), s < 22 ? 32 : 33);
-    const brd = hslCss(h, Math.min(60, s < 22 ? 24 : sat * 0.95), 38);
-    return { fill, acc, brd };
-  }
-  const fill = hslCss(h, Math.min(48, s < 22 ? 22 : sat * 0.85), s < 22 ? 18 : 20);
-  const acc = hslCss(h, Math.min(74, s < 22 ? 34 : sat * 1.1), 69);
-  const brd = hslCss(h, Math.min(52, s < 22 ? 26 : sat * 0.85), 54);
-  return { fill, acc, brd };
+  const [h, s] = hexToHsl(hex), sat = s < 22 ? Math.max(16, s) : Math.min(62, s * 1.25 + 10);
+  if (!dark) return { fill: hslCss(h, Math.min(54, sat * .9), s < 22 ? 91 : 88), acc: hslCss(h, Math.min(72, s < 22 ? 28 : sat * 1.15), s < 22 ? 32 : 33), brd: hslCss(h, Math.min(60, s < 22 ? 24 : sat * .95), 38) };
+  return { fill: hslCss(h, Math.min(48, s < 22 ? 22 : sat * .85), s < 22 ? 18 : 20), acc: hslCss(h, Math.min(74, s < 22 ? 34 : sat * 1.1), 69), brd: hslCss(h, Math.min(52, s < 22 ? 26 : sat * .85), 54) };
 }
-
-// Derive resting line opacity from data hex + dash against --surface (#ffffff light / #131a22 dark)
 function restOpacity(hex, dash, dark) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return 0.9;
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex); if (!m) return .9;
   const n = parseInt(m[1], 16), fg = [(n >> 16) & 255, (n >> 8) & 255, n & 255], bg = dark ? [19, 26, 34] : [255, 255, 255];
-  const lum = rgb => rgb.reduce((s, c, i) => { const v = c / 255; return s + [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+  const lum = rgb => rgb.reduce((s, c, i) => { const v = c / 255; return s + [.2126, .7152, .0722][i] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); }, 0);
   const bgL = lum(bg), target = dark ? 4.5 : 3.6;
   for (let a = dash ? 86 : 92; a <= 100; a += 2) {
     const f = a / 100, bL = lum(fg.map((c, i) => c * f + bg[i] * (1 - f)));
-    if ((Math.max(bL, bgL) + 0.05) / (Math.min(bL, bgL) + 0.05) >= target) return f;
+    if ((Math.max(bL, bgL) + .05) / (Math.min(bL, bgL) + .05) >= target) return f;
   }
   return 1;
 }
-
-// Distinct geometric category marks (non-colour second cue, works for any number of categories)
-const MARK_PATHS = [
-  'M1.5 1.5h7v7h-7z',                          // square (textbook)
-  'M5 1a4 4 0 1 1 0 8a4 4 0 1 1 0-8z',        // circle (translations)
-  'M5 0.8L9.2 5L5 9.2L0.8 5z',                // diamond (readings)
-  'M5 1.2L9.2 8.6H0.8z',                      // triangle (extra structure)
-  'M3.7 1h2.6v2.7H9v2.6H6.3V9H3.7V6.3H1V3.7h2.7z', // plus (rivals)
-  'M1.2 1.8h7.6v2.2H1.2z M1.2 6h7.6v2.2H1.2z' // double bar (reconstructions)
-];
-const markPath = idx => MARK_PATHS[idx % MARK_PATHS.length];
-const markSvg = idx => '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + markPath(idx) + '" fill="currentColor"/></svg>';
+const MARK_PATHS = ['M1.5 1.5h7v7h-7z', 'M5 1a4 4 0 1 1 0 8a4 4 0 1 1 0-8z', 'M5 0.8L9.2 5L5 9.2L0.8 5z', 'M5 1.2L9.2 8.6H0.8z', 'M3.7 1h2.6v2.7H9v2.6H6.3V9H3.7V6.3H1V3.7h2.7z', 'M1.2 1.8h7.6v2.2H1.2z M1.2 6h7.6v2.2H1.2z'];
+const markPath = i => MARK_PATHS[i % MARK_PATHS.length];
+const markSvg = i => '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + markPath(i) + '" fill="currentColor"/></svg>';
 
 function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const NODE = Object.fromEntries(NODES.map(n => [n.id, n])), CAT = Object.fromEntries(CATS.map(c => [c.id, c])), SRC = Object.fromEntries(SOURCES.map(s => [s.key, s]));
-  const catIdx = Object.fromEntries(CATS.map((c, i) => [c.id, i]));
-  const kindIdx = Object.fromEntries(KINDS.map((k, i) => [k.id, i]));
-
+  const catIdx = Object.fromEntries(CATS.map((c, i) => [c.id, i])), kindIdx = Object.fromEntries(KINDS.map((k, i) => [k.id, i]));
   const buildVars = dark => {
-    const mode = dark ? 'dark' : 'light';
-    const out = [];
-    CATS.forEach((c, i) => {
-      const pal = catPalette(c[mode], dark);
-      out.push('--c' + i + ':' + pal.fill, '--c' + i + '-a:' + pal.acc, '--c' + i + '-b:' + pal.brd);
-    });
+    const mode = dark ? 'dark' : 'light', out = [];
+    CATS.forEach((c, i) => { const p = catPalette(c[mode], dark); out.push('--c' + i + ':' + p.fill, '--c' + i + '-a:' + p.acc, '--c' + i + '-b:' + p.brd); });
     KINDS.forEach((k, i) => out.push('--k' + i + ':' + k[mode], '--ko' + i + ':' + restOpacity(k[mode], k.dash, dark)));
     return out.join(';');
   };
@@ -530,10 +468,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   st.textContent = ':root{' + buildVars(false) + '}@media (prefers-color-scheme:dark){:root{' + buildVars(true) + '}}';
   document.head.appendChild(st);
 
-  const kc = k => 'var(--k' + kindIdx[k] + ')';
-  const cc = c => 'var(--c' + catIdx[c] + ')';
-  const ca = c => 'var(--c' + catIdx[c] + '-a)';
-  const cb = c => 'var(--c' + catIdx[c] + '-b)';
+  const kc = k => 'var(--k' + kindIdx[k] + ')', cc = c => 'var(--c' + catIdx[c] + ')', ca = c => 'var(--c' + catIdx[c] + '-a)', cb = c => 'var(--c' + catIdx[c] + '-b)';
   const isDbl = k => !k.dash && k.width >= 3;
   const badge = k => '<span class="badge" style="--bcol:' + kc(k) + '">' + esc(k) + '</span>';
   const swatchHtml = cid => '<span class="cat-swatch" style="--cfill:' + cc(cid) + ';--cacc:' + ca(cid) + '" aria-hidden="true">' + markSvg(catIdx[cid]) + '</span>';
@@ -541,26 +476,17 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     ? '<line x1="1" y1="2.2" x2="' + (w - 1) + '" y2="2.2" stroke="' + kc(k.id) + '" stroke-width="1.5" stroke-linecap="round"/><line x1="1" y1="5.8" x2="' + (w - 1) + '" y2="5.8" stroke="' + kc(k.id) + '" stroke-width="1.5" stroke-linecap="round"/>'
     : '<line x1="1" y1="4" x2="' + (w - 1) + '" y2="4" stroke="' + kc(k.id) + '" stroke-width="' + Math.max(1.85, k.width) + '" stroke-linecap="round"' + (k.dash ? ' stroke-dasharray="' + k.dash + '"' : '') + '/>') + '</svg>';
 
-  // Filters start open on overview at every width; auto-collapse while mobile sheet is open
   const fbox = $('filters'), workspace = $('map-section');
   let wasNarrow = window.innerWidth <= 720, savedFiltersOpen = null;
-  fbox.open = true;
+  fbox.open = !wasNarrow;
 
-  // Degree & adjacency to identify primary hub and any interior secondary hub from data
-  const deg = Object.fromEntries(NODES.map(n => [n.id, 0]));
-  const adj = Object.fromEntries(NODES.map(n => [n.id, new Set()]));
+  const deg = Object.fromEntries(NODES.map(n => [n.id, 0])), adj = Object.fromEntries(NODES.map(n => [n.id, new Set()]));
   EDGES.forEach(e => { deg[e.from]++; deg[e.to]++; adj[e.from].add(e.to); adj[e.to].add(e.from); });
-  const maxDeg = Math.max(...Object.values(deg));
-  const isHub = id => deg[id] >= Math.max(12, maxDeg * 0.7);
-  const hubNode = NODES.find(n => isHub(n.id)) || NODES[0];
+  const maxDeg = Math.max(...Object.values(deg)), isHub = id => deg[id] >= Math.max(12, maxDeg * .7), hubNode = NODES.find(n => isHub(n.id)) || NODES[0];
 
-  // Base coordinates from data; fallback rows for any unplaced nodes
-  let baseW = 1000, low = 690, free = 0;
-  NODES.forEach(n => { if (n.x != null) { baseW = Math.max(baseW, n.x + 100); low = Math.max(low, n.y + 60); } });
-  NODES.forEach(n => {
-    if (n.x == null) { n.bx = 120 + (free % 5) * 190; n.by = low + 30 + Math.floor(free / 5) * 80; free++; }
-    else { n.bx = n.x; n.by = n.y; }
-  });
+  let low = 690, free = 0;
+  NODES.forEach(n => { if (n.x != null) low = Math.max(low, n.y + 60); });
+  NODES.forEach(n => { if (n.x == null) { n.bx = 120 + (free % 5) * 190; n.by = low + 30 + Math.floor(free / 5) * 80; free++; } else { n.bx = n.x; n.by = n.y; } });
   const secHubs = NODES.filter(n => {
     if (n === hubNode) return false;
     const nbs = [...adj[n.id]].filter(id => id !== hubNode.id).map(id => NODE[id]);
@@ -569,58 +495,31 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     return Math.hypot(n.bx - hubNode.bx, n.by - hubNode.by) < Math.hypot(cx - hubNode.bx, cy - hubNode.by);
   });
 
-  const svg = $('map'), stage = $('stage'), mainGrid = $('main-grid');
-  const defs = el('defs', {}, svg);
+  const svg = $('map'), stage = $('stage'), mainGrid = $('main-grid'), defs = el('defs', {}, svg);
   const gGrid = el('g', { 'aria-hidden': 'true' }, svg), gE = el('g', {}, svg), gN = el('g', {}, svg);
   const pairs = {}, eEl = {}, nEl = {};
   EDGES.forEach(e => { const k = [e.from, e.to].sort().join('|'); (pairs[k] = pairs[k] || []).push(e); });
+  const keyed = (g, f) => { g.addEventListener('click', () => f(false)); g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(true); } }); };
 
-  const keyed = (g, f) => {
-    g.addEventListener('click', () => f(false));
-    g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(true); } });
-  };
-
-  // Zoom, pan, and mobile bottom-sheet framing state
-  let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, zoom = 1, panX = 0, panY = 0, isPortrait = false;
-  let sheetVB = null, savedView = null;
+  let baseVB = { x: 0, y: 0, w: 1000, h: 700 }, zoom = 1, panX = 0, panY = 0, isPortrait = false, sheetVB = null, savedView = null;
   function drawGrid(vb) {
     gGrid.innerHTML = '';
-    const step = 50;
-    const gxStart = Math.floor((vb.x - step) / step) * step, gyStart = Math.floor((vb.y - step) / step) * step;
-    const gxEnd = vb.x + vb.w + step, gyEnd = vb.y + vb.h + step;
-    for (let x = gxStart; x <= gxEnd; x += step) el('line', { x1: x, y1: gyStart, x2: x, y2: gyEnd, stroke: 'var(--grid)' }, gGrid);
-    for (let y = gyStart; y <= gyEnd; y += step) el('line', { x1: gxStart, y1: y, x2: gxEnd, y2: y, stroke: 'var(--grid)' }, gGrid);
+    const s = 50, x0 = Math.floor((vb.x - s) / s) * s, y0 = Math.floor((vb.y - s) / s) * s, x1 = vb.x + vb.w + s, y1 = vb.y + vb.h + s;
+    for (let x = x0; x <= x1; x += s) el('line', { x1: x, y1: y0, x2: x, y2: y1, stroke: 'var(--grid)' }, gGrid);
+    for (let y = y0; y <= y1; y += s) el('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: 'var(--grid)' }, gGrid);
   }
-  function curVB() {
-    if (sheetVB) return sheetVB;
-    const vw = baseVB.w / zoom, vh = baseVB.h / zoom;
-    const vx = baseVB.x + (baseVB.w - vw) / 2 + panX;
-    const vy = baseVB.y + (baseVB.h - vh) / 2 + panY;
-    return { x: vx, y: vy, w: vw, h: vh };
-  }
+  const curVB = () => { if (sheetVB) return sheetVB; const vw = baseVB.w / zoom, vh = baseVB.h / zoom; return { x: baseVB.x + (baseVB.w - vw) / 2 + panX, y: baseVB.y + (baseVB.h - vh) / 2 + panY, w: vw, h: vh }; };
+  const setVB = vb => svg.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
   function applyVB() {
-    if (sheetVB) {
-      svg.setAttribute('viewBox', sheetVB.x.toFixed(1) + ' ' + sheetVB.y.toFixed(1) + ' ' + sheetVB.w.toFixed(1) + ' ' + sheetVB.h.toFixed(1));
-      drawGrid(sheetVB);
-      stage.classList.remove('zoomed');
-      return;
-    }
-    const vw = baseVB.w / zoom, vh = baseVB.h / zoom;
-    const maxPanX = (baseVB.w - vw) / 2, maxPanY = (baseVB.h - vh) / 2;
-    panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
-    panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
-    const vb = curVB();
-    svg.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
-    stage.classList.toggle('zoomed', zoom > 1.01);
+    if (sheetVB) { setVB(sheetVB); drawGrid(sheetVB); stage.classList.remove('zoomed'); return; }
+    const mx = (baseVB.w - baseVB.w / zoom) / 2, my = (baseVB.h - baseVB.h / zoom) / 2;
+    panX = Math.max(-mx, Math.min(mx, panX)); panY = Math.max(-my, Math.min(my, panY));
+    setVB(curVB()); stage.classList.toggle('zoomed', zoom > 1.01);
   }
   function panIntoView(x, y, hw, hh) {
     if (sheetVB || zoom <= 1.01) return;
-    const vb = curVB(), pad = 10;
-    if (x - hw < vb.x + pad || x + hw > vb.x + vb.w - pad || y - hh < vb.y + pad || y + hh > vb.y + vb.h - pad) {
-      panX = x - (baseVB.x + baseVB.w / 2);
-      panY = y - (baseVB.y + baseVB.h / 2);
-      applyVB();
-    }
+    const vb = curVB();
+    if (x - hw < vb.x + 10 || x + hw > vb.x + vb.w - 10 || y - hh < vb.y + 10 || y + hh > vb.y + vb.h - 10) { panX = x - (baseVB.x + baseVB.w / 2); panY = y - (baseVB.y + baseVB.h / 2); applyVB(); }
     ensureInView(stage);
   }
   function setZoom(z) {
@@ -634,22 +533,12 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   $('z-fit').addEventListener('click', () => setZoom(1));
   stage.addEventListener('keydown', ev => {
     if (ev.target !== stage || zoom <= 1.01 || sheetVB) return;
-    const stepX = (baseVB.w / zoom) * 0.18, stepY = (baseVB.h / zoom) * 0.18;
-    if (ev.key === 'ArrowLeft') panX -= stepX;
-    else if (ev.key === 'ArrowRight') panX += stepX;
-    else if (ev.key === 'ArrowUp') panY -= stepY;
-    else if (ev.key === 'ArrowDown') panY += stepY;
-    else return;
-    ev.preventDefault();
-    applyVB();
+    const sx = (baseVB.w / zoom) * .18, sy = (baseVB.h / zoom) * .18;
+    if (ev.key === 'ArrowLeft') panX -= sx; else if (ev.key === 'ArrowRight') panX += sx; else if (ev.key === 'ArrowUp') panY -= sy; else if (ev.key === 'ArrowDown') panY += sy; else return;
+    ev.preventDefault(); applyVB();
   });
 
-  // Draw hub-spoke edges first and shorter peripheral edges last so peripheral links stay unobstructed
-  const sortedPairs = Object.values(pairs).sort((la, lb) => {
-    const ha = (isHub(la[0].from) || isHub(la[0].to)) ? 0 : 1;
-    const hb = (isHub(lb[0].from) || isHub(lb[0].to)) ? 0 : 1;
-    return ha - hb;
-  });
+  const sortedPairs = Object.values(pairs).sort((a, b) => (isHub(a[0].from) || isHub(a[0].to) ? 0 : 1) - (isHub(b[0].from) || isHub(b[0].to) ? 0 : 1));
   sortedPairs.forEach(list => list.forEach((e, i) => {
     const K = KINDS.find(k => k.id === e.kind), dbl = isDbl(K);
     const g = el('g', { class: 'eg', style: '--ko:var(--ko' + kindIdx[e.kind] + ')' }, gE);
@@ -658,26 +547,17 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const h = el('path', { class: 'hit', tabindex: 0, role: 'button', 'aria-label': e.id + ': ' + NODE[e.from].name + ' and ' + NODE[e.to].name + ', ' + e.kind }, g);
     el('title', {}, h).textContent = e.id + ' · ' + e.kind + ' · ' + NODE[e.from].short + ' – ' + NODE[e.to].short;
     keyed(h, kb => select('e', e.id, kb, h));
-    h.addEventListener('focus', () => {
-      if (zoom <= 1.01 || sheetVB) return;
-      const pt = h.getPointAtLength(h.getTotalLength() / 2);
-      panIntoView(pt.x, pt.y, 12, 12);
-    });
+    h.addEventListener('focus', () => { if (zoom > 1.01 && !sheetVB) { const pt = h.getPointAtLength(h.getTotalLength() / 2); panIntoView(pt.x, pt.y, 12, 12); } });
     eEl[e.id] = { g, p, core, h, e, idx: i, count: list.length };
   }));
 
   const nMeta = {};
   NODES.forEach((n, ni) => {
-    const hub = isHub(n.id);
+    const hub = isHub(n.id), clipId = 'clip-node-' + ni;
     const g = el('g', { class: 'node' + (n.varies ? ' varies' : '') + (hub ? ' hub' : ''), tabindex: 0, role: 'button', 'aria-label': n.id + ': ' + n.name }, gN);
-    const clipId = 'clip-node-' + ni;
-    const cp = el('clipPath', { id: clipId }, defs);
-    const cpRect = el('rect', { rx: 6 }, cp);
-    const nhit = el('rect', { rx: 8, class: 'nhit' }, g);
-    const hShad = hub ? el('rect', { rx: 7, class: 'hub-shadow' }, g) : null;
-    const hHalo = hub ? el('rect', { rx: 9, class: 'hub-halo' }, g) : null;
-    const ring = el('rect', { rx: 10, class: 'ring' }, g);
-    const bg = el('rect', { rx: 6, fill: cc(n.category), stroke: hub ? 'var(--hub-stroke)' : cb(n.category), class: 'card-bg' }, g);
+    const cpRect = el('rect', { rx: 6 }, el('clipPath', { id: clipId }, defs)), nhit = el('rect', { rx: 8, class: 'nhit' }, g);
+    const hShad = hub ? el('rect', { rx: 7, class: 'hub-shadow' }, g) : null, hHalo = hub ? el('rect', { rx: 9, class: 'hub-halo' }, g) : null;
+    const ring = el('rect', { rx: 10, class: 'ring' }, g), bg = el('rect', { rx: 6, fill: cc(n.category), stroke: hub ? 'var(--hub-stroke)' : cb(n.category), class: 'card-bg' }, g);
     const bar = el('rect', { fill: ca(n.category), class: 'cat-bar', 'clip-path': 'url(#' + clipId + ')' }, g);
     const mark = el('path', { d: markPath(catIdx[n.category]), fill: ca(n.category), class: 'cat-mark', 'aria-hidden': 'true' }, g);
     const tid = el('text', { y: -4, 'text-anchor': 'middle', class: 'nid' }, g); tid.textContent = n.id;
@@ -688,32 +568,17 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     nMeta[n.id] = { n, hub, g, cpRect, nhit, hShad, hHalo, ring, bg, bar, mark, tid, tnm, w: 100, h: 52, x: n.bx, y: n.by, lines: [n.short] };
   });
 
-  // Drag to pan when zoomed
   let drag = null, justDragged = false;
-  stage.addEventListener('pointerdown', ev => {
-    if (sheetVB || zoom <= 1.01 || ev.button !== 0 || ev.target.closest('.node,.hit')) return;
-    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false };
-  });
+  stage.addEventListener('pointerdown', ev => { if (!sheetVB && zoom > 1.01 && ev.button === 0 && !ev.target.closest('.node,.hit')) drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: panX, py: panY, moved: false }; });
   stage.addEventListener('pointermove', ev => {
     if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (!drag.moved && Math.hypot(dx, dy) > 4) {
-      drag.moved = true;
-      stage.setPointerCapture(ev.pointerId);
-      stage.classList.add('dragging');
-    }
+    if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; stage.setPointerCapture(ev.pointerId); stage.classList.add('dragging'); }
     if (!drag.moved) return;
     const r = svg.getBoundingClientRect();
-    panX = drag.px - dx * (baseVB.w / zoom) / (r.width || 1);
-    panY = drag.py - dy * (baseVB.h / zoom) / (r.height || 1);
-    applyVB();
+    panX = drag.px - dx * (baseVB.w / zoom) / (r.width || 1); panY = drag.py - dy * (baseVB.h / zoom) / (r.height || 1); applyVB();
   });
-  const endDrag = () => {
-    if (!drag) return;
-    if (drag.moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); }
-    stage.classList.remove('dragging');
-    drag = null;
-  };
+  const endDrag = () => { if (!drag) return; if (drag.moved) { justDragged = true; setTimeout(() => { justDragged = false; }, 0); } stage.classList.remove('dragging'); drag = null; };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
 
@@ -744,19 +609,18 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     return pts;
   }
 
-  function samplePenalty(pts, skipA, skipB, pad, bounds, routed, laneSep, sibRouted) {
+  function samplePenalty(pts, skipA, skipB, pad, bounds, routed, laneSep, sibRouted, sibR) {
     let pen = 0;
-    const count = pts.length / 2, hardSq = (laneSep * (isPortrait ? 0.68 : 0.58)) ** 2, limSq = laneSep * laneSep, sibSq = 21 * 21;
+    const count = pts.length / 2, hardSq = (laneSep * (isPortrait ? 0.68 : 0.58)) ** 2, limSq = laneSep * laneSep, sibSq = (sibR || 15) ** 2;
     for (let s = 0; s < count; s++) {
-      const px = pts[s * 2], py = pts[s * 2 + 1];
+      const px = pts[s * 2], py = pts[s * 2 + 1], frac = (s + 1) / (count + 1);
       for (let i = 0; i < NODES.length; i++) {
-        const oid = NODES[i].id;
-        if (oid === skipA || oid === skipB) continue;
-        const m = nMeta[oid], rx = m.w / 2 + pad - Math.abs(px - m.x), ry = m.h / 2 + pad - Math.abs(py - m.y);
+        const oid = NODES[i].id, isEnd = oid === skipA || oid === skipB;
+        if (isEnd && (frac < 0.1 || frac > 0.9)) continue;
+        const m = nMeta[oid], ep = isEnd ? -1 : pad, rx = m.w / 2 + ep - Math.abs(px - m.x), ry = m.h / 2 + ep - Math.abs(py - m.y);
         if (rx > 0 && ry > 0) pen += 24000 + Math.min(rx, ry) * 140;
       }
       if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += isPortrait ? 900 : 220;
-      const frac = (s + 1) / (count + 1);
       if (routed && frac >= 0.14 && frac <= 0.86 && s % 2 === 0) {
         for (let r = 0; r < routed.length; r++) {
           const rpts = routed[r];
@@ -768,7 +632,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
         if (isPortrait && sibRouted) for (let r = 0; r < sibRouted.length; r++) {
           const rpts = sibRouted[r];
-          for (let q = 0; q < rpts.length; q += 2) if ((px - rpts[q]) ** 2 + (py - rpts[q + 1]) ** 2 < sibSq) pen += 950;
+          for (let q = 0; q < rpts.length; q += 2) if ((px - rpts[q]) ** 2 + (py - rpts[q + 1]) ** 2 < sibSq) pen += 220;
         }
       }
     }
@@ -812,18 +676,18 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     isPortrait = (stage.clientWidth || window.innerWidth) < 540;
     svg.classList.toggle('portrait', isPortrait);
     svg.removeAttribute('viewBox');
-    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.88, padX = isPortrait ? 25 : 26, minW = isPortrait ? 96 : 112;
-    const stdH1 = isPortrait ? 68 : 52, stdH2 = 86, hubH = isPortrait ? 90 : 60, tx = (barW / 2).toFixed(1);
+    const barW = 4.5, markScale = isPortrait ? 0.96 : 0.92, padX = isPortrait ? 24 : 24, minW = isPortrait ? 98 : 114;
+    const stdH1 = isPortrait ? 70 : 54, stdH2 = 86, hubH = isPortrait ? 90 : 62, tx = (barW / 2).toFixed(1);
 
     NODES.forEach(n => {
       const m = nMeta[n.id], wrapped = wrapShort(n.short, isPortrait), lines = wrapped.lines;
       m.lines = lines; m.tnm.textContent = ''; m.tnm.setAttribute('x', tx);
-      if (lines.length === 1) { m.tnm.setAttribute('y', isPortrait ? '18' : '15'); m.tnm.textContent = lines[0]; }
+      if (lines.length === 1) { m.tnm.setAttribute('y', isPortrait ? '19' : '16'); m.tnm.textContent = lines[0]; }
       else {
         m.tnm.setAttribute('y', '6');
         lines.forEach((ln, li) => {
           if (li > 0 && wrapped.sep) el('tspan', { 'font-size': '0.1' }, m.tnm).textContent = wrapped.sep;
-          el('tspan', { x: tx, dy: li === 0 ? '0' : '23' }, m.tnm).textContent = ln;
+          el('tspan', { x: tx, dy: li === 0 ? '0' : '24' }, m.tnm).textContent = ln;
         });
       }
       const idW = (m.tid.getComputedTextLength() || n.id.length * 9) + 18;
@@ -838,24 +702,24 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       const nbs = [...adj[sec.id]].filter(id => id !== hubNode.id).map(id => NODE[id]).sort((u, v) => u.bx - v.bx);
       const far = nbs.filter(u => u.by > sec.by + 100), side = nbs.filter(u => u.by <= sec.by + 100);
       const split = Math.max(0, far.findIndex((u, i) => i < far.length - 1 && u.bx <= sec.bx && far[i + 1].bx > sec.bx));
-      far.forEach((u, i) => { const m = nMeta[u.id]; m.y -= 52; m.x += i <= split ? -16 : 26; });
-      side.forEach(u => { const m = nMeta[u.id]; m.x += 20; m.y -= 14; });
+      far.forEach((u, i) => { const m = nMeta[u.id]; m.y -= 62; m.x += i <= split ? -16 : 26; });
+      side.forEach(u => { const m = nMeta[u.id]; m.x += 20; m.y -= 20; });
       const sm = nMeta[sec.id];
       sm.x = far.length >= 2 ? (nMeta[far[split].id].x + nMeta[far[split + 1].id].x) / 2 : sec.bx;
-      sm.y = (far.length ? Math.max(...far.map(u => nMeta[u.id].y)) : sec.by) + 112;
+      sm.y = (far.length ? Math.max(...far.map(u => nMeta[u.id].y)) : sec.by) + 96;
     });
     if (!isPortrait) {
       for (let it = 0; it < 40; it++) for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
-        const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 24 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 18 - Math.abs(a.y - b.y);
+        const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 16 - Math.abs(a.y - b.y);
         if (ox > 0 && oy > 0) { const s = a.x <= b.x ? -1 : 1; a.x += s * ox * 0.5; b.x -= s * ox * 0.5; }
       }
     } else {
-      const PW = 650, PH = 1120, mX = 16, mY = 16, xs = NODES.map(n => nMeta[n.id].x), ys = NODES.map(n => nMeta[n.id].y);
+      const PW = 644, PH = 1130, mX = 14, mY = 14, xs = NODES.map(n => nMeta[n.id].x), ys = NODES.map(n => nMeta[n.id].y);
       const minX = Math.min(...xs), spanX = Math.max(...xs) - minX || 1, minY = Math.min(...ys), spanY = Math.max(...ys) - minY || 1;
       NODES.forEach(n => { const m = nMeta[n.id]; m.x = 76 + ((m.x - minX) / spanX) * (PW - 152); m.y = 58 + ((m.y - minY) / spanY) * (PH - 116); });
       for (let it = 0; it < 260; it++) {
         for (let i = 0; i < NODES.length; i++) for (let j = i + 1; j < NODES.length; j++) {
-          const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 36 - Math.abs(a.y - b.y);
+          const a = nMeta[NODES[i].id], b = nMeta[NODES[j].id], ox = (a.w + b.w) / 2 + 22 - Math.abs(a.x - b.x), oy = (a.h + b.h) / 2 + 38 - Math.abs(a.y - b.y);
           if (ox > 0 && oy > 0) {
             const wa = a.hub ? 0.2 : 0.5, wb = b.hub ? 0.2 : 0.5, tot = wa + wb;
             if (oy <= ox * 1.25) { const s = a.y <= b.y ? -1 : 1; a.y += s * oy * wa / tot; b.y -= s * oy * wb / tot; }
@@ -870,7 +734,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     const hitMinH = isPortrait ? 80 : stdH1;
     const setRect = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
     NODES.forEach(n => {
-      const m = nMeta[n.id], hh = Math.max(m.h, hitMinH), idLen = m.tid.getComputedTextLength() || n.id.length * 9, idY = m.lines.length > 1 ? -15 : -5;
+      const m = nMeta[n.id], hh = Math.max(m.h, hitMinH), idLen = m.tid.getComputedTextLength() || n.id.length * 9, idY = m.lines.length > 1 ? -16 : -5;
       m.tid.setAttribute('y', String(idY)); m.g.setAttribute('transform', 'translate(' + m.x.toFixed(1) + ',' + m.y.toFixed(1) + ')');
       setRect(m.cpRect, -m.w / 2, -m.h / 2, m.w, m.h); setRect(m.nhit, -m.w / 2, -hh / 2, m.w, hh);
       if (m.hShad) setRect(m.hShad, -m.w / 2, -m.h / 2 + 2.5, m.w, m.h);
@@ -883,8 +747,8 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       x0 = Math.min(x0, m.x - m.w / 2); y0 = Math.min(y0, m.y - m.h / 2); x1 = Math.max(x1, m.x + m.w / 2); y1 = Math.max(y1, m.y + m.h / 2);
     });
 
-    const pad = isPortrait ? 24 : 24, bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
-    const ports = buildPorts(EDGES), spread = isPortrait ? 32 : 26, obsPad = isPortrait ? 7 : 6, laneSep = isPortrait ? 18 : 14;
+    const pad = 16, bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+    const ports = buildPorts(EDGES), spread = isPortrait ? 30 : 26, obsPad = isPortrait ? 7 : 6, laneSep = isPortrait ? 18 : 14;
     const bends = [0, 10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 124, -124, 152, -152, 184, -184, 220, -220, 260, -260, 305, -305];
     const cubOff = [0, 26, -26, 54, -54, 84, -84, 118, -118, 156, -156, 200, -200, 245, -245];
     let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
@@ -896,31 +760,33 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     }) : sortedPairs;
 
     pairOrder.forEach(list => {
-      const e0 = list[0], a = nMeta[e0.from], b = nMeta[e0.to], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      const nx = -dy / len, ny = dx / len, midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
-      const pairSpread = list.length >= 4 ? (isPortrait ? 17 : 22) : spread, minSibSep = list.length >= 4 ? 13 : (isPortrait ? 20 : 14);
-      const maxDirectBend = Math.max(isPortrait ? 105 : 64, len * (isPortrait ? 0.88 : 0.72));
+      const e0 = list[0], ps0 = ports[e0.id + ':from'], pe0 = ports[e0.id + ':to'];
+      const dx = pe0.x - ps0.x, dy = pe0.y - ps0.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+      const baseSpread = list.length >= 4 ? (isPortrait ? 18 : 22) : spread;
+      const pairSpread = Math.min(baseSpread, Math.max(12, len * 0.48)), minSibSep = Math.min(list.length >= 4 ? 12 : (isPortrait ? 16 : 14), pairSpread * 0.8), sibR = list.length >= 4 ? 9 : 14;
+      const maxDirectBend = list.length === 1 && len < 160 ? 22 : Math.max(isPortrait ? Math.min(85, len * 0.72) : 64, len * (isPortrait ? 0.68 : 0.72));
       let bestBend = 0, bestScore = Infinity;
       for (const cand of bends) {
         if (Math.abs(cand) > maxDirectBend && bestScore < 12000) continue;
-        let score = Math.abs(cand) * (isPortrait ? 1.8 : 2.2);
+        let score = Math.abs(cand) * (isPortrait ? 2.2 : 2.2);
         for (let k = 0; k < list.length; k++) {
-          const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], tb = cand + (k - (list.length - 1) / 2) * pairSpread;
-          score += samplePenalty(curvePts(ps.x, ps.y, midX + nx * tb, midY + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
+          const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, tb = cand + (k - (list.length - 1) / 2) * pairSpread;
+          score += samplePenalty(curvePts(ps.x, ps.y, mx + nx * tb, my + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
         }
         if (score < bestScore) { bestScore = score; bestBend = cand; if (score < 14) break; }
       }
       const usedBends = [], usedCub = [], sibRouted = [];
+      const deltas = list.length > 1 ? [0, 8, -8, 16, -16] : [0, 12, -12, 24, -24, 38, -38, 54, -54];
       list.forEach((e, idx) => {
-        const o = eEl[e.id], ps = ports[e.id + ':from'], pe = ports[e.id + ':to'], baseForEdge = bestBend + (idx - (list.length - 1) / 2) * pairSpread;
+        const o = eEl[e.id], ps = ports[e.id + ':from'], pe = ports[e.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, baseForEdge = bestBend + (idx - (list.length - 1) / 2) * pairSpread;
         let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null, bestCub = null;
         const tryQuad = (tb, driftCost, wide) => {
-          if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (!wide && Math.abs(tb) > maxDirectBend + 28)) return;
-          const tcx = midX + nx * tb, tcy = midY + ny * tb, pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 36, false);
-          const sc = driftCost + Math.abs(tb) * (isPortrait ? 1.2 : 0.9) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted);
+          if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (!wide && Math.abs(tb) > maxDirectBend + (list.length === 1 && len < 160 ? 6 : 24))) return;
+          const tcx = mx + nx * tb, tcy = my + ny * tb, pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 36, false);
+          const sc = driftCost + Math.abs(tb) * (isPortrait ? 1.4 : 0.9) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
           if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
         };
-        for (const delta of [0, 12, -12, 24, -24, 38, -38, 54, -54]) { tryQuad(baseForEdge + delta, Math.abs(delta) * 1.8, false); if (edgeScore < 12) break; }
+        for (const delta of deltas) { tryQuad(baseForEdge + delta, Math.abs(delta) * 2.2, false); if (edgeScore < 12) break; }
         if (edgeScore >= 12000) for (const cand of bends) tryQuad(cand, Math.abs(cand - baseForEdge) * 1.1 + Math.abs(cand) * 0.35, true);
         if (edgeScore >= 12000) {
           const pAx = ps.x + (pe.x - ps.x) * 0.33, pAy = ps.y + (pe.y - ps.y) * 0.33, pBx = ps.x + (pe.x - ps.x) * 0.67, pBy = ps.y + (pe.y - ps.y) * 0.67;
@@ -928,7 +794,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
             if (usedCub.some(uc => Math.hypot(uc[0] - oA, uc[1] - oB) < 44)) continue;
             const cAx = pAx + nx * oA, cAy = pAy + ny * oA, cBx = pBx + nx * oB, cBy = pBy + ny * oB;
             const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 32, true);
-            const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted);
+            const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
             if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
           }
         }
@@ -965,7 +831,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       const narrow = window.innerWidth <= 720;
-      if (narrow !== wasNarrow) { wasNarrow = narrow; if (!narrow || !activeSel) fbox.open = true; }
+      if (narrow !== wasNarrow) { wasNarrow = narrow; fbox.open = !narrow; }
       const nextPortrait = (stage.clientWidth || window.innerWidth) < 540;
       if (nextPortrait !== isPortrait) renderLayout();
       if (activeSel && window.innerWidth <= 720) frameSheetSelection(activeSel.t, activeSel.id);
@@ -974,19 +840,18 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     }, 80);
   });
 
-  // Panel rendering, unified relation legend, scroll cues & focus management
   const href = s => s.arxiv ? 'https://arxiv.org/abs/' + s.arxiv : s.doi ? 'https://doi.org/' + s.doi : '';
-  const breakUrl = t => t.split(/(?<=[/.])/).map(part => '<span class="tok">' + esc(part) + '</span>').join('<wbr>');
+  const breakUrl = t => (t.match(/[^/.]+[/.]?|[/.]/g) || [t]).map(p => '<span class="tok">' + esc(p) + '</span>').join('<wbr>');
   const a = (u, t) => '<a class="cite-link" href="' + esc(u) + '" rel="noopener noreferrer">' + breakUrl(t) + '</a>';
   const cite = s => '<span class="src-key">' + esc(s.key) + '</span> ' + esc(s.authors) + ', <i>' + esc(s.title) + '</i>' + (s.ref ? ', ' + esc(s.ref) : s.year ? ' (' + esc(s.year) + ')' : '') + (s.arxiv ? ', ' + a(href(s), 'arXiv:' + s.arxiv) : '') + (s.doi ? ', ' + a('https://doi.org/' + s.doi, 'doi:' + s.doi) : '');
-  const srcList = l => '<ul class="plain">' + l.map(s => '<li>' + cite(SRC[s.key]) + (s.place ? ' — ' + esc(s.place) : '') + '</li>').join('') + '</ul>';
+  const srcList = l => '<div class="plain">' + l.map(s => '<p>' + cite(SRC[s.key]) + (s.place ? ' — ' + esc(s.place) : '') + '</p>').join('') + '</div>';
   const nbChip = id => '<button type="button" class="link link-chip" data-node="' + esc(id) + '">' + esc(id) + '</button>';
   const ebChip = id => '<button type="button" class="link link-chip" data-edge="' + esc(id) + '">' + esc(id) + '</button>';
   const row = (t, v) => '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>';
   const uniq = l => [...new Set(l.map(q => q.key))].map(key => ({ key }));
   const closeBtn = '<button type="button" class="panel-close" id="close-panel" aria-label="Close">Close <span aria-hidden="true">×</span></button>';
-  const kindKeyHtml = dot => '<ul class="kind-key">' + KINDS.map(k =>
-    '<li><span class="kind-key-mark">' + lineSvg(k, 26) + badge(k.id) + '</span><span>' + esc(k.label) + (dot ? '.' : '') + '</span></li>'
+  const kindKeyHtml = () => '<ul class="kind-key">' + KINDS.map(k =>
+    '<li><span class="kind-key-mark">' + lineSvg(k, 26) + badge(k.id) + '</span><span>' + esc(k.label) + '.</span></li>'
   ).join('') + '</ul>';
 
   function nodePanel(n) {
@@ -1002,7 +867,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
           '<span class="rel-id">' + esc(e.id) + '</span>' +
           badge(e.kind) +
           '<span class="rel-name">' + esc(NODE[o].short) + '</span>' +
-          '</button><button type="button" class="link link-chip rel-node-chip" data-node="' + esc(o) + '" aria-label="Open ' + esc(o + ': ' + NODE[o].name) + '" title="' + esc(NODE[o].name) + '">' + esc(o) + '</button></li>';
+          '</button><button type="button" class="link link-chip rel-node-chip" data-node="' + esc(o) + '" aria-label="' + esc(o + ': ' + NODE[o].name) + '" title="' + esc(NODE[o].name) + '">' + esc(o) + '</button></li>';
       }).join('') + '</ul>') +
       row('Sources', srcList(uniq(n.quotes))) + '</dl>';
   }
@@ -1028,22 +893,41 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     if (window.innerWidth < 1021) { panelSlot.style.removeProperty('--panel-foot'); updatePanelScroll(); return; }
     panelSlot.style.setProperty('--panel-foot', '0px');
     if (panel.scrollHeight - panel.clientHeight <= 4) { updatePanelScroll(); return; }
-    const sr = panelSlot.getBoundingClientRect();
-    let cutY = Math.min(sr.bottom, window.innerHeight) - 34;
-    panel.querySelectorAll('.idx-btn, .rel-row, .quote, .plain > li').forEach(it => {
-      const r = it.getBoundingClientRect();
-      if (r.top < cutY && r.bottom > cutY) cutY = Math.min(cutY, r.top - 2);
-    });
-    panel.querySelectorAll('.idx-cat, dt').forEach(hd => {
-      const hr = hd.getBoundingClientRect(), sib = hd.nextElementSibling;
-      const first = sib ? (sib.querySelector('.idx-btn, .rel-row, .quote, li') || sib) : null;
-      if (hr.top < cutY && first && first.getBoundingClientRect().bottom > cutY) cutY = Math.min(cutY, hr.top - 2);
-    });
-    panelSlot.style.setProperty('--panel-foot', Math.max(32, Math.min(140, Math.floor(sr.bottom - cutY))) + 'px');
+    const sr = panelSlot.getBoundingClientRect(), rng = document.createRange(), slotIn = sr.bottom - 1;
+    let cutY = Math.min(slotIn, window.innerHeight) - 24;
+    const firstBot = el => {
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) {
+        if (!n.nodeValue.trim()) continue;
+        rng.selectNodeContents(n);
+        for (const c of rng.getClientRects()) if (c.height >= 2) return c.bottom;
+      }
+      return el.getBoundingClientRect().bottom;
+    };
+    for (let pass = 0; pass < 3; pass++) {
+      panel.querySelectorAll('button, .quote, li').forEach(it => {
+        const r = it.getBoundingClientRect();
+        if (r.top < cutY - 1 && r.bottom > cutY + 1) cutY = Math.min(cutY, r.top - 1);
+      });
+      const tw = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode());) {
+        if (!n.nodeValue.trim()) continue;
+        rng.selectNodeContents(n);
+        for (const c of rng.getClientRects()) if (c.height >= 2 && c.top < cutY - 1 && c.bottom > cutY + 1) cutY = Math.min(cutY, c.top);
+      }
+      panel.querySelectorAll('.idx-cat, dt').forEach(hd => {
+        const hr = hd.getBoundingClientRect(), sib = hd.nextElementSibling;
+        if (hr.top < cutY && sib) {
+          const item = sib.querySelector('button, .quote, li');
+          const fb = item ? item.getBoundingClientRect().bottom : firstBot(sib);
+          if (fb > cutY + 1) cutY = Math.min(cutY, hr.top - 1);
+        }
+      });
+    }
+    panelSlot.style.setProperty('--panel-foot', Math.max(24, Math.floor(slotIn - cutY)) + 'px');
     updatePanelScroll();
   }
   panel.addEventListener('scroll', updatePanelScroll, { passive: true });
-  $('panel-more').addEventListener('click', () => panel.scrollBy({ top: Math.round(panel.clientHeight * 0.55), behavior: 'smooth' }));
 
   const homeIndexHtml = '<div class="home-index"><span class="eyebrow">Formulations</span>' +
     CATS.map(c => {
@@ -1056,168 +940,83 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const home = () => '<div class="home-intro"><span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it; press Escape to clear.</p><p class="muted">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</p></div>' + homeIndexHtml;
 
   let activeSel = null, returnEl = null, returnHomeId = null;
-  function visibleBottom() {
-    if (panel.classList.contains('sheet-open') && window.innerWidth <= 720) {
-      const pr = panel.getBoundingClientRect();
-      return pr.height > 0 ? pr.top : window.innerHeight * 0.62;
-    }
-    return window.innerHeight;
-  }
+  const visibleBottom = () => panel.classList.contains('sheet-open') && window.innerWidth <= 720 ? ((panel.getBoundingClientRect().height || 0) > 0 ? panel.getBoundingClientRect().top : window.innerHeight * .62) : window.innerHeight;
   function ensureInView(elm) {
-    if (!elm || !elm.isConnected) return;
-    if (panel.classList.contains('sheet-open') && panel.contains(elm)) return;
-    const r = elm.getBoundingClientRect(), topBar = 58, botBound = visibleBottom();
-    if (r.top < topBar || r.bottom > botBound) {
-      const bandH = Math.max(80, botBound - topBar);
-      const y = window.scrollY + r.top - (topBar + Math.max(8, (bandH - r.height) / 2));
-      window.scrollTo(0, Math.max(0, y));
-    }
+    if (!elm || !elm.isConnected || (panel.classList.contains('sheet-open') && panel.contains(elm))) return;
+    const r = elm.getBoundingClientRect(), topBar = 58, bot = visibleBottom();
+    if (r.top < topBar || r.bottom > bot) window.scrollTo(0, Math.max(0, window.scrollY + r.top - (topBar + Math.max(8, (Math.max(80, bot - topBar) - r.height) / 2))));
   }
-  // Fit the SVG inside its stage above the mobile sheet at scrollY = 0 without clipping horizontal labels
   function frameSheetSelection(t, id) {
     if (window.innerWidth > 720) return;
-    const svgR = svg.getBoundingClientRect();
-    if (!svgR.width || !svgR.height) return;
-    const pr = panel.getBoundingClientRect();
-    const sheetH = pr.height > 0 ? pr.height : window.innerHeight * 0.38;
-    const svgTop0 = svgR.top + window.scrollY;
-    const visCssH = Math.max(160, (window.innerHeight - sheetH) - svgTop0 - 8);
-    const visFrac = Math.max(0.32, Math.min(0.96, visCssH / svgR.height));
-
-    const addNodeBox = (box, nid) => {
-      const m = nMeta[nid];
-      box.x0 = Math.min(box.x0, m.x - m.w / 2); box.y0 = Math.min(box.y0, m.y - m.h / 2);
-      box.x1 = Math.max(box.x1, m.x + m.w / 2); box.y1 = Math.max(box.y1, m.y + m.h / 2);
-    };
-    const addEdgeBox = (box, eid) => {
-      const p = eEl[eid].p, L = p.getTotalLength();
-      for (let s = 0; s <= 32; s++) {
-        const pt = p.getPointAtLength((L * s) / 32);
-        box.x0 = Math.min(box.x0, pt.x); box.y0 = Math.min(box.y0, pt.y);
-        box.x1 = Math.max(box.x1, pt.x); box.y1 = Math.max(box.y1, pt.y);
-      }
-    };
-
+    const svgR = svg.getBoundingClientRect(); if (!svgR.width || !svgR.height) return;
+    const pr = panel.getBoundingClientRect(), sheetH = pr.height > 0 ? pr.height : window.innerHeight * .38;
+    const visFrac = Math.max(.32, Math.min(.96, Math.max(160, (window.innerHeight - sheetH) - (svgR.top + window.scrollY) - 8) / svgR.height));
+    const addN = (b, nid) => { const m = nMeta[nid]; b.x0 = Math.min(b.x0, m.x - m.w / 2); b.y0 = Math.min(b.y0, m.y - m.h / 2); b.x1 = Math.max(b.x1, m.x + m.w / 2); b.y1 = Math.max(b.y1, m.y + m.h / 2); };
+    const addE = (b, eid) => { const p = eEl[eid].p, L = p.getTotalLength(); for (let s = 0; s <= 32; s++) { const pt = p.getPointAtLength((L * s) / 32); b.x0 = Math.min(b.x0, pt.x); b.y0 = Math.min(b.y0, pt.y); b.x1 = Math.max(b.x1, pt.x); b.y1 = Math.max(b.y1, pt.y); } };
     const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-    if (t === 'e') {
-      const e = eEl[id].e;
-      addNodeBox(box, e.from); addNodeBox(box, e.to); addEdgeBox(box, id);
-    } else {
-      const nbBox = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-      addNodeBox(nbBox, id);
-      EDGES.filter(e => e.from === id || e.to === id).forEach(e => {
-        addNodeBox(nbBox, e.from); addNodeBox(nbBox, e.to); addEdgeBox(nbBox, e.id);
-      });
-      const nbW = nbBox.x1 - nbBox.x0, nbH = nbBox.y1 - nbBox.y0;
-      if (nbH <= baseVB.h * visFrac * 1.15 && nbW <= baseVB.w * 1.08) Object.assign(box, nbBox);
-      else { addNodeBox(box, id); box.x0 -= 60; box.x1 += 60; box.y0 -= 45; box.y1 += 45; }
+    if (t === 'e') { const e = eEl[id].e; addN(box, e.from); addN(box, e.to); addE(box, id); }
+    else {
+      const nb = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }; addN(nb, id);
+      EDGES.filter(e => e.from === id || e.to === id).forEach(e => { addN(nb, e.from); addN(nb, e.to); addE(nb, e.id); });
+      if (nb.y1 - nb.y0 <= baseVB.h * visFrac * 1.15 && nb.x1 - nb.x0 <= baseVB.w * 1.08) Object.assign(box, nb);
+      else { addN(box, id); box.x0 -= 60; box.x1 += 60; box.y0 -= 45; box.y1 += 45; }
     }
-    const bw = Math.max(80, box.x1 - box.x0), bh = Math.max(60, box.y1 - box.y0);
-    const needScale = Math.max((bw + 36) / baseVB.w, (bh + 44) / (baseVB.h * visFrac));
-    const fitScale = Math.max(1.0, Math.min(1.42, needScale));
-    const vw = baseVB.w * fitScale, vh = baseVB.h * fitScale, visH = vh * visFrac;
-    const vx = baseVB.x - (vw - baseVB.w) / 2;
+    const fit = Math.max(1, Math.min(1.42, Math.max((Math.max(80, box.x1 - box.x0) + 36) / baseVB.w, (Math.max(60, box.y1 - box.y0) + 44) / (baseVB.h * visFrac))));
+    const vw = baseVB.w * fit, vh = baseVB.h * fit, visH = vh * visFrac, vx = baseVB.x - (vw - baseVB.w) / 2;
     let vy = baseVB.y;
     if (box.y0 < baseVB.y + 10 || box.y1 > baseVB.y + visH - 18) {
-      const cy = (box.y0 + box.y1) / 2;
-      vy = Math.max(baseVB.y, Math.min(box.y0 - 18, cy - visH / 2));
+      vy = Math.max(baseVB.y, Math.min(box.y0 - 18, (box.y0 + box.y1) / 2 - visH / 2));
       if (box.y1 > vy + visH - 16) vy = Math.max(baseVB.y, box.y1 - visH + 18);
     }
-    sheetVB = { x: vx, y: vy, w: vw, h: vh };
-    applyVB();
+    sheetVB = { x: vx, y: vy, w: vw, h: vh }; applyVB();
   }
-
   function select(t, id, moveFocus, triggerEl, homeIdxId) {
     Object.values(nEl).forEach(g => g.classList.remove('sel', 'on'));
     Object.values(eEl).forEach(o => { o.g.classList.remove('on'); o.p.classList.remove('sel'); });
-    svg.classList.toggle('dim', !!t);
-    mainGrid.classList.toggle('is-home', !t);
-    workspace.classList.toggle('has-sel', !!t);
-    panel.classList.toggle('sheet-open', !!t);
+    svg.classList.toggle('dim', !!t); mainGrid.classList.toggle('is-home', !t); workspace.classList.toggle('has-sel', !!t); panel.classList.toggle('sheet-open', !!t);
     if (!t) {
-      const prev = returnEl, prevHome = returnHomeId;
-      activeSel = null; returnEl = null; returnHomeId = null;
+      const prev = returnEl, prevHome = returnHomeId; activeSel = returnEl = returnHomeId = null;
       if (savedFiltersOpen !== null) { fbox.open = savedFiltersOpen; savedFiltersOpen = null; }
-      if (sheetVB) {
-        sheetVB = null;
-        if (savedView) { zoom = savedView.zoom; panX = savedView.panX; panY = savedView.panY; savedView = null; }
-        drawGrid(baseVB);
-        applyVB();
-      }
-      panel.innerHTML = home();
-      panel.scrollTop = 0;
-      requestAnimationFrame(alignPanelFold);
-      if (moveFocus) {
-        const target = prevHome ? panel.querySelector('.home-index button[data-node="' + prevHome + '"]') : (prev && prev.isConnected ? prev : null);
-        if (target) { target.focus(); ensureInView(target); }
-      }
+      if (sheetVB) { sheetVB = null; if (savedView) { zoom = savedView.zoom; panX = savedView.panX; panY = savedView.panY; savedView = null; } drawGrid(baseVB); applyVB(); }
+      panel.innerHTML = home(); panel.scrollTop = 0; requestAnimationFrame(alignPanelFold);
+      if (moveFocus) { const target = prevHome ? panel.querySelector('.home-index button[data-node="' + prevHome + '"]') : (prev && prev.isConnected ? prev : null); if (target) { target.focus(); ensureInView(target); } }
       return;
     }
-    if (!activeSel && window.innerWidth <= 720) {
-      savedView = { zoom, panX, panY };
-      savedFiltersOpen = fbox.open;
-      fbox.open = false;
-    }
-    activeSel = { t, id };
-    returnEl = triggerEl || (t === 'n' ? nEl[id] : eEl[id].h);
-    returnHomeId = homeIdxId || null;
+    if (!activeSel && window.innerWidth <= 720) { savedView = { zoom, panX, panY }; savedFiltersOpen = fbox.open; fbox.open = false; }
+    activeSel = { t, id }; returnEl = triggerEl || (t === 'n' ? nEl[id] : eEl[id].h); returnHomeId = homeIdxId || null;
     const mark = e => { eEl[e.id].g.classList.add('on'); nEl[e.from].classList.add('on'); nEl[e.to].classList.add('on'); };
     if (t === 'n') { nEl[id].classList.add('sel', 'on'); EDGES.filter(e => e.from === id || e.to === id).forEach(mark); panel.innerHTML = nodePanel(NODE[id]); }
     else { mark(eEl[id].e); eEl[id].p.classList.add('sel'); panel.innerHTML = edgePanel(eEl[id].e); }
     panel.scrollTop = 0;
-    if (window.innerWidth <= 720) {
-      window.scrollTo(0, 0);
-      frameSheetSelection(t, id);
-    }
+    if (window.innerWidth <= 720) { window.scrollTo(0, 0); frameSheetSelection(t, id); }
     requestAnimationFrame(alignPanelFold);
     if (moveFocus) { const h2 = panel.querySelector('h2'); if (h2) { h2.focus({ preventScroll: window.innerWidth <= 720 }); ensureInView(h2); } }
   }
-
   document.addEventListener('click', ev => {
     if (ev.target.closest('#close-panel')) { select(null, null, true); return; }
     const b = ev.target.closest('[data-edge],[data-node]'); if (!b) return;
-    const t = b.dataset.edge ? 'e' : 'n', id = b.dataset.edge || b.dataset.node;
-    const fromTable = !!b.closest('table');
-    const fromHomeIdx = !!b.closest('.home-index');
-    select(t, id, ev.detail === 0 || fromTable || fromHomeIdx, fromTable ? b : (t === 'n' ? nEl[id] : eEl[id].h), fromHomeIdx ? id : null);
-    if (fromTable && !panel.classList.contains('sheet-open')) { panel.scrollIntoView({ block: 'nearest' }); ensureInView(panel.querySelector('h2') || panel); }
+    const t = b.dataset.edge ? 'e' : 'n', id = b.dataset.edge || b.dataset.node, fromT = !!b.closest('table'), fromH = !!b.closest('.home-index');
+    select(t, id, ev.detail === 0 || fromT || fromH, fromT ? b : (t === 'n' ? nEl[id] : eEl[id].h), fromH ? id : null);
+    if (fromT && !panel.classList.contains('sheet-open')) { panel.scrollIntoView({ block: 'nearest' }); ensureInView(panel.querySelector('h2') || panel); }
   });
-  svg.addEventListener('click', ev => {
-    if (justDragged) return;
-    if (ev.target === svg || ev.target.tagName === 'line') select();
-  });
-  document.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape' && activeSel) select(null, null, true);
-  });
+  svg.addEventListener('click', ev => { if (!justDragged && (ev.target === svg || ev.target.tagName === 'line')) select(); });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && activeSel) select(null, null, true); });
 
-  // Controls, counts, legends
-  const chkPath = '<path d="M1.8 5.2L4 7.4L8.3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
-  const chkSvg = '<span class="chk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10">' + chkPath + '</svg></span>';
+  const chkSvg = '<span class="chk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.8 5.2L4 7.4L8.3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const ringSvg = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="3" fill="none" stroke="var(--vary)" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>';
   $('counts').innerHTML = '<span class="tok">' + NODES.length + ' formulations, ' + EDGES.length + ' relations:</span> ' + KINDS.map((k, ki) => '<span class="tok">' + EDGES.filter(e => e.kind === k.id).length + ' ' + esc(k.id) + (ki < KINDS.length - 1 ? ',' : '.') + '</span>').join(' ');
-  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k =>
-    '<button type="button" class="chip" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '" title="' + esc(k.id + ' — ' + k.label) + '">' + chkSvg +
-    lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span></button>'
-  ).join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
+  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k => '<button type="button" class="chip" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '" title="' + esc(k.id + ' — ' + k.label) + '">' + chkSvg + lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span></button>').join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
   $('kindstrip').innerHTML = KINDS.map(k => '<li><span class="kind-strip-code">' + esc(k.id) + '</span><span>' + esc(k.label) + '</span></li>').join('');
-
   const updateFilterState = () => {
-    const onCount = KINDS.filter(k => {
-      const btn = document.querySelector('#kinds button[data-k="' + k.id + '"]');
-      return btn && btn.getAttribute('aria-pressed') === 'true';
-    }).length;
-    const markOn = $('mark') && $('mark').getAttribute('aria-pressed') === 'true';
-    $('fstate').textContent = onCount + ' of ' + KINDS.length + ' on' + (markOn ? ' · Mark on' : '');
+    const on = document.querySelectorAll('#kinds button[data-k][aria-pressed="true"]').length;
+    $('fstate').textContent = on + ' of ' + KINDS.length + ' on' + ($('mark')?.getAttribute('aria-pressed') === 'true' ? ' · Mark on' : '');
   };
   updateFilterState();
-
-  $('kindlist').innerHTML = kindKeyHtml(true);
+  $('kindlist').innerHTML = kindKeyHtml();
   $('cats').innerHTML = '<span class="eyebrow">Categories</span>' + CATS.map(c => '<span class="cat-item">' + swatchHtml(c.id) + esc(c.label) + '</span>').join('');
-
   $('kinds').addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    const v = b.getAttribute('aria-pressed') !== 'true';
-    b.setAttribute('aria-pressed', String(v));
+    const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v));
     if (b.id === 'mark') { svg.classList.toggle('showvar', v); updateFilterState(); return; }
     const k = b.dataset.k;
     Object.values(eEl).forEach(o => { if (o.e.kind === k) o.g.style.display = v ? '' : 'none'; });
@@ -1229,25 +1028,10 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   $('edges').innerHTML = EDGES.map(e => '<tr data-k="' + esc(e.kind) + '"><td class="id">' + ebChip(e.id) + '</td><td>' + esc(e.from) + (e.reading ? ' (' + esc(e.reading) + ')' : '') + ' – ' + esc(e.to) + '</td><td>' + badge(e.kind) + '</td><td class="wide">' + esc(e.class) + '</td><td class="wide">' + esc(e.statement) + '</td><td class="wide">' + esc(e.status || '—') + '</td><td>' + e.sources.map(s => esc(s.key + ' ' + s.place)).join('; ') + '</td></tr>').join('');
   $('srcs').innerHTML = SOURCES.map(s => '<li>' + cite(s) + '</li>').join('');
 
-  // Active nav highlighting; dismiss mobile bottom sheet when navigating away from Map
-  const navLinks = [...document.querySelectorAll('.nav a')];
-  const setNav = id => navLinks.forEach(l => {
-    if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'location');
-    else l.removeAttribute('aria-current');
-  });
-  const navIds = ['map-section', 'about', 'tables', 'sources'];
-  navLinks.forEach(l => l.addEventListener('click', () => {
-    const target = l.getAttribute('href').slice(1);
-    if (target !== 'map-section' && activeSel && window.innerWidth <= 720) select();
-    setNav(target);
-  }));
-  const updateNavOnScroll = () => {
-    const y = window.scrollY + 120;
-    let cur = navIds[0];
-    for (const id of navIds) { const s = $(id); if (s && s.offsetTop <= y) cur = id; }
-    setNav(cur);
-  };
-  window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+  const navLinks = [...document.querySelectorAll('.nav a')], navIds = ['map-section', 'about', 'tables', 'sources'];
+  const setNav = id => navLinks.forEach(l => l.getAttribute('href') === '#' + id ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current'));
+  navLinks.forEach(l => l.addEventListener('click', () => { const t = l.getAttribute('href').slice(1); if (t !== 'map-section' && activeSel && window.innerWidth <= 720) select(); setNav(t); }));
+  window.addEventListener('scroll', () => { const y = window.scrollY + 120; let cur = navIds[0]; for (const id of navIds) { const s = $(id); if (s && s.offsetTop <= y) cur = id; } setNav(cur); }, { passive: true });
   select();
 }
 </script>
