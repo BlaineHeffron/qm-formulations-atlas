@@ -332,7 +332,7 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .sheet-handle:focus-visible { outline-offset:-3px }
 }
 @media (prefers-reduced-motion:reduce) {
-  .chev, .eg, .nav a, .chip, .zbtn, .panel-close, .rel-row-btn, .idx-btn, .link-chip, .id-chip, .tbl-node-btn, .panel-fade, .panel { transition:none }
+  .chev, .eg, .nav a, .chip, .zbtn, .panel-close, .rel-row-btn, .idx-btn, .link-chip, .id-chip, .tbl-node-btn, .panel-fade, .panel, .panel.sheet-open { transition:none }
 }
 </style>
 </head>
@@ -846,7 +846,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       order.forEach(o => gE.appendChild(o.g));
     }
     // portrait keeps a 64px band under the boxes for the zoom control, sized from the rendered scale
-    const vbW = (ex1 - ex0) + pad * 2, band = isPortrait ? 64 * vbW / (stage.clientWidth || vbW) - pad : 0;
+    const vbW = (ex1 - ex0) + pad * 2, band = isPortrait ? 64 * vbW / layoutW - pad : 0;
     baseVB = { x: ex0 - pad, y: ey0 - pad, w: vbW, h: (ey1 - ey0) + pad * 2 + band };
     drawGrid(baseVB); sheetVB = null; savedView = null; zoom = 1; panX = 0; panY = 0; applyVB();
   }
