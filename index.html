@@ -116,21 +116,26 @@ p { margin:0 }
 .main { display:grid; grid-template-columns:minmax(0,1fr) 384px; gap:16px; align-items:stretch }
 @media (min-width:1380px) { .main { grid-template-columns:minmax(0,1fr) 404px } }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); min-width:0; box-shadow:var(--card-shadow) }
-.map-card { overflow:hidden; display:flex; flex-direction:column }
-.map-stage { flex:1; overflow:clip; position:relative; background:var(--surface); touch-action:pan-y; display:flex; align-items:center; justify-content:center }
+.map-card { overflow:hidden; display:flex; flex-direction:column; position:relative }
+.map-stage { flex:1; overflow:clip; background:var(--surface); touch-action:pan-y; display:flex; align-items:center; justify-content:center }
 .map-stage.zoomed { cursor:grab; touch-action:none }
 .map-stage.dragging { cursor:grabbing }
 #map { display:block; width:100%; height:auto }
 @media (min-width:1021px) { #map { max-height:clamp(460px, calc(100vh - 288px), 740px) } }
-.map-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:8px 12px; min-height:44px; border-top:1px solid var(--line); background:var(--surface-2) }
+.map-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:8px 150px 8px 12px; min-height:48px; border-top:1px solid var(--line); background:var(--surface-2) }
 .cats-key { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:.81rem; color:var(--ink) }
 .eyebrow { font:600 .74rem/1.3 var(--mono); letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
 .cat-item { display:inline-flex; align-items:center; gap:5px; white-space:nowrap }
 .cat-swatch { width:18px; height:14px; border-radius:var(--r-sm); border:1.5px solid var(--cacc, var(--ctrl-line)); background:var(--cfill, var(--surface)); display:inline-flex; align-items:center; justify-content:center; flex:0 0 18px; color:var(--cacc, var(--ink)) }
 .cat-swatch svg { width:9px; height:9px; display:block }
+@media (min-width:1240px) and (max-width:1379px) {
+  .map-bar { padding-right:144px; column-gap:8px }
+  .cats-key { gap:5px 7px; font-size:.78rem }
+  .cat-swatch { width:16px; flex:0 0 16px }
+}
 
-.zoom-ctrls { position:absolute; left:12px; bottom:12px; z-index:2; display:flex; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); overflow:hidden; background:var(--surface); box-shadow:var(--card-shadow) }
-.zbtn { min-width:40px; min-height:40px; padding:0 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s }
+.zoom-ctrls { position:absolute; right:12px; bottom:5px; z-index:2; display:flex; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); overflow:hidden; background:var(--surface); box-shadow:var(--card-shadow) }
+.zbtn { min-width:40px; min-height:36px; padding:0 10px; border:0; border-right:1px solid var(--line); background:transparent; color:var(--ink); font:600 .84rem var(--body); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .12s }
 .zbtn:last-child { border-right:0 }
 .zbtn:hover { background:var(--surface-2) }
 .zbtn:focus-visible { outline-offset:-2px }
@@ -186,7 +191,7 @@ p { margin:0 }
   .panel { position:absolute; inset:0; border:0; border-radius:0; box-shadow:none; overflow-y:auto; padding:13px 17px max(12px, var(--panel-foot, 0px)); scrollbar-width:thin; scrollbar-color:var(--thumb) var(--track); scroll-padding-top:24px; scroll-padding-bottom:calc(var(--panel-foot, 0px) + 8px) }
   .panel-fade { display:block; position:absolute; left:0; right:10px; pointer-events:none; opacity:0; transition:opacity .15s; z-index:4 }
   .panel-fade-top { top:0; height:22px; background:linear-gradient(to bottom, var(--surface) 14%, transparent) }
-  .panel-foot { display:flex; position:absolute; left:0; right:10px; bottom:0; height:var(--panel-foot, 0px); background:linear-gradient(to bottom, color-mix(in srgb, var(--surface) 35%, transparent), var(--surface) 62%); align-items:flex-end; justify-content:center; padding-bottom:6px; z-index:4; pointer-events:none }
+  .panel-foot { display:flex; position:absolute; left:0; right:10px; bottom:0; height:var(--panel-foot, 0px); background:linear-gradient(to bottom, color-mix(in srgb, var(--surface) 30%, transparent), var(--surface) calc(100% - 30px)); align-items:flex-end; justify-content:center; padding-bottom:3px; z-index:4; pointer-events:none }
   .panel-foot .scroll-more { pointer-events:auto }
   .panel-slot:not(.can-down) .panel-foot { display:none }
   .scroll-more { border:0; background:transparent; color:var(--muted); font:500 .8rem/1 var(--body); display:inline-flex; align-items:center; gap:5px; padding:4px 10px; min-height:26px; border-radius:var(--r-ctrl); cursor:pointer }
@@ -215,16 +220,16 @@ ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 
 /* Relation rows: primary full-row button + secondary node chip */
 .rel-list { list-style:none; padding:0; margin:0; display:grid; gap:5px }
-.rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:6px }
-.rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:6px 8px 6px 10px; min-height:38px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.4rem 4.15rem minmax(0,1fr) 14px; align-items:center; gap:7px; transition:border-color .12s, background .12s }
-.rel-row-btn .chev { transform:rotate(-90deg); color:var(--muted) }
+.rel-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:2px }
+.rel-row-btn { width:100%; background:var(--surface); border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); padding:6px 6px 6px 9px; min-height:36px; cursor:pointer; color:var(--ink); text-align:left; display:grid; grid-template-columns:2.3rem 3.9rem minmax(0,1fr) 12px; align-items:center; gap:2px 6px; transition:border-color .12s, background .12s }
+.rel-row-btn .chev { width:12px; height:12px; flex-basis:12px; transform:rotate(-90deg); color:var(--muted) }
 .rel-row-btn:hover .chev { color:var(--focus) }
 .rel-row-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .rel-row-btn .badge { justify-self:start }
 .rel-id { font:600 .77rem/1.2 var(--mono); color:var(--muted); white-space:nowrap }
-.rel-name { font-size:.86rem; font-weight:500; color:var(--ink); overflow-wrap:break-word; display:grid; gap:1px }
-.rel-class { font-size:.78rem; font-weight:400; line-height:1.3; color:var(--muted); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
-.link-chip.rel-node-chip { min-height:38px; min-width:3rem; padding:3px 6px; font-size:.75rem; border-color:transparent; background:transparent; text-decoration:underline dotted; text-underline-offset:3px }
+.rel-name { font-size:.86rem; font-weight:500; color:var(--ink); overflow-wrap:break-word }
+.rel-class { grid-column:2 / 4; font-size:.78rem; line-height:1.3; color:var(--muted); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+.link-chip.rel-node-chip { min-height:36px; min-width:2.4rem; padding:3px 4px; font-size:.75rem; border-color:transparent; background:transparent; text-decoration:underline dotted; text-underline-offset:3px }
 
 .kind-key { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:.89rem; line-height:1.4 }
 .kind-key li { display:grid; grid-template-columns:6.1rem minmax(0,1fr); align-items:center; gap:8px }
@@ -235,8 +240,8 @@ ul { margin:0; padding-left:1.25em; display:grid; gap:5px }
 .home-index { border-top:1px solid var(--line); padding-top:10px; display:grid; gap:8px }
 .idx-group { display:grid; gap:4px }
 .idx-cat { display:flex; align-items:center; gap:6px; font:600 .77rem/1.3 var(--body); color:var(--muted) }
-.idx-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 6px }
-.idx-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:5px 8px; min-height:36px; cursor:pointer; display:grid; gap:1px; align-content:center; text-align:left; color:var(--ink); transition:border-color .12s, background .12s }
+.idx-list { list-style:none; padding:0; margin:0; display:grid; gap:4px }
+.idx-btn { width:100%; background:var(--surface-2); border:1px solid transparent; border-radius:var(--r-ctrl); padding:5px 10px; min-height:34px; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; text-align:left; color:var(--ink); transition:border-color .12s, background .12s }
 .idx-btn:hover { background:var(--focus-soft); border-color:var(--focus) }
 .idx-name { font-size:.82rem; font-weight:500; line-height:1.22; color:var(--ink) }
 .idx-id { font:600 .72rem/1.15 var(--mono); color:var(--muted) }
@@ -302,17 +307,19 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .filter-row { grid-template-columns:repeat(2, minmax(0,1fr)) }
   .chip { min-height:44px; padding:8px 10px; width:100%; justify-content:flex-start }
   .zbtn { min-width:44px; min-height:44px; font-size:.88rem }
-  .zoom-ctrls { left:8px; bottom:8px }
+  .map-stage.portrait { position:relative }
+  .map-stage.portrait .zoom-ctrls { right:auto; left:8px; bottom:8px }
+  .map-stage.portrait + .map-bar { padding-right:10px }
   .panel-close { min-height:44px; min-width:44px; padding:8px 12px }
-  .map-bar { padding:8px 10px; gap:8px }
+  .map-bar { padding:8px 160px 8px 10px; gap:8px; min-height:57px }
   .cats-key { gap:6px 10px; font-size:.79rem; width:100% }
   .cats-key .eyebrow { flex:1 0 100%; margin-bottom:-1px }
   .panel { padding:14px 15px 16px; gap:12px }
-  .rel-row-btn { min-height:44px; padding:8px 8px 8px 9px; grid-template-columns:2.4rem 4.1rem minmax(0,1fr) 14px; gap:6px }
+  .rel-row-btn { min-height:44px; padding:8px 8px 8px 9px }
   .link-chip.rel-node-chip, .link-chip { min-height:44px; min-width:44px; padding:6px 9px }
   .panel-head h2 .link-chip { min-height:40px; min-width:44px; padding:5px 10px }
-  .idx-list { grid-template-columns:minmax(0,1fr); gap:5px }
-  .idx-btn { min-height:44px; padding:8px 10px; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px }
+  .idx-list { gap:5px }
+  .idx-btn { min-height:44px; padding:8px 10px }
   .idx-name { font-size:.89rem }
   .idx-id { font-size:.78rem }
   .tbl-node-btn { min-height:44px; padding:6px 8px }
@@ -619,8 +626,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       const px = pts[s * 2], py = pts[s * 2 + 1], frac = (s + 1) / (count + 1);
       for (let i = 0; i < NODES.length; i++) {
         const oid = NODES[i].id, isEnd = oid === skipA || oid === skipB;
-        if (isEnd && (frac < 0.1 || frac > 0.9)) continue;
-        const m = nMeta[oid], ep = isEnd ? -1 : pad, rx = m.w / 2 + ep - Math.abs(px - m.x), ry = m.h / 2 + ep - Math.abs(py - m.y);
+        const m = nMeta[oid], ep = isEnd ? -4 : pad, rx = m.w / 2 + ep - Math.abs(px - m.x), ry = m.h / 2 + ep - Math.abs(py - m.y);
         if (rx > 0 && ry > 0) pen += 400000 + Math.min(rx, ry) * 4000;
       }
       if (px < bounds.x0 || px > bounds.x1 || py < bounds.y0 || py > bounds.y1) pen += isPortrait ? 900 : 220;
@@ -680,7 +686,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
 
   function renderLayout() {
     isPortrait = (stage.clientWidth || window.innerWidth) < 540;
-    svg.classList.toggle('portrait', isPortrait);
+    svg.classList.toggle('portrait', isPortrait); stage.classList.toggle('portrait', isPortrait);
     svg.removeAttribute('viewBox');
     const barW = 4.5, markScale = isPortrait ? 0.96 : 0.92, padX = 24, minW = isPortrait ? 98 : 114;
     const stdH1 = isPortrait ? 70 : 54, stdH2 = 86, hubH = isPortrait ? 90 : 62, tx = (barW / 2).toFixed(1);
@@ -743,7 +749,6 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       });
     }
 
-
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     const hitMinH = isPortrait ? 80 : stdH1;
     const setRect = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
@@ -762,7 +767,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     });
 
     const pad = 16, bounds = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
-    const aim = {}, spread = isPortrait ? 30 : 26, obsPad = isPortrait ? 13 : 13, laneSep = isPortrait ? 18 : 14;
+    const aim = {}, spread = isPortrait ? 30 : 26, obsPad = 13, laneSep = isPortrait ? 18 : 14;
     const bends = [0, 10, -10, 20, -20, 32, -32, 46, -46, 62, -62, 80, -80, 100, -100, 124, -124, 152, -152, 184, -184, 220, -220, 260, -260, 305, -305];
     const cubOff = [0, 26, -26, 54, -54, 84, -84, 118, -118, 156, -156, 200, -200, 245, -245];
     let ex0, ey0, ex1, ey1, ports, routed, hits = 0;
@@ -774,60 +779,60 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
 
     // second pass only if a curve still crosses a box: its ports then face its first route
     for (let pass = 0; pass < 2 && (pass === 0 || hits); pass++) {
-    ports = buildPorts(EDGES, aim); routed = []; hits = 0; ex0 = x0; ey0 = y0; ex1 = x1; ey1 = y1;
-    pairOrder.forEach(list => {
-      const e0 = list[0], ps0 = ports[e0.id + ':from'], pe0 = ports[e0.id + ':to'];
-      const dx = pe0.x - ps0.x, dy = pe0.y - ps0.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
-      const baseSpread = list.length >= 4 ? (isPortrait ? 18 : 22) : spread;
-      const pairSpread = Math.min(baseSpread, Math.max(12, len * 0.48)), minSibSep = Math.min(list.length >= 4 ? 12 : (isPortrait ? 16 : 14), pairSpread * 0.8), sibR = list.length >= 4 ? 9 : 14;
-      const maxDirectBend = list.length === 1 && len < 160 ? 22 : Math.max(isPortrait ? Math.min(85, len * 0.72) : 64, len * (isPortrait ? 0.68 : 0.72));
-      let bestBend = 0, bestScore = Infinity;
-      for (const cand of bends) {
-        if (Math.abs(cand) > maxDirectBend && bestScore < 12000) continue;
-        let score = Math.abs(cand) * 2.2;
-        for (let k = 0; k < list.length; k++) {
-          const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, tb = cand + (k - (list.length - 1) / 2) * pairSpread;
-          score += samplePenalty(curvePts(ps.x, ps.y, mx + nx * tb, my + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
-        }
-        if (score < bestScore) { bestScore = score; bestBend = cand; if (score < 14) break; }
-      }
-      const usedBends = [], usedCub = [], sibRouted = [];
-      const deltas = list.length > 1 ? [0, 8, -8, 16, -16] : [0, 12, -12, 24, -24, 38, -38, 54, -54];
-      list.forEach((e, idx) => {
-        const o = eEl[e.id], ps = ports[e.id + ':from'], pe = ports[e.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, baseForEdge = bestBend + (idx - (list.length - 1) / 2) * pairSpread;
-        let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null, bestCub = null;
-        const tryQuad = (tb, driftCost, wide) => {
-          if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (!wide && Math.abs(tb) > maxDirectBend + (list.length === 1 && len < 160 ? 6 : 24))) return;
-          // an exactly straight axis-aligned line would have an empty bounding box; bow it slightly
-          const bow = Math.abs(tb) < 3 && (Math.abs(pe.x - ps.x) < 1 || Math.abs(pe.y - ps.y) < 1) ? 4 : 0, tcx = mx + nx * (tb + bow), tcy = my + ny * (tb + bow), pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 64, false);
-          const sc = driftCost + Math.abs(tb) * (isPortrait ? 1.4 : 0.9) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
-          if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { aim: [tcx, tcy, tcx, tcy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
-        };
-        for (const delta of deltas) { tryQuad(baseForEdge + delta, Math.abs(delta) * 2.2, false); if (edgeScore < 12) break; }
-        if (edgeScore >= 12000) for (const cand of bends) tryQuad(cand, Math.abs(cand - baseForEdge) * 1.1 + Math.abs(cand) * 0.35, true);
-        if (edgeScore >= 12000) {
-          const pAx = ps.x + (pe.x - ps.x) * 0.33, pAy = ps.y + (pe.y - ps.y) * 0.33, pBx = ps.x + (pe.x - ps.x) * 0.67, pBy = ps.y + (pe.y - ps.y) * 0.67;
-          for (const oA of cubOff) for (const oB of cubOff) {
-            if (usedCub.some(uc => Math.hypot(uc[0] - oA, uc[1] - oB) < 44)) continue;
-            const cAx = pAx + nx * oA, cAy = pAy + ny * oA, cBx = pBx + nx * oB, cBy = pBy + ny * oB;
-            const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 56, true);
-            const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
-            if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { aim: [cAx, cAy, cBx, cBy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
+      ports = buildPorts(EDGES, aim); routed = []; hits = 0; ex0 = x0; ey0 = y0; ex1 = x1; ey1 = y1;
+      pairOrder.forEach(list => {
+        const e0 = list[0], ps0 = ports[e0.id + ':from'], pe0 = ports[e0.id + ':to'];
+        const dx = pe0.x - ps0.x, dy = pe0.y - ps0.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+        const baseSpread = list.length >= 4 ? (isPortrait ? 18 : 22) : spread;
+        const pairSpread = Math.min(baseSpread, Math.max(12, len * 0.48)), minSibSep = Math.min(list.length >= 4 ? 12 : (isPortrait ? 16 : 14), pairSpread * 0.8), sibR = list.length >= 4 ? 9 : 14;
+        const maxDirectBend = list.length === 1 && len < 160 ? 22 : Math.max(isPortrait ? Math.min(85, len * 0.72) : 64, len * (isPortrait ? 0.68 : 0.72));
+        let bestBend = 0, bestScore = Infinity;
+        for (const cand of bends) {
+          if (Math.abs(cand) > maxDirectBend && bestScore < 12000) continue;
+          let score = Math.abs(cand) * 2.2;
+          for (let k = 0; k < list.length; k++) {
+            const ek = list[k], ps = ports[ek.id + ':from'], pe = ports[ek.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, tb = cand + (k - (list.length - 1) / 2) * pairSpread;
+            score += samplePenalty(curvePts(ps.x, ps.y, mx + nx * tb, my + ny * tb, 0, 0, pe.x, pe.y, 26, false), ek.from, ek.to, obsPad, bounds, routed, laneSep);
           }
+          if (score < bestScore) { bestScore = score; bestBend = cand; if (score < 14) break; }
         }
-        if (edgeScore >= 400000 && !pass) { hits++; aim[e.id] = bestCurve.aim; }
-        if (bestCurve.quad) usedBends.push(edgeBend);
-        else if (bestCub) usedCub.push(bestCub);
-        o.p.setAttribute('d', bestCurve.d); o.halo.setAttribute('d', bestCurve.d); if (o.core) o.core.setAttribute('d', bestCurve.d); o.h.setAttribute('d', bestCurve.d);
-        const rpts = [];
-        for (let s = 3; s < bestCurve.pts.length / 2 - 3; s += 2) rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
-        routed.push(rpts); sibRouted.push(rpts);
-        for (let q = 0; q < bestCurve.pts.length; q += 2) {
-          ex0 = Math.min(ex0, bestCurve.pts[q]); ey0 = Math.min(ey0, bestCurve.pts[q + 1]);
-          ex1 = Math.max(ex1, bestCurve.pts[q]); ey1 = Math.max(ey1, bestCurve.pts[q + 1]);
-        }
+        const usedBends = [], usedCub = [], sibRouted = [];
+        const deltas = list.length > 1 ? [0, 8, -8, 16, -16] : [0, 12, -12, 24, -24, 38, -38, 54, -54];
+        list.forEach((e, idx) => {
+          const o = eEl[e.id], ps = ports[e.id + ':from'], pe = ports[e.id + ':to'], mx = (ps.x + pe.x) / 2, my = (ps.y + pe.y) / 2, baseForEdge = bestBend + (idx - (list.length - 1) / 2) * pairSpread;
+          let edgeBend = baseForEdge, edgeScore = Infinity, bestCurve = null, bestCub = null;
+          const tryQuad = (tb, driftCost, wide) => {
+            if (usedBends.some(ub => Math.abs(ub - tb) < minSibSep) || (!wide && Math.abs(tb) > maxDirectBend + (list.length === 1 && len < 160 ? 6 : 24))) return;
+            // an exactly straight axis-aligned line would have an empty bounding box; bow it slightly
+            const bow = Math.abs(tb) < 3 && (Math.abs(pe.x - ps.x) < 1 || Math.abs(pe.y - ps.y) < 1) ? 4 : 0, tcx = mx + nx * (tb + bow), tcy = my + ny * (tb + bow), pts = curvePts(ps.x, ps.y, tcx, tcy, 0, 0, pe.x, pe.y, 36, false);
+            const sc = driftCost + Math.abs(tb) * (isPortrait ? 1.4 : 0.9) + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
+            if (sc < edgeScore) { edgeScore = sc; edgeBend = tb; bestCurve = { aim: [tcx, tcy, tcx, tcy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' Q' + tcx.toFixed(1) + ',' + tcy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: true }; }
+          };
+          for (const delta of deltas) { tryQuad(baseForEdge + delta, Math.abs(delta) * 2.2, false); if (edgeScore < 12) break; }
+          if (edgeScore >= 12000) for (const cand of bends) tryQuad(cand, Math.abs(cand - baseForEdge) * 1.1 + Math.abs(cand) * 0.35, true);
+          if (edgeScore >= 12000) {
+            const pAx = ps.x + (pe.x - ps.x) * 0.33, pAy = ps.y + (pe.y - ps.y) * 0.33, pBx = ps.x + (pe.x - ps.x) * 0.67, pBy = ps.y + (pe.y - ps.y) * 0.67;
+            for (const oA of cubOff) for (const oB of cubOff) {
+              if (usedCub.some(uc => Math.hypot(uc[0] - oA, uc[1] - oB) < 44)) continue;
+              const cAx = pAx + nx * oA, cAy = pAy + ny * oA, cBx = pBx + nx * oB, cBy = pBy + ny * oB;
+              const pts = curvePts(ps.x, ps.y, cAx, cAy, cBx, cBy, pe.x, pe.y, 32, true);
+              const sc = (Math.abs(oA) + Math.abs(oB)) * 0.8 + Math.abs(oA - oB) * 0.3 + samplePenalty(pts, e.from, e.to, obsPad, bounds, routed, laneSep, sibRouted, sibR);
+              if (sc < edgeScore) { edgeScore = sc; bestCub = [oA, oB]; bestCurve = { aim: [cAx, cAy, cBx, cBy], d: 'M' + ps.x.toFixed(1) + ',' + ps.y.toFixed(1) + ' C' + cAx.toFixed(1) + ',' + cAy.toFixed(1) + ' ' + cBx.toFixed(1) + ',' + cBy.toFixed(1) + ' ' + pe.x.toFixed(1) + ',' + pe.y.toFixed(1), pts, quad: false }; }
+            }
+          }
+          if (edgeScore >= 400000 && !pass) { hits++; aim[e.id] = bestCurve.aim; }
+          if (bestCurve.quad) usedBends.push(edgeBend);
+          else if (bestCub) usedCub.push(bestCub);
+          o.p.setAttribute('d', bestCurve.d); o.halo.setAttribute('d', bestCurve.d); if (o.core) o.core.setAttribute('d', bestCurve.d); o.h.setAttribute('d', bestCurve.d);
+          const rpts = [];
+          for (let s = 3; s < bestCurve.pts.length / 2 - 3; s += 2) rpts.push(bestCurve.pts[s * 2], bestCurve.pts[s * 2 + 1]);
+          routed.push(rpts); sibRouted.push(rpts);
+          for (let q = 0; q < bestCurve.pts.length; q += 2) {
+            ex0 = Math.min(ex0, bestCurve.pts[q]); ey0 = Math.min(ey0, bestCurve.pts[q + 1]);
+            ex1 = Math.max(ex1, bestCurve.pts[q]); ey1 = Math.max(ey1, bestCurve.pts[q + 1]);
+          }
+        });
       });
-    });
     }
 
     if (isPortrait) {
@@ -889,7 +894,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         return '<li class="rel-row"><button type="button" class="rel-row-btn" data-edge="' + esc(e.id) + '">' +
           '<span class="rel-id">' + esc(e.id) + '</span>' +
           badge(e.kind) +
-          '<span class="rel-name">' + esc(NODE[o].short) + (same(e) ? '<span class="rel-class">' + esc(e.class) + '</span>' : '') + '</span>' + chevSvg +
+          '<span class="rel-name">' + esc(NODE[o].short) + '</span>' + chevSvg + (same(e) ? '<span class="rel-class">' + esc(e.class) + '</span>' : '') +
           '</button><button type="button" class="link link-chip rel-node-chip" data-node="' + esc(o) + '" aria-label="' + esc(o + ': ' + NODE[o].name) + '" title="' + esc(NODE[o].name) + '">' + esc(o) + '</button></li>';
       }).join('') + '</ul>') +
       row('Sources', srcList(uniq(n.quotes))) + '</dl>';
@@ -927,7 +932,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
     panelSlot.style.setProperty('--panel-foot', '0px');
     if (panel.scrollHeight - panel.clientHeight <= 4) { updatePanelScroll(); return; }
     const sr = panelSlot.getBoundingClientRect(), rng = document.createRange(), slotIn = sr.bottom - 1;
-    let cutY = Math.min(slotIn, window.innerHeight) - 34;
+    let cutY = Math.min(slotIn, window.innerHeight) - 44;
     const firstBot = el => {
       const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
@@ -957,7 +962,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         }
       });
     }
-    panelSlot.style.setProperty('--panel-foot', Math.max(34, Math.floor(slotIn - cutY)) + 'px');
+    panelSlot.style.setProperty('--panel-foot', Math.max(44, Math.floor(slotIn - cutY)) + 'px');
     updatePanelScroll();
   }
   const expandSheet = on => { panel.classList.toggle('expanded', on); const hb = panel.querySelector('.sheet-handle'); if (hb) hb.setAttribute('aria-expanded', String(on)); };
