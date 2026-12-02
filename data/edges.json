@@ -931,25 +931,11 @@
   "to": "HS",
   "kind": "MAP",
   "class": "Finitely many beable values, each held by many members of the ensemble",
-  "statement": "With the first term of the source’s expansion and further simplifications, the dynamics “suffices to reproduce quantum mechanics” (SMR p8).",
+  "statement": "With the first term of the source’s expansion and further simplifications, the dynamics “suffices to reproduce quantum mechanics” (SMR p8). Time-reversal invariance fixes one exponent of the source’s rate ansatz (its eq. (16)): “this can only be solved if q” = ½; “the power r is not fixed by time reversal invariance” (SMR p7).",
   "sources": [
    {
     "key": "SMR",
-    "place": "p8"
-   }
-  ]
- },
- {
-  "id": "E57",
-  "from": "REN",
-  "to": "ALTB",
-  "kind": "MAP",
-  "class": "The source’s rate ansatz for the ensemble dynamics (its eq. (16)), under time reversal",
-  "statement": "Time-reversal invariance fixes one exponent of the rate ansatz: “this can only be solved if q” = ½ (SMR p7); “the power r is not fixed by time reversal invariance” (SMR p7).",
-  "sources": [
-   {
-    "key": "SMR",
-    "place": "p7"
+    "place": "p7, p8"
    }
   ]
  },
