@@ -804,5 +804,458 @@
    }
   ],
   "status": "Disputed in print. A published experiment is claimed to contradict the guidance-law velocity (SH). Reply: “we explain why this claim is false and the experimental findings are in perfect agreement with Bohmian mechanics.” (DLN p1) and “Bohmian mechanics predicts the same wave functions and Born distributions as standard quantum mechanics” (DLN p1)."
+ },
+ {
+  "id": "E48",
+  "from": "CA",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Deterministic automata with an ontological basis; with information loss, finite deterministic models",
+  "statement": "The automata yield only a subset of quantum theories: “the quantum theories we end up with all form a very special subset of all quantum theories” (THF p14). With information loss, equivalence classes of merging states are used as “the basis of a quantum Hilbert space” (THD p6).",
+  "sources": [
+   {
+    "key": "THF",
+    "place": "p14"
+   },
+   {
+    "key": "THD",
+    "place": "p6"
+   }
+  ]
+ },
+ {
+  "id": "E49",
+  "from": "CA",
+  "to": "ALTB",
+  "kind": "MAP",
+  "class": "Probabilities over the ontological basis; bases related by orthonormal (unitary) transformations",
+  "statement": "In the ontological basis the exponent is a choice: “Using the square in Eq. (2.2) and in our definition above, is a fairly arbitrary choice; in principle, we could have used a different power” and “different powers would not affect the physics” (THF p21). Once bases are related by unitaries: “as long as we use orthonormal transformations to go from one basis to another, Born’s rule, including the use of absolute squares to represent probabilities, is the only correct expression for these probabilities” (THF p52).",
+  "sources": [
+   {
+    "key": "THF",
+    "place": "p21, p52"
+   }
+  ]
+ },
+ {
+  "id": "E50",
+  "from": "TD",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Large-N matrix models under the source’s assumptions, with an ensemble that “does not favor any state in Hilbert space over any other” (ADL p51)",
+  "statement": "Emergent quantum mechanics as a canonical average; with a stochastic correction, “the state vector reduces to energy eigenstates with the correct Born rule probabilities” (ADL p123).",
+  "sources": [
+   {
+    "key": "ADL",
+    "place": "p51, p123"
+   }
+  ]
+ },
+ {
+  "id": "E51",
+  "from": "TD",
+  "to": "RQT",
+  "kind": "MAP",
+  "class": "Matrix models in real Hilbert space; modifications sketched in the source’s Appendix A",
+  "statement": "The source states that in “real or quaternionic Hilbert space where, as in the case of complex Hilbert space, an emergent complex quantum mechanics still results” (ADL p5), excepting results “that depend on the fact that the complex trace can have a nonzero imaginary part, or on the fact that in complex Hilbert space i acts as an anti-self-adjoint c-number” (ADL p132).",
+  "sources": [
+   {
+    "key": "ADL",
+    "place": "p5, p132"
+   }
+  ]
+ },
+ {
+  "id": "E52",
+  "from": "TD",
+  "to": "HQT",
+  "kind": "MAP",
+  "class": "Matrix models in quaternionic Hilbert space; modifications sketched in the source’s Appendix A",
+  "statement": "The source states that in “real or quaternionic Hilbert space where, as in the case of complex Hilbert space, an emergent complex quantum mechanics still results” (ADL p5), excepting results “that depend on the fact that the complex trace can have a nonzero imaginary part, or on the fact that in complex Hilbert space i acts as an anti-self-adjoint c-number” (ADL p132).",
+  "sources": [
+   {
+    "key": "ADL",
+    "place": "p5, p132"
+   }
+  ]
+ },
+ {
+  "id": "E53",
+  "from": "CSB",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "A single qubit with an arbitrary time-dependent Hamiltonian; a quantum particle in a harmonic potential",
+  "statement": "“We have presented a complete classical statistical description of two simple quantum systems” (WEB p76).",
+  "sources": [
+   {
+    "key": "WEB",
+    "place": "p76"
+   }
+  ]
+ },
+ {
+  "id": "E54",
+  "from": "EPI",
+  "to": "PS",
+  "kind": "EQ-dom",
+  "class": "Quadrature subtheories: odd-prime qudits and mechanics (Gaussian quantum mechanics), identified through the Wigner representation",
+  "statement": "“the quadrature subtheory of odd-prime qudits and the quadrature subtheory of mechanics make precisely the same predictions as the corresponding epistricted theories” (SQE p32).",
+  "sources": [
+   {
+    "key": "SQE",
+    "place": "p32"
+   }
+  ]
+ },
+ {
+  "id": "E55",
+  "from": "EPI",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "The toy theory of bits; the quadrature subtheories",
+  "statement": "The restricted theories reproduce parts of quantum theory, not all of it: “one cannot derive quantum theory from the toy theory” (SPT p3); the quadrature subtheories “are consequently devoid of any contextuality or nonlocality” (SQE p32).",
+  "sources": [
+   {
+    "key": "SPT",
+    "place": "p3"
+   },
+   {
+    "key": "SQE",
+    "place": "p32"
+   }
+  ]
+ },
+ {
+  "id": "E56",
+  "from": "REN",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Finitely many beable values, each held by many members of the ensemble",
+  "statement": "With the first term of the source’s expansion and further simplifications, the dynamics “suffices to reproduce quantum mechanics” (SMR p8).",
+  "sources": [
+   {
+    "key": "SMR",
+    "place": "p8"
+   }
+  ]
+ },
+ {
+  "id": "E57",
+  "from": "REN",
+  "to": "ALTB",
+  "kind": "MAP",
+  "class": "The source’s rate ansatz for the ensemble dynamics (its eq. (16)), under time reversal",
+  "statement": "Time-reversal invariance fixes one exponent of the rate ansatz: “this can only be solved if q” = ½ (SMR p7); “the power r is not fixed by time reversal invariance” (SMR p7).",
+  "sources": [
+   {
+    "key": "SMR",
+    "place": "p7"
+   }
+  ]
+ },
+ {
+  "id": "E58",
+  "from": "MXM",
+  "to": "NEL",
+  "kind": "MAP",
+  "class": "Bosonic matrix model with off-diagonal elements in a thermal bath; eigenvalues, to leading order in 1/N",
+  "statement": "“Nelson’s formulation plays a key role in the present work, in that we show that the stochastic formulation of quantum theory is recovered to leading order in 1/N, for the eigenvalues of the matrices in our model” (SMM p5).",
+  "sources": [
+   {
+    "key": "SMM",
+    "place": "p5"
+   }
+  ]
+ },
+ {
+  "id": "E59",
+  "from": "STR",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Boundary conformal field theory at large N, a unitary quantum theory; the duality is a conjecture",
+  "statement": "For small AdS black holes, “the CFT/AdS correspondence gives apparently a completely unitary, quantum mechanical description of their decay” (WIT p34).",
+  "sources": [
+   {
+    "key": "WIT",
+    "place": "p34"
+   }
+  ]
+ },
+ {
+  "id": "E60",
+  "from": "STR",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "Closed universe with a gauged time-reversing antiunitary symmetry of order two, a two-state clock and a system with a complex Hilbert space",
+  "statement": "Invariant states and invariant projections give the usual probabilities, “which is just the result we would have gotten by ignoring the clock and doing ordinary quantum mechanics on S” (HNU p50).",
+  "sources": [
+   {
+    "key": "HNU",
+    "place": "p50"
+   }
+  ]
+ },
+ {
+  "id": "E61",
+  "from": "LQG",
+  "to": "ALG",
+  "kind": "MAP",
+  "class": "States on a holonomy-flux ∗-algebra, invariant under gauge and diffeomorphism automorphisms",
+  "statement": "A state on the algebra is “a state (i.e. a positive, normalized, linear functional)” (LOST p5); there is “exactly one” invariant state (LOST p20, Theorem 4.2).",
+  "sources": [
+   {
+    "key": "LOST",
+    "place": "p5, p20"
+   }
+  ]
+ },
+ {
+  "id": "E62",
+  "from": "ASG",
+  "to": "PI",
+  "kind": "MAP",
+  "class": "Functional integral with an effective average action",
+  "statement": "The theory is defined by a functional integral; unitarity is open: “The unsolved issue of unitarity is discussed in Sec. IX” (BON p2).",
+  "sources": [
+   {
+    "key": "BON",
+    "place": "p2"
+   },
+   {
+    "key": "RSA",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E63",
+  "from": "CDT",
+  "to": "PI",
+  "kind": "MAP",
+  "class": "Regularised sum over causal triangulations",
+  "statement": "The transfer matrix defines a Hamiltonian once positivity holds: “site-reflection positivity is perfectly sufficient for the construction of a well-defined Hamiltonian” (AJL p19).",
+  "sources": [
+   {
+    "key": "AJL",
+    "place": "p19"
+   }
+  ]
+ },
+ {
+  "id": "E64",
+  "from": "CSET",
+  "to": "HOI",
+  "kind": "EQ-dom",
+  "class": "Measures on finite sets of histories obeying the third sum rule of the hierarchy",
+  "statement": "Same objects at this level: “The postulate that quantum probabilities should be derived from such a bi-additive function can thus be replaced by the assumption that they obey the fundamental sum-rule (2)” (SO p8).",
+  "sources": [
+   {
+    "key": "SO",
+    "place": "p8"
+   }
+  ]
+ },
+ {
+  "id": "E65",
+  "from": "CSET",
+  "to": "HOI",
+  "kind": "DIV",
+  "class": "A theory that agrees with quantum mechanics at first and second order but violates a higher sum rule",
+  "statement": "Signalling: “under certain assumptions, such higher order super-quantum interferences indeed lead to superluminal signaling” (JSB p3).",
+  "sources": [
+   {
+    "key": "JSB",
+    "place": "p3"
+   },
+   {
+    "key": "KA",
+    "place": "p2"
+   }
+  ],
+  "status": "Three-path interference bounds: “tighten the bound on second-order interference by two orders of magnitude” (KA p2; in that paper’s counting the second order is the three-path term)."
+ },
+ {
+  "id": "E66",
+  "from": "RTQ",
+  "to": "HS",
+  "kind": "EQ-dom",
+  "class": "An ideal clock isomorphic to a particle on a line, no interaction with the system",
+  "statement": "The conditional state obeys the Schrödinger equation: “such vector indeed obeys Schrödinger equation” (GLM p2).",
+  "sources": [
+   {
+    "key": "GLM",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E67",
+  "from": "RTQ",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Physical clocks with a Planck-scale limit on accuracy",
+  "statement": "Purity is lost: “A pure state inevitably will become a mixed state due to the impossibility of having a perfect classical clock in nature” (GPP p5).",
+  "sources": [
+   {
+    "key": "GPP",
+    "place": "p5"
+   }
+  ],
+  "status": "“the technology is still not there to actually detect these effects” (GPP p5)."
+ },
+ {
+  "id": "E68",
+  "from": "ICO",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Two laboratories with local quantum mechanics and no assumed causal order",
+  "statement": "The probability rule generalizes the Born rule, and correlations beyond a fixed order become possible: “Eq. (3) can be seen as a generalization of Born’s rule” (OCB p4).",
+  "sources": [
+   {
+    "key": "OCB",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "E69",
+  "from": "SCG",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Schrödinger–Newton equation with the standard collapse postulate",
+  "statement": "The nonlinear term gives superluminal signalling: “Therefore the Schrödinger–Newton equation allows to send signals faster than the speed of light.” (BAS p10).",
+  "sources": [
+   {
+    "key": "BAS",
+    "place": "p10"
+   },
+   {
+    "key": "YTT",
+    "place": "p4"
+   }
+  ],
+  "status": "Torsion-balance test: “we could not reach the steady state during our observing run of 3 months” (YTT p4)."
+ },
+ {
+  "id": "E70",
+  "from": "CQG",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Quantum matter coupled to a classical metric",
+  "statement": "“The metric and their conjugate momenta necessarily diffuse away from what Einstein’s General Relativity predicts” (OPB p2).",
+  "sources": [
+   {
+    "key": "OPB",
+    "place": "p2"
+   },
+   {
+    "key": "OPC",
+    "place": "p1"
+   }
+  ],
+  "status": "“there are still 26 and 24 orders of magnitude of D2 to be overcome” (OPC p1)."
+ },
+ {
+  "id": "E71",
+  "from": "CQG",
+  "to": "COL",
+  "kind": "MAP",
+  "class": "Quantum matter coupled to a classical metric",
+  "statement": "The coupling yields collapse: it is “a theory which produces the gravitationally induced collapse of the wave-function” (OPA p6); “Collapse arises as a simple consequence of treating space-time classically” (OPA p6).",
+  "sources": [
+   {
+    "key": "OPA",
+    "place": "p6"
+   }
+  ]
+ },
+ {
+  "id": "E72",
+  "from": "GRC",
+  "to": "COL",
+  "kind": "MAP",
+  "class": "Markovian model with cut-off R0",
+  "statement": "A collapse model with a gravitational noise: “The collapse in the DP model is linked to gravity” (XE p2).",
+  "sources": [
+   {
+    "key": "XE",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "E73",
+  "from": "GRC",
+  "to": "HS",
+  "kind": "DIV",
+  "class": "Markovian model with cut-off R0",
+  "statement": "Collapse is added to the dynamics, “resulting in non-linear and stochastic modification of the standard Schrödinger equation” (DIO p2).",
+  "sources": [
+   {
+    "key": "DIO",
+    "place": "p2"
+   },
+   {
+    "key": "XE",
+    "place": "p5"
+   }
+  ],
+  "status": "X-ray emission: “R0 > 4.9 × 10⁻¹⁰ m [4.5 × 10⁻¹⁰ m] at 90 % C.L. [95 % C.L.]” (XE p5)."
+ },
+ {
+  "id": "E74",
+  "from": "NCQ",
+  "to": "ALG",
+  "kind": "MAP",
+  "class": "A chosen pure state on the algebra of source operators at finite Newton constant",
+  "statement": "The observables generate a type I factor in that representation: “The von Neumann algebra generated in this representation is therefore a type I factor.” (NCQ p35).",
+  "sources": [
+   {
+    "key": "NCQ",
+    "place": "p35"
+   }
+  ]
+ },
+ {
+  "id": "E75",
+  "from": "NCQ",
+  "to": "HS",
+  "kind": "MAP",
+  "class": "Overlaps of preparations in the chosen representation",
+  "statement": "Outcome probabilities follow the Born rule: “by the Born rule, the probability of an outcome” (NCQ p36).",
+  "sources": [
+   {
+    "key": "NCQ",
+    "place": "p36"
+   }
+  ]
+ },
+ {
+  "id": "E76",
+  "from": "NCQ",
+  "to": "PI",
+  "kind": "MAP",
+  "class": "Reduced phase space of the gravitational field on a causal diamond, after the constraints are solved",
+  "statement": "Amplitudes are written as a Lorentzian path integral over reduced data and composed by gluing across a cut: “Composing their amplitudes in this way allows us to define a gravitational path integral on a spacetime covered by subregions.” (NCQ p4).",
+  "sources": [
+   {
+    "key": "NCQ",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "E77",
+  "from": "GIE",
+  "to": "CQG",
+  "kind": "MAP",
+  "class": "Classical-quantum dynamics that does not violate cluster separation",
+  "statement": "The source of the classical-quantum theory applies the entanglement argument to it: “entanglement between two separated systems cannot be created through the exchange of fully decohered systems” and “In this case, the gravitational degrees of freedom are the fully decohered system” (OPA p38, note 170).",
+  "sources": [
+   {
+    "key": "OPA",
+    "place": "p38, note 170"
+   }
+  ]
  }
 ]

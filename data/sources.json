@@ -8,6 +8,21 @@
   "doi": "10.1103/physreva.95.060101"
  },
  {
+  "key": "ADL",
+  "authors": "Stephen L. Adler",
+  "title": "Statistical Dynamics of Global Unitary Invariant Matrix Models as Pre-Quantum Mechanics",
+  "year": 2002,
+  "arxiv": "hep-th/0206120v1"
+ },
+ {
+  "key": "AJL",
+  "authors": "J. Ambjorn, J. Jurkiewicz, R. Loll",
+  "title": "Dynamically Triangulating Lorentzian Quantum Gravity",
+  "year": 2001,
+  "arxiv": "hep-th/0105267v1",
+  "doi": "10.1016/s0550-3213(01)00297-8"
+ },
+ {
   "key": "AL",
   "authors": "Albert Aloy et al.",
   "title": "Theory-independent monitoring of the decoherence of a superconducting qubit with generalized contextuality",
@@ -23,12 +38,28 @@
   "arxiv": "quant-ph/0105101v2"
  },
  {
+  "key": "AZH",
+  "authors": "Joseph Aziz, Richard Howl",
+  "title": "Classical theories of gravity produce entanglement",
+  "year": 2025,
+  "arxiv": "2510.19714v3",
+  "doi": "10.1038/s41586-025-09595-7"
+ },
+ {
   "key": "BA",
   "authors": "Jacob A. Barandes",
   "title": "The Stochastic-Quantum Correspondence",
   "year": 2023,
   "arxiv": "2302.10778v3",
   "doi": "10.31389/pop.186"
+ },
+ {
+  "key": "BAS",
+  "authors": "Mohammad Bahrami et al.",
+  "title": "The Schrödinger-Newton equation and its foundations",
+  "year": 2014,
+  "arxiv": "1407.4370v2",
+  "doi": "10.1088/1367-2630/16/11/115007"
  },
  {
   "key": "BG",
@@ -53,6 +84,21 @@
   "year": 2014,
   "arxiv": "1403.4147v4",
   "doi": "10.1088/1367-2630/16/12/123029"
+ },
+ {
+  "key": "BON",
+  "authors": "Alfio Bonanno et al.",
+  "title": "Critical reflections on asymptotically safe gravity",
+  "year": 2020,
+  "arxiv": "2004.06810v1"
+ },
+ {
+  "key": "BOS",
+  "authors": "Sougato Bose et al.",
+  "title": "A Spin Entanglement Witness for Quantum Gravity",
+  "year": 2017,
+  "arxiv": "1707.06050v1",
+  "doi": "10.1103/physrevlett.119.240401"
  },
  {
   "key": "BT",
@@ -92,6 +138,14 @@
   "year": 2001,
   "arxiv": "quant-ph/0112021v1",
   "doi": "10.1006/aphy.2002.6236"
+ },
+ {
+  "key": "CRL",
+  "authors": "S. Carlip",
+  "title": "Is Quantum Gravity Necessary?",
+  "year": 2008,
+  "arxiv": "0803.3456v1",
+  "doi": "10.1088/0264-9381/25/15/154010"
  },
  {
   "key": "CTA",
@@ -136,6 +190,14 @@
   "year": 2003,
   "arxiv": "quant-ph/0308039v1",
   "doi": "10.1007/bf01049004"
+ },
+ {
+  "key": "DIO",
+  "authors": "Lajos Diósi",
+  "title": "Gravity-related wave function collapse: Is superfluid He exceptional?",
+  "year": 2013,
+  "arxiv": "1302.5364v1",
+  "doi": "10.1007/s10701-013-9767-8"
  },
  {
   "key": "DK",
@@ -219,6 +281,14 @@
   "arxiv": "1709.07289v1"
  },
  {
+  "key": "GLM",
+  "authors": "Vittorio Giovannetti, Seth Lloyd, Lorenzo Maccone",
+  "title": "Quantum Time",
+  "year": 2015,
+  "arxiv": "1504.04215v3",
+  "doi": "10.1103/physrevd.92.045033"
+ },
+ {
   "key": "GM1",
   "authors": "Thomas D. Galley, Lluis Masanes",
   "title": "Classification of all alternatives to the Born rule in terms of informational properties",
@@ -243,6 +313,14 @@
   "doi": "10.1103/physrevlett.117.260401"
  },
  {
+  "key": "GPP",
+  "authors": "Rodolfo Gambini, Rafael Porto, Jorge Pullin",
+  "title": "Fundamental decoherence from quantum gravity: a pedagogical review",
+  "year": 2006,
+  "arxiv": "gr-qc/0603090v1",
+  "doi": "10.1007/s10714-007-0451-1"
+ },
+ {
   "key": "GR",
   "authors": "Robert B. Griffiths",
   "title": "Consistent Histories and Quantum Reasoning",
@@ -259,6 +337,29 @@
   "doi": "10.1088/1367-2630/ac2451"
  },
  {
+  "key": "HAR",
+  "authors": "Lucien Hardy",
+  "title": "Towards Quantum Gravity: A Framework for Probabilistic Theories with Non-Fixed Causal Structure",
+  "year": 2006,
+  "arxiv": "gr-qc/0608043v1",
+  "doi": "10.1088/1751-8113/40/12/s12"
+ },
+ {
+  "key": "HNU",
+  "authors": "Daniel Harlow, Tokiro Numasawa",
+  "title": "Gauging spacetime inversions in quantum gravity",
+  "year": 2023,
+  "arxiv": "2311.09978v2"
+ },
+ {
+  "key": "HOW",
+  "authors": "Richard Howl, Roger Penrose, Ivette Fuentes",
+  "title": "Exploring the unification of quantum theory and general relativity with a Bose-Einstein condensate",
+  "year": 2018,
+  "arxiv": "1812.04630v3",
+  "doi": "10.1088/1367-2630/ab104a"
+ },
+ {
   "key": "HU",
   "authors": "Xiao-Min Hu et al.",
   "title": "Observation of stronger-than-binary correlations with entangled photonic qutrits",
@@ -273,6 +374,14 @@
   "year": 2025,
   "arxiv": "2504.02808v3",
   "doi": "10.1103/s5z8-5v7x"
+ },
+ {
+  "key": "JSB",
+  "authors": "Karthik S. Joshi, R. Srikanth, Urbasi Sinha",
+  "title": "Violation of no signaling in higher order quantum measure theories",
+  "year": 2013,
+  "arxiv": "1308.6065v2",
+  "doi": "10.1142/s0219749916500246"
  },
  {
   "key": "KA",
@@ -299,11 +408,27 @@
   "doi": "10.1103/physrevlett.128.040402"
  },
  {
+  "key": "LOST",
+  "authors": "Jerzy Lewandowski et al.",
+  "title": "Uniqueness of diffeomorphism invariant states on holonomy-flux algebras",
+  "year": 2005,
+  "arxiv": "gr-qc/0504147v2",
+  "doi": "10.1007/s00220-006-0100-7"
+ },
+ {
   "key": "MA",
   "authors": "Lluis Masanes, Markus P. Mueller, David Perez-Garcia, Remigiusz Augusiak",
   "title": "Entanglement and the three-dimensionality of the Bloch ball",
   "year": 2011,
   "arxiv": "1111.4060v4"
+ },
+ {
+  "key": "MAL",
+  "authors": "Juan M. Maldacena",
+  "title": "The Large N Limit of Superconformal Field Theories and Supergravity",
+  "year": 1997,
+  "arxiv": "hep-th/9711200v3",
+  "doi": "10.1023/a"
  },
  {
   "key": "MJ",
@@ -337,6 +462,13 @@
   "doi": "10.1103/physrevlett.102.020505"
  },
  {
+  "key": "MOW",
+  "authors": "Chiara Marletto et al.",
+  "title": "Classical gravity cannot mediate entanglement",
+  "year": 2025,
+  "arxiv": "2511.07348v1"
+ },
+ {
   "key": "MZ",
   "authors": "Michael D. Mazurek, Matthew F. Pusey, Kevin J. Resch, Robert W. Spekkens",
   "title": "Experimentally bounding deviations from quantum theory in the landscape of generalized probabilistic theories",
@@ -352,6 +484,13 @@
   "doi": "10.1515/9780691219615"
  },
  {
+  "key": "NCQ",
+  "authors": "Venkatesa Chandrasekaran",
+  "title": "An algebraic quantization of gravity from the null cone",
+  "year": 2026,
+  "arxiv": "2611.34924v2"
+ },
+ {
   "key": "NT",
   "authors": "Fabio Nicola, S. Ivan Trapasso",
   "title": "On the pointwise convergence of the integral kernels in the Feynman-Trotter formula",
@@ -364,6 +503,37 @@
   "authors": "E. Nelson",
   "title": "The Mystery of Stochastic Mechanics",
   "ref": "slides of a talk"
+ },
+ {
+  "key": "OCB",
+  "authors": "Ognyan Oreshkov, Fabio Costa, Caslav Brukner",
+  "title": "Quantum correlations with no causal order",
+  "year": 2011,
+  "arxiv": "1105.4464v3",
+  "doi": "10.1038/ncomms2076"
+ },
+ {
+  "key": "OPA",
+  "authors": "Jonathan Oppenheim",
+  "title": "A postquantum theory of classical gravity?",
+  "year": 2018,
+  "arxiv": "1811.03116v3"
+ },
+ {
+  "key": "OPB",
+  "authors": "Jonathan Oppenheim et al.",
+  "title": "Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity",
+  "year": 2022,
+  "arxiv": "2203.01982v1",
+  "doi": "10.1038/s41467-023-43348-2"
+ },
+ {
+  "key": "OPC",
+  "authors": "Martijn Janse et al.",
+  "title": "Current experimental upper bounds on spacetime diffusion",
+  "year": 2024,
+  "arxiv": "2403.08912v1",
+  "doi": "10.1103/physrevresearch.6.033076"
  },
  {
   "key": "OS",
@@ -403,6 +573,14 @@
   "arxiv": "1602.01624v2"
  },
  {
+  "key": "RDS",
+  "authors": "D. P. Rideout, R. D. Sorkin",
+  "title": "A Classical Sequential Growth Dynamics for Causal Sets",
+  "year": 1999,
+  "arxiv": "gr-qc/9904062v3",
+  "doi": "10.1103/physrevd.61.024002"
+ },
+ {
   "key": "RE",
   "authors": "Marc-Olivier Renou et al.",
   "title": "Quantum theory based on real numbers can be experimentally falsified",
@@ -416,6 +594,21 @@
   "title": "A selective history of the Stone–von Neumann theorem",
   "ref": "Contemporary Mathematics 365, 331–353 (2004)",
   "doi": "10.1090/conm/365/06710"
+ },
+ {
+  "key": "ROV",
+  "authors": "Carlo Rovelli",
+  "title": "Zakopane lectures on loop gravity",
+  "year": 2011,
+  "arxiv": "1102.3660v5"
+ },
+ {
+  "key": "RSA",
+  "authors": "Martin Reuter, Frank Saueressig",
+  "title": "Quantum Einstein Gravity",
+  "year": 2012,
+  "arxiv": "1202.2274v1",
+  "doi": "10.1088/1367-2630/14/5/055022"
  },
  {
   "key": "RV",
@@ -448,6 +641,22 @@
   "arxiv": "2111.02136v1"
  },
  {
+  "key": "SMM",
+  "authors": "Lee Smolin",
+  "title": "Matrix models as non-local hidden variables theories",
+  "year": 2002,
+  "arxiv": "hep-th/0201031v1",
+  "doi": "10.1063/1.1454379"
+ },
+ {
+  "key": "SMR",
+  "authors": "Lee Smolin",
+  "title": "A real ensemble interpretation of quantum mechanics",
+  "year": 2011,
+  "arxiv": "1104.2822v1",
+  "doi": "10.1007/s10701-012-9666-4"
+ },
+ {
   "key": "SO",
   "authors": "Rafael D. Sorkin",
   "title": "Quantum Mechanics as Quantum Measure Theory",
@@ -456,11 +665,42 @@
   "doi": "10.1142/s021773239400294x"
  },
  {
+  "key": "SPT",
+  "authors": "Robert W. Spekkens",
+  "title": "In defense of the epistemic view of quantum states: a toy theory",
+  "year": 2004,
+  "arxiv": "quant-ph/0401052v2",
+  "doi": "10.1103/physreva.75.032110"
+ },
+ {
+  "key": "SQE",
+  "authors": "Robert W. Spekkens",
+  "title": "Quasi-quantization: classical statistical theories with an epistemic restriction",
+  "year": 2014,
+  "arxiv": "1409.5041v1",
+  "doi": "10.1007/978-94-017-7303-4"
+ },
+ {
   "key": "SU",
   "authors": "S. J. Summers",
   "title": "On the Stone–von Neumann Uniqueness Theorem and Its Ramifications",
   "ref": "in John von Neumann and the Foundations of Quantum Physics, 135–152 (2001)",
   "doi": "10.1007/978-94-017-2012-0_9"
+ },
+ {
+  "key": "THD",
+  "authors": "Gerard 't Hooft",
+  "title": "Quantum Gravity as a Dissipative Deterministic System",
+  "year": 1999,
+  "arxiv": "gr-qc/9903084v3",
+  "doi": "10.1088/0264-9381/16/10/316"
+ },
+ {
+  "key": "THF",
+  "authors": "Gerard 't Hooft",
+  "title": "The Cellular Automaton Interpretation of Quantum Mechanics",
+  "year": 2014,
+  "arxiv": "1405.1548v3"
  },
  {
   "key": "VA",
@@ -510,11 +750,25 @@
   "doi": "10.1103/3fv7-p8cs"
  },
  {
+  "key": "WEB",
+  "authors": "C. Wetterich",
+  "title": "The probabilistic world II : Quantum mechanics from classical statistics",
+  "year": 2024,
+  "arxiv": "2408.06379v1"
+ },
+ {
   "key": "WIL",
   "authors": "Alexander Wilce",
   "title": "A Royal Road to Quantum Theory (or Thereabouts)",
   "year": 2016,
   "arxiv": "1606.09306v2"
+ },
+ {
+  "key": "WIT",
+  "authors": "Edward Witten",
+  "title": "Anti De Sitter Space And Holography",
+  "year": 1998,
+  "arxiv": "hep-th/9802150v2"
  },
  {
   "key": "WU",
@@ -531,5 +785,13 @@
   "year": 2025,
   "arxiv": "2506.05507v2",
   "doi": "10.1103/2jm3-4976"
+ },
+ {
+  "key": "YTT",
+  "authors": "Tianliang Yan et al.",
+  "title": "First result for testing semiclassical gravity effect with a torsion balance",
+  "year": 2024,
+  "arxiv": "2411.17817v2",
+  "doi": "10.1103/physrevd.111.082007"
  }
 ]

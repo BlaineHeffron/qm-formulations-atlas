@@ -463,5 +463,373 @@
     "place": "p9"
    }
   ]
+ },
+ {
+  "id": "CA",
+  "category": "deeper",
+  "name": "Cellular automaton interpretation ('t Hooft)",
+  "short": "Cellular automaton",
+  "x": 1050,
+  "y": 560,
+  "postulates": "A deterministic automaton evolves states of an ontological basis; quantum states are templates over that basis. With information loss, states that evolve into the same state are identified, and the classes span a Hilbert space.",
+  "quotes": [
+   {
+    "text": "we have to select a very special set of mutually orthogonal states in Hilbert space that are endowed with the status of being 'real'",
+    "key": "THF",
+    "place": "p14"
+   },
+   {
+    "text": "Two states are called equivalent if, after some finite time interval, they evolve into the same state.",
+    "key": "THD",
+    "place": "p6"
+   }
+  ]
+ },
+ {
+  "id": "TD",
+  "category": "deeper",
+  "name": "Trace dynamics (Adler)",
+  "short": "Trace dynamics",
+  "x": 480,
+  "y": 760,
+  "postulates": "Classical statistical mechanics of matrix models with a global unitary invariance, over the complex numbers; quantum mechanics is argued to emerge as the canonical average.",
+  "quotes": [
+   {
+    "text": "the statistical mechanics of matrix models that have a global unitary invariance",
+    "key": "ADL",
+    "place": "p4"
+   },
+   {
+    "text": "over the complex numbers",
+    "key": "ADL",
+    "place": "p6"
+   }
+  ]
+ },
+ {
+  "id": "CSB",
+  "category": "deeper",
+  "name": "Quantum mechanics from classical statistics (Wetterich)",
+  "short": "Classical statistics",
+  "x": 680,
+  "y": 760,
+  "postulates": "Classical probability distributions over Ising spins; a quantum subsystem is the image of a map that forgets the environment.",
+  "quotes": [
+   {
+    "text": "all local probability distributions leading to the same ρ describe the same quantum subsystem",
+    "key": "WEB",
+    "place": "p9"
+   },
+   {
+    "text": "It “forgets” the probabilistic information pertaining to the environment.",
+    "key": "WEB",
+    "place": "p9"
+   }
+  ]
+ },
+ {
+  "id": "EPI",
+  "category": "deeper",
+  "name": "Classical theories with an epistemic restriction (Spekkens)",
+  "short": "Epistemic restriction",
+  "x": -60,
+  "y": 500,
+  "postulates": "Classical statistical theories on a phase space in which an agent may know only the values of a set of Poisson-commuting quadratures.",
+  "quotes": [
+   {
+    "text": "The valid epistemic states are those wherein an agent knows the values of a set of quadrature variables that commute relative to the Poisson bracket and is maximally ignorant otherwise",
+    "key": "SQE",
+    "place": "p9"
+   }
+  ]
+ },
+ {
+  "id": "REN",
+  "category": "deeper",
+  "name": "Real ensemble interpretation (Smolin)",
+  "short": "Real ensemble",
+  "x": 1050,
+  "y": 650,
+  "postulates": "A real ensemble of systems with finitely many beable values, each carrying a second beable that is a phase; copy rules fix the dynamics.",
+  "quotes": [
+   {
+    "text": "The second beable is a phase",
+    "key": "SMR",
+    "place": "p3"
+   }
+  ]
+ },
+ {
+  "id": "MXM",
+  "category": "deeper",
+  "name": "Matrix models as non-local hidden variables (Smolin)",
+  "short": "Matrix-model variables",
+  "x": 1050,
+  "y": 470,
+  "postulates": "The off-diagonal elements of a matrix model are non-local hidden variables in a classical thermal state; to leading order in 1/N the eigenvalues follow the stochastic formulation of quantum theory.",
+  "quotes": [
+   {
+    "text": "the off diagonal elements of the matrix model are in a classical thermal state",
+    "key": "SMM",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "STR",
+  "category": "gravity",
+  "name": "Perturbative string theory and AdS/CFT",
+  "short": "Strings · AdS/CFT",
+  "x": 190,
+  "y": -40,
+  "postulates": "Field theories on the boundary are conjectured to be dual to the full quantum M/string theory on various spacetimes.",
+  "quotes": [
+   {
+    "text": "We further conjectured that the field theories are dual to the full quantum M/string theory on various spacetimes.",
+    "key": "MAL",
+    "place": "p17"
+   }
+  ]
+ },
+ {
+  "id": "LQG",
+  "category": "gravity",
+  "name": "Loop quantum gravity",
+  "short": "Loop quantum gravity",
+  "x": 170,
+  "y": 730,
+  "postulates": "A quantum field theory of general-relativistic space and time on a holonomy-flux algebra, with a unique gauge- and diffeomorphism-invariant state.",
+  "quotes": [
+   {
+    "text": "LQG merges the general-relativistic understanding of space and time into QFT",
+    "key": "ROV",
+    "place": "p1"
+   },
+   {
+    "text": "There exists exactly one Yang-Mills gauge invariant and diffeomorphism invariant state on the quantum holonomy-flux ∗-algebra",
+    "key": "LOST",
+    "place": "p20, Theorem 4.2"
+   }
+  ]
+ },
+ {
+  "id": "ASG",
+  "category": "gravity",
+  "name": "Asymptotic safety",
+  "short": "Asymptotic safety",
+  "x": -60,
+  "y": 250,
+  "postulates": "Gravity as a quantum field theory defined by a non-trivial fixed point of the renormalization group; unitarity is treated as an open issue.",
+  "quotes": [
+   {
+    "text": "defines a consistent and predictive quantum theory for gravity within the framework of quantum field theory",
+    "key": "RSA",
+    "place": "p2"
+   },
+   {
+    "text": "the concept of unitarity in quantum gravity is way more subtle than for a quantum field theory on flat Minkowski space",
+    "key": "BON",
+    "place": "p20"
+   }
+  ]
+ },
+ {
+  "id": "CDT",
+  "category": "gravity",
+  "name": "Causal dynamical triangulations",
+  "short": "Causal triangulations",
+  "x": -60,
+  "y": 360,
+  "postulates": "A regularised sum over causal triangulations, Wick-rotated non-perturbatively.",
+  "quotes": [
+   {
+    "text": "a nonperturbative Wick rotation on the discretized geometries to convert the oscillating",
+    "key": "AJL",
+    "place": "p4"
+   },
+   {
+    "text": "into real Boltzmann factors",
+    "key": "AJL",
+    "place": "p4"
+   }
+  ]
+ },
+ {
+  "id": "CSET",
+  "category": "gravity",
+  "name": "Causal sets and quantum measure theory",
+  "short": "Causal sets",
+  "x": 880,
+  "y": 740,
+  "postulates": "Spacetime is a locally finite partial order; the dynamics is a measure on histories obeying the third sum rule.",
+  "quotes": [
+   {
+    "text": "The causal set hypothesis asserts that spacetime, ultimately, is discrete and that its underlying structure is that of a locally finite, partially ordered set",
+    "key": "RDS",
+    "place": "p1"
+   },
+   {
+    "text": "of measure theory which preserves most, but not all, of the additivity of classical probabilities",
+    "key": "SO",
+    "place": "p6"
+   }
+  ]
+ },
+ {
+  "id": "RTQ",
+  "category": "gravity",
+  "name": "Relational time (constraint) quantum mechanics",
+  "short": "Relational time",
+  "x": 1050,
+  "y": 30,
+  "postulates": "Physical states are solutions of a constraint; time is read from a clock subsystem.",
+  "quotes": [
+   {
+    "text": "are identified by the eigenvector equation associated with the null eigenvalue",
+    "key": "GLM",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "ICO",
+  "category": "gravity",
+  "name": "Frameworks without fixed causal order",
+  "short": "No fixed causal order",
+  "x": 870,
+  "y": -30,
+  "postulates": "Probabilistic frameworks that correlate recorded data without assuming a background space-time or causal order.",
+  "quotes": [
+   {
+    "text": "A physical theory, whatever else it does, must correlate recorded data",
+    "key": "HAR",
+    "place": "p4"
+   },
+   {
+    "text": "we do not assume the existence of a space-time",
+    "key": "OCB",
+    "place": "p1"
+   }
+  ]
+ },
+ {
+  "id": "SCG",
+  "category": "gravity",
+  "name": "Semiclassical gravity",
+  "short": "Semiclassical gravity",
+  "x": 1050,
+  "y": 120,
+  "postulates": "A classical metric sourced by the expectation value of the quantum stress-energy.",
+  "quotes": [
+   {
+    "text": "The obvious next step is to replace the right-hand side of (1.1) with an expectation value",
+    "key": "CRL",
+    "place": "p3"
+   },
+   {
+    "text": "seen as a fundamental theory, the model implies nonlinearities in quantum mechanics",
+    "key": "CRL",
+    "place": "p3"
+   }
+  ]
+ },
+ {
+  "id": "CQG",
+  "category": "gravity",
+  "name": "Oppenheim's theory of classical gravity",
+  "short": "Classical-quantum gravity",
+  "x": 1050,
+  "y": 300,
+  "postulates": "Quantum matter coupled to a classical space-time through a stochastic interaction.",
+  "quotes": [
+   {
+    "text": "the theory presented here modifies quantum theory so that the interaction is stochastic",
+    "key": "OPA",
+    "place": "p5"
+   }
+  ]
+ },
+ {
+  "id": "GRC",
+  "category": "gravity",
+  "name": "Gravity-related collapse (Diósi–Penrose)",
+  "short": "Gravity-related collapse",
+  "x": 1050,
+  "y": 390,
+  "postulates": "A non-linear, stochastic modification of the Schrödinger equation tied to gravity, limiting unitary evolution of superposed mass distributions.",
+  "quotes": [
+   {
+    "text": "resulting in non-linear and stochastic modification of the standard Schrödinger equation",
+    "key": "DIO",
+    "place": "p2"
+   },
+   {
+    "text": "we must demand a time limitation on unitary evolution",
+    "key": "HOW",
+    "place": "p2"
+   }
+  ]
+ },
+ {
+  "id": "NCQ",
+  "category": "gravity",
+  "name": "Null-cone quantization of gravity",
+  "short": "Null-cone quantization",
+  "x": 60,
+  "y": 640,
+  "postulates": "The gravitational data of a subregion are quantized without expanding about a classical background, and subregions are glued. Class: vacuum general relativity on four-dimensional Lorentzian spacetimes; the source names a rigorous mathematical treatment as open. For causal diamonds and black holes it states further results (p5, p56, p83).",
+  "quotes": [
+   {
+    "text": "We can thus quantize the gravitational data of one subregion without first expanding the metric about a chosen classical solution.",
+    "key": "NCQ",
+    "place": "p4"
+   },
+   {
+    "text": "Since every point of a smooth globally hyperbolic vacuum spacetime admits such a neighborhood, we can choose a cover for each solution",
+    "key": "NCQ",
+    "place": "p12"
+   },
+   {
+    "text": "putting our physical arguments for continuum evolution and finiteness on more rigorous mathematical footing",
+    "key": "NCQ",
+    "place": "p61"
+   },
+   {
+    "text": "this causal diamond has a finite dimensional Hilbert space and a discrete area spectrum",
+    "key": "NCQ",
+    "place": "p5"
+   },
+   {
+    "text": "thus recovers the semiclassical Einstein equations",
+    "key": "NCQ",
+    "place": "p83"
+   }
+  ]
+ },
+ {
+  "id": "GIE",
+  "category": "test",
+  "name": "Entanglement through gravity",
+  "short": "Gravity entanglement test",
+  "x": 1050,
+  "y": 210,
+  "postulates": "Proposal; no measurement reported in the paper. If two masses become entangled through gravity alone, the mediating field cannot be classical, since local operations and classical communication do not create entanglement. Whether classical gravity theories are bound by that assumption is disputed (AZH p1, MOW p1).",
+  "quotes": [
+   {
+    "text": "entanglement between two systems cannot be created by Local Operatons and Classical Communication",
+    "key": "BOS",
+    "place": "p2 (spelling as printed)"
+   },
+   {
+    "text": "rest on the assumption that theories of classical gravity can only involve local operations and exchanges of classical information",
+    "key": "AZH",
+    "place": "p1"
+   },
+   {
+    "text": "the two taken together can only generate product unitaries which don’t entangle",
+    "key": "MOW",
+    "place": "p1"
+   }
+  ]
  }
 ]

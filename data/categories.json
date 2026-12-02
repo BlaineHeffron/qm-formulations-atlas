@@ -34,5 +34,23 @@
   "label": "Reconstructions",
   "light": "#dfe9d8",
   "dark": "#233420"
+ },
+ {
+  "id": "deeper",
+  "label": "Deeper theories",
+  "light": "#dbe5f6",
+  "dark": "#1d2b44"
+ },
+ {
+  "id": "gravity",
+  "label": "Quantum gravity",
+  "light": "#f3dbeb",
+  "dark": "#3d2036"
+ },
+ {
+  "id": "test",
+  "label": "Proposed tests",
+  "light": "#eef0cf",
+  "dark": "#33361c"
  }
 ]

@@ -460,7 +460,7 @@ function restOpacity(hex, dash, dark) {
   }
   return 1;
 }
-const MARK_PATHS = ['M1.5 1.5h7v7h-7z', 'M5 1a4 4 0 1 1 0 8a4 4 0 1 1 0-8z', 'M5 0.8L9.2 5L5 9.2L0.8 5z', 'M5 1.2L9.2 8.6H0.8z', 'M3.7 1h2.6v2.7H9v2.6H6.3V9H3.7V6.3H1V3.7h2.7z', 'M1.2 1.8h7.6v2.2H1.2z M1.2 6h7.6v2.2H1.2z'];
+const MARK_PATHS = ['M1.5 1.5h7v7h-7z', 'M5 1a4 4 0 1 1 0 8a4 4 0 1 1 0-8z', 'M5 0.8L9.2 5L5 9.2L0.8 5z', 'M5 1.2L9.2 8.6H0.8z', 'M3.7 1h2.6v2.7H9v2.6H6.3V9H3.7V6.3H1V3.7h2.7z', 'M1.2 1.8h7.6v2.2H1.2z M1.2 6h7.6v2.2H1.2z', 'M0.8 1.4H9.2L5 8.8z', 'M5 0.6L6.3 3.6L9.5 3.8L7 5.9L7.9 9.1L5 7.3L2.1 9.1L3 5.9L0.5 3.8L3.7 3.6z', 'M1 1h8L5 5L9 9H1L5 5z'];
 const markPath = i => MARK_PATHS[i % MARK_PATHS.length];
 const markSvg = i => '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="' + markPath(i) + '" fill="currentColor"/></svg>';
 

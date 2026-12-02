@@ -37,3 +37,12 @@ The E26 statement was rewritten from the paper itself; the E41 statements replac
 | SH | open-access full text (XML); one quote with markup compared by reading |
 
 - Titles and authors of arXiv papers come from the DataCite records of their arXiv DOIs, except the title of AV, which is the one printed in the PDF; DOIs of journal articles and books from Crossref.
+
+## Deeper theories and quantum gravity (added 2026-12-02)
+
+- Every quote of the new formulations and relations was matched by string against the text extracted from the cited arXiv version, on the cited PDF page, with the folding described above. The X-ray limit on XE p5 carries its printed exponents.
+- Titles and authors of the new arXiv papers come from the DataCite records of their arXiv DOIs; the journal DOIs are the related identifiers of those records.
+- Not added again: de Broglie–Bohm mechanics, Nelson stochastic mechanics and indivisible stochastic processes are already formulations of the atlas. Gravity-related collapse (Diósi–Penrose) and Oppenheim's theory of classical gravity appear once, as quantum gravity.
+- Dropped: Jacobson's thermodynamic derivation of the Einstein equation (arXiv:gr-qc/9504004v2). The paper compares no formulation of quantum theory, so no relation to the atlas could be drawn.
+- E77 (entanglement through gravity to Oppenheim's theory) quotes the theory's own paper, OPA p38, note 170, which applies the entanglement argument to classical-quantum dynamics.
+- Penrose, J. Phys.: Conf. Ser. 3189, 012003 (2026), doi:10.1088/1742-6596/3189/1/012003, is not cited: no relation here rests on it.

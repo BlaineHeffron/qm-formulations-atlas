@@ -80,7 +80,10 @@ BANNED = {
     "b5a629184f98405ad2642d8df1b4e042c82038205ddeed6fb54ac8ad9a6c2eb7",
 }
 # Identifier patterns (letter + number) that must not appear as separate words.
-IDS = re.compile(r"\b(?:I(?:[1-9]|1\d|20)|R(?:[1-9]|[12]\d|30)|d(?:[1-9]|1\d)|[NT]\d{1,3})\b")
+IDS = re.compile(r"\b(?:I(?:[1-9]|1\d|20)|R(?:[1-9]|[12]\d|30)|d(?:[1-9]|1\d)|[NT]\d{1,3}|K[1-9]|Q(?:[1-9]|1[0-2])|L(?:[1-9]|1\d|2[0-6]))\b|\bN[F]-")
+# Condition names (C and a digit) likewise, except in relations sourced only to Galley-Masanes, whose paper prints its conditions under these names.
+CIDS = re.compile(r"\bC[1-5]\b")
+PRINTED_C = {"GM1", "GM2"}
 
 tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True, check=True).stdout.split("\n")
 files = [ROOT / f for f in tracked if f and (ROOT / f).is_file()]
@@ -98,6 +101,10 @@ for f in files:
         for part in {word, *word.split("-")}:
             check(hashlib.sha256(part.encode()).hexdigest() not in BANNED, f"{rel}: banned word")
     for m in IDS.finditer(text):
+        check(False, f"{rel}: identifier {m[0]}")
+    if rel.as_posix() == "data/edges.json":
+        text = json.dumps([e for e in edges if not {s["key"] for s in e["sources"]} <= PRINTED_C], ensure_ascii=False)
+    for m in CIDS.finditer(text):
         check(False, f"{rel}: identifier {m[0]}")
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
