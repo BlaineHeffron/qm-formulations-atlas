@@ -67,7 +67,12 @@ section, .workspace, .masthead { scroll-margin-top:calc(var(--nav-h) + 22px) }
   .masthead { grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:20px }
   .masthead h1 { grid-column:1; grid-row:1 }
   .masthead .counts { grid-column:2; grid-row:1; justify-self:end; white-space:nowrap }
-  .masthead .lead, .masthead #err { grid-column:1 / -1 }
+  .masthead .lead { grid-column:1 }
+  .masthead .search { grid-column:2; grid-row:2; width:300px; align-self:start; justify-self:end }
+  .masthead #err { grid-column:1 / -1 }
+}
+@media (min-width:960px) and (max-width:1239px) {
+  .masthead .counts { white-space:normal; max-width:380px; text-align:right; text-wrap:balance }
 }
 h1,h2,h3 { margin:0; line-height:1.2; letter-spacing:-.018em }
 h1, .sec > h2 { font-size:clamp(1.34rem, 1.85vw, 1.62rem); font-weight:700 }
@@ -78,6 +83,17 @@ h3 { font-size:1.02rem; font-weight:650 }
 p { margin:0 }
 .muted { color:var(--muted) }
 #err { color:var(--vary); font-weight:600 }
+.search { position:relative; max-width:420px; margin-top:4px }
+.search-in { width:100%; min-height:36px; padding:5px 11px; border:1.25px solid var(--ctrl-line); border-radius:var(--r-ctrl); background:var(--surface); color:var(--ink); font:400 .88rem var(--body) }
+.search-in::placeholder { color:var(--muted); opacity:1 }
+.search-list { position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:15; max-height:min(320px, 50vh); overflow-y:auto; padding:6px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:0 8px 24px rgba(15,23,42,.16) }
+.search-list[hidden] { display:none }
+.search-list .idx-btn[aria-selected="true"] { background:var(--focus-soft); border-color:var(--focus) }
+.hint-touch { display:none }
+@media (hover:none) and (pointer:coarse) {
+  .hint-desk { display:none }
+  .hint-touch { display:inline }
+}
 
 /* Filters */
 .filters-box { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); box-shadow:var(--card-shadow) }
@@ -302,6 +318,8 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
   .masthead h1, .sec > h2 { font-size:1.24rem; line-height:1.16 }
   .lead { font-size:.86rem; line-height:1.34 }
   .counts { font-size:.8rem; line-height:1.3; text-wrap:balance }
+  .search { max-width:none }
+  .search-in { min-height:44px; font-size:1rem }
   .workspace { gap:6px }
   .filter-label { display:none }
   .filter-row { grid-template-columns:repeat(2, minmax(0,1fr)) }
@@ -355,6 +373,10 @@ footer { border-top:1px solid var(--line); padding-top:16px; font-size:.88rem }
    <h1>Atlas of formulations of quantum mechanics</h1>
    <p class="lead">Formulations of quantum mechanics and relations between them, quoted from publicly available papers. Each relation holds only in its stated class.</p>
    <p class="counts" id="counts"></p>
+   <div class="search">
+    <input type="search" id="q" class="search-in" placeholder="Find a formulation or theory" aria-label="Find a formulation or theory" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" autocomplete="off" spellcheck="false">
+    <ul class="search-list idx-list" id="q-list" role="listbox" aria-label="Find a formulation or theory" hidden></ul>
+   </div>
    <p id="err" hidden></p>
   </header>
   <details class="filters-box" id="filters" open>
@@ -977,7 +999,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
         items.map(n => '<li><button type="button" class="idx-btn" data-node="' + esc(n.id) + '"><span class="idx-name">' + esc(n.short) + '</span><span class="idx-id">' + esc(n.id) + '</span></button></li>').join('') +
         '</ul></div>';
     }).join('') + '</div>';
-  const home = () => '<div class="home-intro"><span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it; press Escape to clear.</p><p class="muted">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</p></div>' + homeIndexHtml;
+  const home = () => '<div class="home-intro"><span class="eyebrow">Reading the map</span><p>Boxes are formulations, coloured by category. Lines are relations stated in print. Select a box or a line to read it<span class="hint-desk">; press Escape to clear.</span><span class="hint-touch">. Tap the map background to clear.</span></p><p class="muted"><span class="hint-desk">Use the buttons above to show or hide kinds of relation, or to mark formulations that vary a basic feature.</span><span class="hint-touch">Use Filters to show or hide kinds of relation, or to mark formulations that vary a basic feature.</span></p></div>' + homeIndexHtml;
 
   let activeSel = null, returnEl = null, returnHomeId = null;
   const visibleBottom = () => panel.classList.contains('sheet-open') && window.innerWidth <= 720 ? ((panel.getBoundingClientRect().height || 0) > 0 ? panel.getBoundingClientRect().top : window.innerHeight * .62) : window.innerHeight;
@@ -1019,7 +1041,7 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
       const prev = returnEl, prevHome = returnHomeId; activeSel = returnEl = returnHomeId = null;
       if (savedFiltersOpen !== null) { fbox.open = savedFiltersOpen; savedFiltersOpen = null; }
       if (sheetVB) { sheetVB = null; if (savedView) { zoom = savedView.zoom; panX = savedView.panX; panY = savedView.panY; savedView = null; } drawGrid(baseVB); applyVB(); }
-      panel.innerHTML = home(); panel.scrollTop = 0; requestAnimationFrame(alignPanelFold);
+      panel.innerHTML = home(); panel.scrollTop = 0; requestAnimationFrame(alignPanelFold); markSearch();
       if (moveFocus) { const target = prevHome ? panel.querySelector('.home-index button[data-node="' + prevHome + '"]') : (prev && prev.isConnected ? prev : null); if (target) { target.focus(); ensureInView(target); } }
       return;
     }
@@ -1046,11 +1068,13 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
 
   const chkSvg = '<span class="chk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.8 5.2L4 7.4L8.3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   const ringSvg = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="1.5" width="11" height="11" rx="3" fill="none" stroke="var(--vary)" stroke-width="1.6" stroke-dasharray="2.5 2"/></svg>';
-  $('counts').innerHTML = '<span class="tok">' + NODES.length + ' formulations, ' + EDGES.length + ' relations:</span> ' + KINDS.map((k, ki) => '<span class="tok">' + EDGES.filter(e => e.kind === k.id).length + ' ' + esc(k.id) + (ki < KINDS.length - 1 ? ',' : '.') + '</span>').join(' ');
-  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k => '<button type="button" class="chip chip-kind" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '">' + chkSvg + lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span><span class="chip-def">' + esc(k.label) + '</span></button>').join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Mark formulations that vary a feature</span></button>';
+  // Formulations are the entries in the categories the atlas started with; the rest are related theories and tests
+  const FORM_CATS = new Set(['textbook', 'translation', 'reading', 'extra', 'rival', 'reconstruction']), nForm = NODES.filter(n => FORM_CATS.has(n.category)).length;
+  $('counts').innerHTML = '<span class="tok">' + nForm + ' formulations</span> · <span class="tok">' + (NODES.length - nForm) + ' related theories and tests,</span> <span class="tok">' + EDGES.length + ' relations:</span> ' + KINDS.map((k, ki) => '<span class="tok">' + EDGES.filter(e => e.kind === k.id).length + ' ' + esc(k.id) + (ki < KINDS.length - 1 ? ',' : '.') + '</span>').join(' ');
+  $('kinds').innerHTML = '<span class="eyebrow filter-label">Filters</span>' + KINDS.map(k => '<button type="button" class="chip chip-kind" style="--kcol:' + kc(k.id) + '" aria-pressed="true" data-k="' + esc(k.id) + '">' + chkSvg + lineSvg(k, 26) + '<span class="code">' + esc(k.id) + '</span><span class="chip-def">' + esc(k.label) + '</span></button>').join('') + '<button type="button" class="chip chip-mark" id="mark" aria-pressed="false">' + chkSvg + ringSvg + '<span>Highlight formulations that change a basic feature</span></button>';
   const updateFilterState = () => {
     const on = document.querySelectorAll('#kinds button[data-k][aria-pressed="true"]').length;
-    $('fstate').textContent = on + ' of ' + KINDS.length + ' on' + ($('mark')?.getAttribute('aria-pressed') === 'true' ? ' · Mark on' : '');
+    $('fstate').textContent = on + ' of ' + KINDS.length + ' on' + ($('mark')?.getAttribute('aria-pressed') === 'true' ? ' · Highlight on' : '');
   };
   updateFilterState();
   $('kindlist').innerHTML = kindKeyHtml();
@@ -1073,6 +1097,44 @@ function start(CATS, KINDS, NODES, EDGES, SOURCES) {
   const setNav = id => navLinks.forEach(l => l.getAttribute('href') === '#' + id ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current'));
   navLinks.forEach(l => l.addEventListener('click', () => { const t = l.getAttribute('href').slice(1); if (t !== 'map-section' && activeSel && window.innerWidth <= 720) select(); setNav(t); }));
   window.addEventListener('scroll', () => { const y = window.scrollY + 120; let cur = navIds[0]; for (const id of navIds) { const s = $(id); if (s && s.offsetTop <= y) cur = id; } setNav(cur); }, { passive: true });
+  // Search: matches short and full names; the matches stay lit on the map while nothing is selected
+  const qIn = $('q'), qList = $('q-list');
+  let qHits = [], qAct = -1;
+  function markSearch() {
+    if (activeSel) return;
+    const on = qIn.value.trim() ? new Set(qHits.map(n => n.id)) : null;
+    svg.classList.toggle('dim', !!on);
+    Object.entries(nEl).forEach(([id, g]) => g.classList.toggle('on', !!on && on.has(id)));
+  }
+  function showList(open) { qList.hidden = !open; qIn.setAttribute('aria-expanded', String(open)); }
+  function setAct(i) {
+    qAct = i;
+    [...qList.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+    if (i < 0) { qIn.removeAttribute('aria-activedescendant'); return; }
+    qIn.setAttribute('aria-activedescendant', qList.children[i].id); qList.children[i].scrollIntoView({ block: 'nearest' });
+  }
+  function runSearch() {
+    const q = qIn.value.trim().toLowerCase();
+    qHits = q ? NODES.filter(n => n.name.toLowerCase().includes(q) || n.short.toLowerCase().includes(q)) : [];
+    qList.innerHTML = qHits.map(n => '<li role="option" class="idx-btn" id="q-' + esc(n.id) + '" data-q="' + esc(n.id) + '" aria-selected="false"><span class="idx-name">' + esc(n.short) + '</span><span class="idx-id">' + esc(n.id) + '</span></li>').join('');
+    showList(qHits.length > 0); setAct(-1); markSearch();
+  }
+  const clearSearch = () => { qIn.value = ''; runSearch(); };
+  const pick = id => { clearSearch(); select('n', id, true, qIn); };
+  qIn.addEventListener('input', runSearch);
+  qIn.addEventListener('focus', () => showList(qHits.length > 0));
+  qIn.addEventListener('blur', () => showList(false));
+  qIn.addEventListener('keydown', ev => {
+    const n = qHits.length;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      if (!n) return;
+      ev.preventDefault(); showList(true);
+      const d = ev.key === 'ArrowDown' ? 1 : -1; setAct(qAct < 0 ? (d > 0 ? 0 : n - 1) : (qAct + d + n) % n);
+    } else if (ev.key === 'Enter' && n) { ev.preventDefault(); pick(qHits[Math.max(0, qAct)].id); }
+    else if (ev.key === 'Escape' && qIn.value) { ev.preventDefault(); ev.stopPropagation(); clearSearch(); }
+  });
+  qList.addEventListener('mousedown', ev => ev.preventDefault());
+  qList.addEventListener('click', ev => { const li = ev.target.closest('[data-q]'); if (li) pick(li.dataset.q); });
   select();
 }
 </script>

@@ -115,4 +115,7 @@ check("@import" not in page and "@font-face" not in page and not re.search(r"<sc
 if errors:
     print("\n".join(dict.fromkeys(errors)))
     sys.exit(f"FAILED: {len(set(errors))} problem(s)")
-print(f"OK: {len(nodes)} formulations, {len(edges)} relations, {len(sources)} sources, {len(files)} files scanned")
+# Formulations are the entries in the categories the atlas started with; the rest are related theories and tests, as the page header counts them.
+FORM_CATS = {"textbook", "translation", "reading", "extra", "rival", "reconstruction"}
+n_form = sum(n["category"] in FORM_CATS for n in nodes)
+print(f"OK: {n_form} formulations, {len(nodes) - n_form} related theories and tests, {len(edges)} relations, {len(sources)} sources, {len(files)} files scanned")
